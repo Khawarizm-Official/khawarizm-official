@@ -1,5 +1,5 @@
 import {
-  Facebook,
+  Globe,
   Instagram,
   Linkedin,
   Music2,
@@ -27,7 +27,7 @@ import { Container } from "./container";
 const SOCIAL_ICONS: Record<(typeof SOCIAL_LINKS)[number]["label"], LucideIcon> = {
   Instagram,
   TikTok: Music2,
-  Facebook,
+  Facebook: Globe,
   LinkedIn: Linkedin,
   YouTube: Youtube,
 };
