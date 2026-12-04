@@ -2,10 +2,7 @@ import {
   Facebook,
   Instagram,
   Linkedin,
-  Mail,
-  MessageCircle,
   Music2,
-  Phone,
   Youtube,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
