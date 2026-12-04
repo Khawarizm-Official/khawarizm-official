@@ -22,6 +22,7 @@ const SOCIAL_ICONS: Record<(typeof SOCIAL_LINKS)[number]["label"], string> = {
   Facebook: "facebook",
   LinkedIn: "linkedin",
   YouTube: "youtube",
+  Linktree: "linktree",
 };
 
 function FooterColumn({ title, items }: { title: string; items: NavItem[] }) {
