@@ -1,11 +1,3 @@
-import {
-  Globe,
-  Instagram,
-  Linkedin,
-  Music2,
-  Youtube,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router";
 import {
   CONTACT_CHANNELS,
@@ -24,12 +16,12 @@ import { cn } from "@/lib/utils";
 import { RouteLink } from "@/components/ui";
 import { Container } from "./container";
 
-const SOCIAL_ICONS: Record<(typeof SOCIAL_LINKS)[number]["label"], LucideIcon> = {
-  Instagram,
-  TikTok: Music2,
-  Facebook: Globe,
-  LinkedIn: Linkedin,
-  YouTube: Youtube,
+const SOCIAL_ICONS: Record<(typeof SOCIAL_LINKS)[number]["label"], string> = {
+  Instagram: "instagram",
+  TikTok: "tiktok",
+  Facebook: "facebook",
+  LinkedIn: "linkedin",
+  YouTube: "youtube",
 };
 
 function FooterColumn({ title, items }: { title: string; items: NavItem[] }) {
@@ -94,7 +86,13 @@ function Footer() {
                     title={social.label}
                     className="flex size-11 items-center justify-center rounded-full bg-brand text-navy transition-colors hover:bg-brand-hover"
                   >
-                    <Icon className="size-5" strokeWidth={1.8} />
+                    <img
+                      src={`https://api.iconify.design/simple-icons/${SOCIAL_ICONS[social.label]}.svg?color=%230B1F3A`}
+                      alt=""
+                      aria-hidden="true"
+                      className="size-5"
+                      loading="lazy"
+                    />
                   </a>
                 </li>
               );
