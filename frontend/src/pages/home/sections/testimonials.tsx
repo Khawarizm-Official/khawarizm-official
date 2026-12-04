@@ -1,10 +1,18 @@
+import { useEffect, useState } from "react";
 import type { Variants } from "motion/react";
-import { Section, SectionAction, TestimonialCard, StaggerGrid, StaggerItem, lift } from "@/components/blocks";
+import { Section, TestimonialCard, StaggerGrid, StaggerItem, lift } from "@/components/blocks";
 import { SectionHeading } from "@/components/ui";
-import { TESTIMONIALS } from "@/constants/home";
-import { ROUTES } from "@/router/routes";
 
-/** Masonry art-direction: cards drop from alternating directions with a slight tilt. */
+type YouTubeTestimonial = {
+  id: string;
+  quote: string;
+  name: string;
+  role: string;
+  avatar?: string;
+  sourceUrl: string;
+  publishedAt?: string;
+};
+
 const reviewCardVariants = (index: number): Variants => ({
   hidden: {
     opacity: 0,
@@ -19,46 +27,61 @@ const reviewCardVariants = (index: number): Variants => ({
   },
 });
 
-/** Figma masonry vertical shifts (also 4 unique). */
 const LIFTS = ["md:-top-10", "md:top-12", "md:-top-8", "md:top-10"];
 
 function Testimonials() {
+  const [items, setItems] = useState<YouTubeTestimonial[]>([]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch("/api/youtube-testimonials", { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load testimonials");
+        return response.json() as Promise<{ items?: YouTubeTestimonial[] }>;
+      })
+      .then((data) => setItems(data.items ?? []))
+      .catch(() => {
+        if (!controller.signal.aborted) setItems([]);
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  if (items.length === 0) return null;
+
   return (
     <Section
       tone="background"
-      containerClassName="pt-16 pb-16 md:pt-40 md:pb-24"
+      containerClassName="pt-16 pb-16 md:pt-32 md:pb-24"
     >
       <SectionHeading
         align="center"
-        eyebrow="آراء العملاء والطلاب"
-        title="ماذا يقول عنا عملاؤنا"
+        eyebrow="آراء من مجتمع خوارزم"
+        title="كلماتكم عن تجربتكم معنا"
       />
 
-      {/* Flush 2×2 masonry (zero gaps in the design); the cards rise in one after another on scroll. */}
       <StaggerGrid
         className="mt-10 md:mt-16 md:grid-cols-2 md:items-start"
         viewport={{ once: true, amount: 0.15 }}
       >
-        {TESTIMONIALS.map((t, i) => (
-          <StaggerItem key={`${t.name}-${i}`} variants={reviewCardVariants(i)} className={lift(i, LIFTS)}>
+        {items.map((item, i) => (
+          <StaggerItem
+            key={item.id}
+            variants={reviewCardVariants(i)}
+            className={lift(i, LIFTS)}
+          >
             <TestimonialCard
               index={i}
-              quote={t.quote}
-              name={t.name}
-              role={t.role}
-              avatar={t.avatar}
+              quote={item.quote}
+              name={item.name}
+              role={item.role}
+              avatar={item.avatar}
+              sourceUrl={item.sourceUrl}
             />
           </StaggerItem>
         ))}
       </StaggerGrid>
-
-      <SectionAction
-        href={ROUTES.about}
-        variant="surface"
-        rowClassName="mt-10 md:mt-16"
-      >
-        كل الآراء
-      </SectionAction>
     </Section>
   );
 }
