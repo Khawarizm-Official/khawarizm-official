@@ -10,6 +10,8 @@ type CourseCardProps = {
   title: string;
   body: string;
   href: string;
+  youtubeUrl?: string;
+  communityUrl?: string;
   className?: string;
 };
 
@@ -21,6 +23,8 @@ function CourseCard({
   title,
   body,
   href,
+  youtubeUrl,
+  communityUrl,
   className,
 }: CourseCardProps) {
   return (
@@ -56,9 +60,21 @@ function CourseCard({
         <p className="mt-3.5 text-base leading-7.5 text-navy-muted">{body}</p>
       </div>
 
-      <TextLink href={href} tone="dark" className="mt-9">
-        اعرف المزيد
-      </TextLink>
+      <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <TextLink href={youtubeUrl ?? href} tone="dark">
+          شاهد الكورس على YouTube
+        </TextLink>
+        {communityUrl ? (
+          <a
+            href={communityUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-sans text-sm font-semibold text-white underline decoration-gold underline-offset-4 transition-colors hover:text-gold"
+          >
+            جروب المتابعة
+          </a>
+        ) : null}
+      </div>
     </article>
   );
 }
