@@ -75,7 +75,6 @@ function Footer() {
           </h2>
           <ul className="flex max-w-56 flex-wrap justify-center gap-3 md:justify-start" aria-label="حسابات خوارزم">
             {SOCIAL_LINKS.map((social) => {
-              const Icon = SOCIAL_ICONS[social.label];
               return (
                 <li key={social.label}>
                   <a
