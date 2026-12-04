@@ -31,6 +31,8 @@ function Courses() {
               title={course.title}
               body={course.description}
               href={ROUTES.courses}
+              youtubeUrl={course.youtubeUrl}
+              communityUrl={course.communityUrl}
             />
           </StaggerItem>
         ))}
