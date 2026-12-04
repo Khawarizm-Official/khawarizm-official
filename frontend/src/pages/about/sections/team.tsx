@@ -18,6 +18,7 @@ export function AboutTeam() {
                 image={member.image}
                 name={member.name}
                 role={member.role}
+                links={member.links}
               />
             </StaggerItem>
           ))}
