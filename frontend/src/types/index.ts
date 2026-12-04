@@ -32,6 +32,8 @@ export type Course = {
   level: string;
   duration: string;
   description: string;
+  youtubeUrl?: string;
+  communityUrl?: string;
 };
 
 export type Testimonial = {
