@@ -15,7 +15,13 @@ const linkClass =
 function Header() {
   const [open, setOpen] = useState(false);
   const { pathname, hash } = useLocation();
-  const isActive = (href: string) => href.startsWith("/#") ? pathname === "/" && hash === href.slice(1) : pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
+  const isActive = (href: string) => {
+    if (href.startsWith("/#")) {
+      const sectionRoute = "/" + href.slice(2);
+      return (pathname === "/" && hash === href.slice(1)) || pathname === sectionRoute;
+    }
+    return pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
+  };
 
   useEffect(() => {
     if (!open) return;
