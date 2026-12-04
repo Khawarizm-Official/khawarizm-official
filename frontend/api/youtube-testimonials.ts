@@ -89,6 +89,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     const items = (data.items ?? [])
       .map(mapThread)
       .filter((item): item is NonNullable<typeof item> => item !== null)
+      .filter((item) => item.authorKey !== channelId)
       .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
       .filter((item) => {
         if (uniqueAuthors.has(item.authorKey)) return false;
