@@ -56,7 +56,7 @@ export function MemberCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${link.label} - ${name}`}
-              className="inline-flex items-center gap-2 rounded-md border border-navy-border px-3 py-2 text-sm font-medium text-white/85 transition-colors hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:border-brand hover:bg-brand hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
               <Icon aria-hidden="true" className="size-4" />
               <span>{link.label}</span>
