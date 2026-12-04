@@ -10,7 +10,7 @@ import { Container } from "./container";
 import { Logo } from "./logo";
 
 const linkClass =
-  "rounded-lg px-3 py-2 font-sans text-sm font-semibold text-white/75 transition-colors hover:bg-white/8 hover:text-brand";
+  "relative rounded-lg px-3 py-2 font-sans text-sm font-semibold text-white/75 transition-colors after:absolute after:bottom-1 after:right-3 after:h-0.5 after:w-0 after:rounded-full after:bg-brand after:transition-all after:duration-300 hover:bg-white/8 hover:text-brand hover:after:w-[calc(100%-1.5rem)]";
 
 function Header() {
   const [open, setOpen] = useState(false);
@@ -41,7 +41,7 @@ function Header() {
           <ul className="flex items-center gap-1 lg:gap-2">
             {NAV_ITEMS.map((item) => (
               <li key={item.label}>
-                <RouteLink href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={cn(linkClass, isActive(item.href) && "bg-brand/15 text-brand ring-1 ring-inset ring-brand/35 shadow-[0_0_18px_rgba(212,175,55,0.12)]")}>
+                <RouteLink href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={cn(linkClass, isActive(item.href) && "bg-brand/15 text-brand ring-1 ring-inset ring-brand/35 shadow-[0_0_18px_rgba(212,175,55,0.12)] after:w-[calc(100%-1.5rem)]")}>
                   {item.label}
                 </RouteLink>
               </li>
@@ -56,7 +56,7 @@ function Header() {
             "hidden shrink-0 items-center gap-2 md:inline-flex",
           )}
         >
-          تواصل معنا
+          ابدأ مشروعك
           <ArrowUpLeft className="size-4" />
         </RouteLink>
 
@@ -107,7 +107,7 @@ function Header() {
                   "mt-3 flex w-full items-center justify-center gap-2",
                 )}
               >
-                تواصل معنا
+                ابدأ مشروعك
                 <ArrowUpLeft className="size-4" />
               </RouteLink>
             </Container>
