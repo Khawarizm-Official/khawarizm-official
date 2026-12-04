@@ -2,7 +2,6 @@ import { Lightbulb, Rocket } from "lucide-react";
 import { motion } from "motion/react";
 import { Container } from "@/components/layout";
 import { fadeUpItem, staggerContainer } from "@/components/motion";
-import { ABOUT_STATS } from "@/constants/about";
 import { cn } from "@/lib/utils";
 
 const cards = [
@@ -12,10 +11,9 @@ const cards = [
 
 type AboutIdentityProps = {
   staggerCards?: boolean;
-  staggerStats?: boolean;
 };
 
-export function AboutIdentity({ staggerCards = false, staggerStats = false }: AboutIdentityProps) {
+export function AboutIdentity({ staggerCards = false }: AboutIdentityProps) {
   return (
     <section className="bg-background pb-24">
       <Container>
@@ -36,14 +34,6 @@ export function AboutIdentity({ staggerCards = false, staggerStats = false }: Ab
             ))}
           </motion.div>
         </div>
-        <motion.dl variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} className="mt-20 grid overflow-hidden rounded-md border border-border md:grid-cols-3">
-          {ABOUT_STATS.map((stat, index) => (
-            <motion.div key={stat.label} variants={fadeUpItem} className={cn("relative flex flex-col-reverse gap-1.5 border-border px-8 py-10 md:px-10 md:py-11 md:border-l", staggerStats && (index === 0 ? "md:-top-3" : index === 1 ? "md:top-6" : "md:-top-2"))}>
-              <dt className="text-xl leading-9 text-foreground">{stat.label}</dt>
-              <dd dir="ltr" className="text-right font-display text-[40px] font-extrabold leading-14 text-foreground">{stat.value}</dd>
-            </motion.div>
-          ))}
-        </motion.dl>
       </Container>
     </section>
   );
