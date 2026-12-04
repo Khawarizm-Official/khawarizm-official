@@ -1,4 +1,3 @@
-import { Instagram, Linkedin, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type MemberLink = {
@@ -41,15 +40,7 @@ export function MemberCard({
       <p className="mt-1 text-base text-navy-muted">{role}</p>
 
       <div className="mt-5 flex flex-wrap gap-2">
-        {links.map((link) => {
-          const Icon =
-            link.platform === "linkedin"
-              ? Linkedin
-              : link.platform === "instagram"
-                ? Instagram
-                : Globe;
-
-          return (
+        {links.map((link) => (
             <a
               key={link.platform}
               href={link.href}
@@ -58,11 +49,9 @@ export function MemberCard({
               aria-label={`${link.label} - ${name}`}
               className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:border-brand hover:bg-brand hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
-              <Icon aria-hidden="true" className="size-4" />
               <span>{link.label}</span>
             </a>
-          );
-        })}
+        ))}
       </div>
     </article>
   );
