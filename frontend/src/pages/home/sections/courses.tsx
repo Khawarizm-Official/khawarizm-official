@@ -1,18 +1,15 @@
-import { Section, SectionAction, CourseCard, StaggerGrid, StaggerItem, lift } from "@/components/blocks";
+import { Section, SectionAction, CourseCard, StaggerGrid, StaggerItem } from "@/components/blocks";
 import { SectionHeading } from "@/components/ui";
 import { COURSES } from "@/constants/home";
 import { ROUTES } from "@/router/routes";
 
-/** Figma staggering on the ordered course trio. */
-const LIFTS = ["md:-top-10", "md:top-8", "md:-top-6"];
-
-/** Navy band continuing Works. Card anatomy: index + level/duration, divider, name/summary/link; stagger in, hover-lift. */
+/** Featured courses are displayed as full-width horizontal cards. */
 function Courses() {
   return (
     <Section
       id="courses"
       tone="navy"
-      containerClassName="pt-16 pb-16 md:pt-40 md:pb-24"
+      containerClassName="pt-16 pb-16 md:pt-28 md:pb-24"
     >
       <SectionHeading
         tone="dark"
@@ -21,9 +18,9 @@ function Courses() {
         title="ابدأ رحلتك في البرمجة"
       />
 
-      <StaggerGrid tag="ol" className="mt-10 gap-8 md:mt-16 md:grid-cols-3">
+      <StaggerGrid tag="ol" className="mt-10 gap-7 md:mt-14 md:grid-cols-1">
         {COURSES.map((course, i) => (
-          <StaggerItem key={course.title} className={lift(i, LIFTS)}>
+          <StaggerItem key={course.title}>
             <CourseCard
               index={i + 1}
               level={course.level}
@@ -38,7 +35,7 @@ function Courses() {
         ))}
       </StaggerGrid>
 
-      <SectionAction href={ROUTES.courses} variant="light" rowClassName="mt-12">
+      <SectionAction href={ROUTES.courses} variant="light" rowClassName="mt-10">
         كل الدورات
       </SectionAction>
     </Section>
