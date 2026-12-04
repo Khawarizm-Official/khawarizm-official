@@ -28,6 +28,7 @@ export const SOCIAL_LINKS = [
   { label: "Facebook", href: "https://facebook.com/khawarizm.official" },
   { label: "LinkedIn", href: "https://linkedin.com/company/khawarizm-tech" },
   { label: "YouTube", href: "https://www.youtube.com/@KhawarizmOfficial" },
+  { label: "Linktree", href: "https://linktr.ee/khawarizm.official" },
 ] as const;
 
 export const WHATSAPP_LINKS = [
