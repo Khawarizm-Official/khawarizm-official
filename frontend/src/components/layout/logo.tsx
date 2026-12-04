@@ -16,9 +16,13 @@ export function Logo({ className }: { className?: string }) {
     >
       <img
         src="/assets/brand/logo.svg"
-        alt="خوارزم"
+        alt=""
+        aria-hidden="true"
         className="h-16 w-16 rounded-md object-contain"
       />
+      <span className="font-heading text-xl font-bold text-brand md:text-2xl">
+        {SITE.name}
+      </span>
     </Link>
   );
 }
