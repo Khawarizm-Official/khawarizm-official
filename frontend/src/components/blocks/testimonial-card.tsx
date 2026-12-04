@@ -1,4 +1,4 @@
-import { Youtube } from "lucide-react";
+import { Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const RATING_STRIPS = [
@@ -45,7 +45,7 @@ function TestimonialCard({
     >
       {sourceUrl ? (
         <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#e62117]">
-          <Youtube className="size-5" />
+          <Play className="size-5 fill-current" />
           تعليق من YouTube
         </div>
       ) : (
@@ -87,7 +87,7 @@ function TestimonialCard({
               className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#c5221f] underline-offset-4 hover:underline"
             >
               عرض التعليق الأصلي
-              <Youtube className="size-4" />
+              <Play className="size-4 fill-current" />
             </a>
           ) : null}
         </div>
