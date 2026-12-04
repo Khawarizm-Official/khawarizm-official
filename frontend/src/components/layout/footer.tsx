@@ -1,5 +1,20 @@
-import { AtSign, Send, Share2 } from "lucide-react";
+import {
+  Facebook,
+  Instagram,
+  Linkedin,
+  Mail,
+  MessageCircle,
+  Music2,
+  Phone,
+  Youtube,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router";
+import {
+  CONTACT_CHANNELS,
+  SOCIAL_LINKS,
+  WHATSAPP_LINKS,
+} from "@/constants/contact";
 import {
   FOOTER_LEGAL,
   FOOTER_MENU,
@@ -12,11 +27,13 @@ import { cn } from "@/lib/utils";
 import { RouteLink } from "@/components/ui";
 import { Container } from "./container";
 
-const SOCIALS = [
-  { label: "البريد الإلكتروني", href: "#", icon: AtSign },
-  { label: "الرسائل", href: "#", icon: Send },
-  { label: "المشاركة", href: "#", icon: Share2 },
-] as const;
+const SOCIAL_ICONS: Record<(typeof SOCIAL_LINKS)[number]["label"], LucideIcon> = {
+  Instagram,
+  TikTok: Music2,
+  Facebook,
+  LinkedIn: Linkedin,
+  YouTube: Youtube,
+};
 
 function FooterColumn({ title, items }: { title: string; items: NavItem[] }) {
   return (
@@ -43,50 +60,97 @@ function FooterColumn({ title, items }: { title: string; items: NavItem[] }) {
   );
 }
 
-/** Cream footer: wordmark + two link columns + gold social circles on one row (stacked and centered on mobile), then a divider and legal bar. */
 function Footer() {
   return (
     <footer className="bg-background pt-16 md:pt-24">
-      <Container className="flex flex-col items-center gap-10 md:flex-row md:items-start md:justify-between md:gap-8">
-        <Link
-          to={ROUTES.home}
-          aria-label={`${SITE.name} — الرئيسية`}
-          className="font-heading text-xl font-bold text-foreground md:text-2xl"
-        >
-          {SITE.name}
-        </Link>
+      <Container className="grid grid-cols-1 justify-items-center gap-10 sm:grid-cols-2 md:grid-cols-3 md:justify-items-start lg:grid-cols-5">
+        <div className="flex flex-col items-center gap-3 text-center md:items-start md:text-right">
+          <Link
+            to={ROUTES.home}
+            aria-label={`${SITE.name} — الرئيسية`}
+            className="font-heading text-xl font-bold text-foreground md:text-2xl"
+          >
+            {SITE.name}
+          </Link>
+          <p className="max-w-56 text-sm leading-7 text-muted">
+            لأن البرمجة ليست مادة تُحفَظ… بل عقلٌ يُبنى.
+          </p>
+        </div>
+
         <FooterColumn title="القائمة" items={FOOTER_MENU} />
         <FooterColumn title="خدماتنا" items={FOOTER_SERVICES} />
 
-        <ul className="flex items-center gap-3" aria-label="حساباتنا">
-          {SOCIALS.map((social) => (
-            <li key={social.label}>
-              <a
-                href={social.href}
-                aria-label={social.label}
-                className="flex size-12 items-center justify-center rounded-full bg-brand text-navy transition-colors hover:bg-brand-hover"
-              >
-                <social.icon className="size-5" strokeWidth={1.75} />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="flex flex-col items-center gap-4 md:items-start">
+          <h2 className="font-heading text-base font-medium leading-7 text-brand-ink">
+            تابعنا
+          </h2>
+          <ul className="flex max-w-56 flex-wrap justify-center gap-3 md:justify-start" aria-label="حسابات خوارزم">
+            {SOCIAL_LINKS.map((social) => {
+              const Icon = SOCIAL_ICONS[social.label];
+              return (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    title={social.label}
+                    className="flex size-11 items-center justify-center rounded-full bg-brand text-navy transition-colors hover:bg-brand-hover"
+                  >
+                    <Icon className="size-5" strokeWidth={1.8} />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div className="flex flex-col items-center gap-4 md:items-start">
+          <h2 className="font-heading text-base font-medium leading-7 text-brand-ink">
+            تواصل معنا
+          </h2>
+          <ul className="flex flex-col items-center gap-2.5 md:items-start">
+            {WHATSAPP_LINKS.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm leading-7 text-foreground transition-colors hover:text-brand-ink"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+            {CONTACT_CHANNELS.filter((item) => item.label !== "واتساب").map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm leading-7 text-foreground transition-colors hover:text-brand-ink"
+                >
+                  {item.value}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Container>
 
-      <Container className="mt-14 pb-10 md:mt-24">
+      <Container className="mt-14 pb-10 md:mt-20">
         <div className="border-t border-border pt-8">
           <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-            <p className="font-sans text-base leading-7.5 text-muted">
-              © {new Date().getFullYear()} أكاديمية {SITE.name}. جميع الحقوق
-              محفوظة.
+            <p className="font-sans text-sm leading-7.5 text-muted">
+              © {new Date().getFullYear()} أكاديمية {SITE.name}. جميع الحقوق محفوظة.
             </p>
-            <ul className="flex items-center gap-10 md:gap-16">
+            <ul className="flex items-center gap-8 md:gap-12">
               {FOOTER_LEGAL.map((item) => (
                 <li key={item.label}>
                   <RouteLink
                     href={item.href}
                     className={cn(
-                      "font-sans text-base leading-7.5 text-foreground",
+                      "font-sans text-sm leading-7.5 text-foreground",
                       "transition-colors hover:text-brand-ink",
                     )}
                   >
