@@ -17,7 +17,7 @@ export const HERO_IMAGES: HeroImages = {
   portrait: heroPortrait,
 };
 
-/* Academy-owned numbers, courses, and testimonials remain intentionally open until the owner supplies them. */
+/* Keep academy-owned statistics and testimonials unpublished until verified data is supplied. */
 
 export const STATS: Stat[] = [
   { value: "[00]", label: "عدد الطلاب" },
@@ -132,22 +132,13 @@ export const PROJECTS: Project[] = [
 
 export const COURSES: Course[] = [
   {
-    title: "[اسم الدورة ١]",
-    level: "دورة تقنية",
-    duration: "[مدة الدورة]",
-    description: "[وصف مختصر للدورة]",
-  },
-  {
-    title: "[اسم الدورة ٢]",
-    level: "دورة تقنية",
-    duration: "[مدة الدورة]",
-    description: "[وصف مختصر للدورة]",
-  },
-  {
-    title: "[اسم الدورة ٣]",
-    level: "دورة تقنية",
-    duration: "[مدة الدورة]",
-    description: "[وصف مختصر للدورة]",
+    title: "تعلم Go (Golang) بالعربي",
+    level: "لمن لديه أساسيات البرمجة",
+    duration: "5 فيديوهات حاليًا · جاري النشر",
+    description:
+      "كورس مجاني يعرّفك بلغة Go واستخداماتها، ويتناول Goroutines ومكتبات مهمة وتطبيقات عملية تساعدك على بناء خبرة ومشاريع لملفك الشخصي.",
+    youtubeUrl: "https://youtube.com/playlist?list=PLbSL3giyvFyc",
+    communityUrl: "https://chat.whatsapp.com/IwVUD18l7wTKwBPh6sZ0LG?s=cl&p=a&iam=2",
   },
 ];
 
