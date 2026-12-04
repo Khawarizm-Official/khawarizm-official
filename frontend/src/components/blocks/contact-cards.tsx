@@ -15,7 +15,6 @@ type ContactCardsProps = {
   className?: string;
 };
 
-/** The bordered channel strip (call–mail–address): gold icon disc, label, big value on a hairline three-column band. Reachable channels render as links. */
 function ContactCards({ cards, className }: ContactCardsProps) {
   return (
     <div className={cn("grid border-y border-border md:grid-cols-3", className)}>
@@ -35,6 +34,8 @@ function ContactCards({ cards, className }: ContactCardsProps) {
           {href ? (
             <a
               href={href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-5 inline-block text-xl text-foreground transition-colors hover:text-brand-ink"
             >
               {value}
