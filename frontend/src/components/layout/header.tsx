@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpLeft } from "lucide-react";
 import { buttonVariants, RouteLink } from "@/components/ui";
 import { NAV_ITEMS } from "@/constants/site";
 import { ROUTES } from "@/router/routes";
@@ -9,9 +9,8 @@ import { Container } from "./container";
 import { Logo } from "./logo";
 
 const linkClass =
-  "rounded-sm font-sans text-base text-white/70 transition-colors hover:text-brand";
+  "rounded-lg px-3 py-2 font-sans text-sm font-semibold text-white/75 transition-colors hover:bg-white/8 hover:text-brand";
 
-/** Indigo top bar; collapses into a toggled panel below `md`. */
 function Header() {
   const [open, setOpen] = useState(false);
 
@@ -25,12 +24,12 @@ function Header() {
   }, [open]);
 
   return (
-    <header className="bg-navy text-navy-foreground">
-      <Container className="flex h-20 items-center justify-between gap-6">
-        <Logo className="text-white" />
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-navy/95 text-navy-foreground shadow-lg shadow-navy/10 backdrop-blur-xl">
+      <Container className="flex h-[76px] items-center justify-between gap-4 md:h-20 md:gap-6">
+        <Logo className="shrink-0 text-white" />
 
-        <nav aria-label="التنقل الرئيسي" className="hidden md:block">
-          <ul className="flex items-center gap-6">
+        <nav aria-label="التنقل الرئيسي" className="hidden flex-1 justify-center md:flex">
+          <ul className="flex items-center gap-1 lg:gap-2">
             {NAV_ITEMS.map((item) => (
               <li key={item.label}>
                 <RouteLink href={item.href} className={linkClass}>
@@ -45,10 +44,11 @@ function Header() {
           href={ROUTES.contact}
           className={cn(
             buttonVariants({ variant: "light", size: "lg" }),
-            "hidden md:inline-flex",
+            "hidden shrink-0 items-center gap-2 md:inline-flex",
           )}
         >
           تواصل معنا
+          <ArrowUpLeft className="size-4" />
         </RouteLink>
 
         <button
@@ -57,7 +57,7 @@ function Header() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex size-12 items-center justify-center rounded-md border border-white text-white md:hidden"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-brand/60 hover:text-brand md:hidden"
         >
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
@@ -70,32 +70,35 @@ function Header() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="overflow-hidden border-t border-white/10 md:hidden"
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="overflow-hidden border-t border-white/10 bg-navy md:hidden"
           >
             <Container className="py-4">
-              <ul className="flex flex-col">
-                {NAV_ITEMS.map((item) => (
-                  <li key={item.label}>
-                    <RouteLink
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className="block border-b border-white/10 py-3 font-sans text-base text-white"
-                    >
-                      {item.label}
-                    </RouteLink>
-                  </li>
-                ))}
-              </ul>
+              <nav aria-label="التنقل على الهاتف">
+                <ul className="grid grid-cols-2 gap-2">
+                  {NAV_ITEMS.map((item) => (
+                    <li key={item.label}>
+                      <RouteLink
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        className="block rounded-lg border border-white/10 bg-white/[0.035] px-4 py-3 font-sans text-sm font-semibold text-white transition hover:border-brand/50 hover:text-brand"
+                      >
+                        {item.label}
+                      </RouteLink>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
               <RouteLink
                 href={ROUTES.contact}
                 onClick={() => setOpen(false)}
                 className={cn(
                   buttonVariants({ variant: "primary", size: "lg" }),
-                  "mt-4 w-full",
+                  "mt-3 flex w-full items-center justify-center gap-2",
                 )}
               >
                 تواصل معنا
+                <ArrowUpLeft className="size-4" />
               </RouteLink>
             </Container>
           </motion.div>
