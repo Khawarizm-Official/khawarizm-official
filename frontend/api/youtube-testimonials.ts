@@ -1,9 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 
 type ApiRequest = IncomingMessage & { url?: string };
-type ApiResponse = ServerResponse<IncomingMessage> & {
-  statusCode: number;
-};
+type ApiResponse = ServerResponse<IncomingMessage> & { statusCode: number };
 
 type YouTubeThread = {
   id: string;
@@ -14,7 +12,6 @@ type YouTubeThread = {
       snippet?: {
         authorDisplayName?: string;
         authorProfileImageUrl?: string;
-        authorChannelUrl?: string;
         textDisplay?: string;
         publishedAt?: string;
       };
@@ -29,10 +26,35 @@ function send(res: ApiResponse, status: number, payload: unknown) {
   res.end(JSON.stringify(payload));
 }
 
+async function youtubeGet<T>(path: string, params: Record<string, string>, apiKey: string) {
+  const query = new URLSearchParams({ ...params, key: apiKey });
+  const response = await fetch(`https://youtube.googleapis.com/youtube/v3/${path}?${query}`);
+  if (!response.ok) throw new Error("YouTube API request failed");
+  return (await response.json()) as T;
+}
+
+function mapThread(thread: YouTubeThread) {
+  const comment = thread.snippet?.topLevelComment;
+  const snippet = comment?.snippet;
+  const videoId = thread.snippet?.videoId;
+  if (!comment?.id || !snippet?.textDisplay || !videoId) return null;
+
+  return {
+    threadId: thread.id,
+    id: comment.id,
+    quote: snippet.textDisplay,
+    name: snippet.authorDisplayName ?? "YouTube user",
+    avatar: snippet.authorProfileImageUrl ?? "",
+    role: "تعليق على YouTube",
+    sourceUrl: `https://www.youtube.com/watch?v=${videoId}&lc=${comment.id}`,
+    publishedAt: snippet.publishedAt ?? "",
+  };
+}
+
 /**
- * Only returns comment threads explicitly approved by the channel owner.
- * Configure YOUTUBE_API_KEY and comma-separated YOUTUBE_TESTIMONIAL_THREAD_IDS
- * in the Vercel project environment. Never expose the API key to the browser.
+ * With no approved thread IDs, returns a private-to-the-workflow candidate list
+ * (still public YouTube comments) so the owner can choose what to feature.
+ * The public testimonials UI only renders the approved IDs in the env allowlist.
  */
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== "GET") {
@@ -41,7 +63,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   const apiKey = process.env.YOUTUBE_API_KEY;
-  const threadIds = (process.env.YOUTUBE_TESTIMONIAL_THREAD_IDS ?? "")
+  const approvedIds = (process.env.YOUTUBE_TESTIMONIAL_THREAD_IDS ?? "")
     .split(",")
     .map((id) => id.trim())
     .filter(Boolean)
@@ -51,45 +73,51 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return send(res, 503, { error: "YouTube integration is not configured yet." });
   }
 
-  if (threadIds.length === 0) {
-    return send(res, 200, { items: [] });
-  }
-
   try {
-    const params = new URLSearchParams({
-      part: "snippet",
-      id: threadIds.join(","),
-      textFormat: "plainText",
-      key: apiKey,
-    });
-    const response = await fetch(
-      `https://youtube.googleapis.com/youtube/v3/commentThreads?${params.toString()}`,
-    );
+    let threads: YouTubeThread[];
 
-    if (!response.ok) {
-      return send(res, 502, { error: "YouTube comments could not be loaded." });
+    if (approvedIds.length > 0) {
+      const data = await youtubeGet<{ items?: YouTubeThread[] }>(
+        "commentThreads",
+        {
+          part: "snippet",
+          id: approvedIds.join(","),
+          textFormat: "plainText",
+        },
+        apiKey,
+      );
+      threads = data.items ?? [];
+      return send(res, 200, {
+        items: threads.map(mapThread).filter(Boolean).map(({ threadId: _threadId, ...item }) => item),
+      });
     }
 
-    const data = (await response.json()) as { items?: YouTubeThread[] };
-    const items = (data.items ?? []).flatMap((thread) => {
-      const comment = thread.snippet?.topLevelComment;
-      const snippet = comment?.snippet;
-      const videoId = thread.snippet?.videoId;
-      if (!comment?.id || !snippet?.textDisplay || !videoId) return [];
+    const channel = await youtubeGet<{ items?: Array<{ id: string }> }>(
+      "channels",
+      { part: "id", forHandle: "KhawarizmOfficial" },
+      apiKey,
+    );
+    const channelId = channel.items?.[0]?.id;
+    if (!channelId) return send(res, 404, { error: "Khawarizm channel was not found." });
 
-      return [{
-        id: comment.id,
-        quote: snippet.textDisplay,
-        name: snippet.authorDisplayName ?? "YouTube user",
-        avatar: snippet.authorProfileImageUrl ?? "",
-        role: "تعليق على YouTube",
-        sourceUrl: `https://www.youtube.com/watch?v=${videoId}&lc=${comment.id}`,
-        publishedAt: snippet.publishedAt ?? "",
-      }];
+    const data = await youtubeGet<{ items?: YouTubeThread[] }>(
+      "commentThreads",
+      {
+        part: "snippet",
+        allThreadsRelatedToChannelId: channelId,
+        maxResults: "100",
+        textFormat: "plainText",
+      },
+      apiKey,
+    );
+
+    const candidates = (data.items ?? []).map(mapThread).filter(Boolean);
+    return send(res, 200, {
+      items: [],
+      candidates,
+      note: "Choose the comments you have permission to feature, then add their threadId values to YOUTUBE_TESTIMONIAL_THREAD_IDS.",
     });
-
-    return send(res, 200, { items });
   } catch {
-    return send(res, 500, { error: "Unexpected error while loading YouTube comments." });
+    return send(res, 502, { error: "YouTube comments could not be loaded. Check the API key and YouTube Data API access." });
   }
 }
