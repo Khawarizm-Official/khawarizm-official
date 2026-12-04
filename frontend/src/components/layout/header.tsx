@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X, ArrowUpLeft } from "lucide-react";
 import { buttonVariants, RouteLink } from "@/components/ui";
@@ -13,6 +14,8 @@ const linkClass =
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const { pathname, hash } = useLocation();
+  const isActive = (href: string) => href.startsWith("/#") ? pathname === "/" && hash === href.slice(1) : pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
 
   useEffect(() => {
     if (!open) return;
@@ -32,7 +35,7 @@ function Header() {
           <ul className="flex items-center gap-1 lg:gap-2">
             {NAV_ITEMS.map((item) => (
               <li key={item.label}>
-                <RouteLink href={item.href} className={linkClass}>
+                <RouteLink href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={cn(linkClass, isActive(item.href) && "bg-brand/15 text-brand ring-1 ring-inset ring-brand/35 shadow-[0_0_18px_rgba(212,175,55,0.12)]")}>
                   {item.label}
                 </RouteLink>
               </li>
@@ -81,7 +84,8 @@ function Header() {
                       <RouteLink
                         href={item.href}
                         onClick={() => setOpen(false)}
-                        className="block rounded-lg border border-white/10 bg-white/[0.035] px-4 py-3 font-sans text-sm font-semibold text-white transition hover:border-brand/50 hover:text-brand"
+                        aria-current={isActive(item.href) ? "page" : undefined}
+                        className={cn("block rounded-lg border px-4 py-3 font-sans text-sm font-semibold transition", isActive(item.href) ? "border-brand/60 bg-brand/15 text-brand shadow-[0_0_18px_rgba(212,175,55,0.12)]" : "border-white/10 bg-white/[0.035] text-white hover:border-brand/50 hover:text-brand")}
                       >
                         {item.label}
                       </RouteLink>
