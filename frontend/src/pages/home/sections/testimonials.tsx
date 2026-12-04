@@ -48,8 +48,6 @@ function Testimonials() {
     return () => controller.abort();
   }, []);
 
-  if (items.length === 0) return null;
-
   return (
     <Section
       tone="background"
@@ -61,27 +59,47 @@ function Testimonials() {
         title="كلماتكم عن تجربتكم معنا"
       />
 
-      <StaggerGrid
-        className="mt-10 md:mt-16 md:grid-cols-2 md:items-start"
-        viewport={{ once: true, amount: 0.15 }}
-      >
-        {items.map((item, i) => (
-          <StaggerItem
-            key={item.id}
-            variants={reviewCardVariants(i)}
-            className={lift(i, LIFTS)}
+      {items.length > 0 ? (
+        <StaggerGrid
+          className="mt-10 md:mt-16 md:grid-cols-2 md:items-start"
+          viewport={{ once: true, amount: 0.15 }}
+        >
+          {items.map((item, i) => (
+            <StaggerItem
+              key={item.id}
+              variants={reviewCardVariants(i)}
+              className={lift(i, LIFTS)}
+            >
+              <TestimonialCard
+                index={i}
+                quote={item.quote}
+                name={item.name}
+                role={item.role}
+                avatar={item.avatar}
+                sourceUrl={item.sourceUrl}
+              />
+            </StaggerItem>
+          ))}
+        </StaggerGrid>
+      ) : (
+        <div className="mx-auto mt-10 max-w-2xl border border-border bg-surface px-6 py-10 text-center md:mt-16 md:px-12">
+          <p className="font-heading text-lg font-bold text-foreground">
+            آراء مجتمع خوارزم هتظهر هنا قريبًا
+          </p>
+          <p className="mt-3 leading-8 text-muted">
+            بنراجع التعليقات المنشورة على قناتنا قبل عرضها هنا، علشان كل رأي
+            يكون حقيقي ومنسوب لصاحبه.
+          </p>
+          <a
+            href="https://www.youtube.com/@KhawarizmOfficial"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center justify-center rounded-md bg-foreground px-6 py-3 font-semibold text-background transition-opacity hover:opacity-85"
           >
-            <TestimonialCard
-              index={i}
-              quote={item.quote}
-              name={item.name}
-              role={item.role}
-              avatar={item.avatar}
-              sourceUrl={item.sourceUrl}
-            />
-          </StaggerItem>
-        ))}
-      </StaggerGrid>
+            زوروا قناتنا على YouTube
+          </a>
+        </div>
+      )}
     </Section>
   );
 }
