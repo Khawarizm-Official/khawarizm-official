@@ -22,8 +22,8 @@ export function MemberCard({
         className,
       )}
     >
-      <div className="flex h-64 items-end justify-center overflow-hidden rounded-md bg-navy-surface">
-        <img src={image} alt="" className="h-full w-full object-contain object-bottom" />
+      <div className="aspect-[4/5] w-full overflow-hidden rounded-md bg-navy-surface">
+        <img src={image} alt={name} className="h-full w-full object-cover object-center" />
       </div>
       <h3 className="mt-6 font-heading text-xl font-bold text-white">{name}</h3>
       <p className="mt-1 text-base text-navy-muted">{role}</p>
