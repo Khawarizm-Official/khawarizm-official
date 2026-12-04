@@ -87,9 +87,12 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         apiKey,
       );
       threads = data.items ?? [];
-      return send(res, 200, {
-        items: threads.map(mapThread).filter(Boolean).map(({ threadId: _threadId, ...item }) => item),
-      });
+      const approvedItems = threads
+        .map(mapThread)
+        .filter((item): item is NonNullable<typeof item> => item !== null)
+        .map(({ threadId: _threadId, ...item }) => item);
+
+      return send(res, 200, { items: approvedItems });
     }
 
     const channel = await youtubeGet<{ items?: Array<{ id: string }> }>(
@@ -111,7 +114,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       apiKey,
     );
 
-    const candidates = (data.items ?? []).map(mapThread).filter(Boolean);
+    const candidates = (data.items ?? [])
+      .map(mapThread)
+      .filter((item): item is NonNullable<typeof item> => item !== null);
     return send(res, 200, {
       items: [],
       candidates,
