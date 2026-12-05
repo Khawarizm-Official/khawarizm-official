@@ -26,7 +26,7 @@ function PageIntro({
       )}
       <h1
         className={cn(
-          "font-display text-5xl font-extrabold leading-[1.25] text-foreground md:text-7xl",
+          "font-display text-[44px] font-extrabold leading-[60px] text-foreground md:text-[72px] md:leading-[92px]",
           eyebrow && "mt-4",
         )}
       >
