@@ -96,7 +96,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         uniqueAuthors.add(item.authorKey);
         return true;
       })
-      .slice(0, 4)
+      .slice(0, 2)
       .map(({ authorKey: _authorKey, ...item }) => item);
 
     return send(res, 200, { items });
