@@ -53,7 +53,7 @@ function ContactPage() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "sending") return;
+    if (status === "sending" || status === "success") return;
 
     const form = event.currentTarget;
     const formData = new FormData(form);
@@ -150,6 +150,26 @@ function ContactPage() {
               <p className="mt-2 text-sm leading-7 text-muted">املأ البيانات دي، ورسالتك هتوصل لفريقنا مباشرة.</p>
             </div>
 
+            {status === "success" ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="flex min-h-80 flex-col items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50/70 px-5 py-10 text-center"
+              >
+                <span className="flex size-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                  <CheckCircle2 className="size-9" />
+                </span>
+                <h3 className="mt-5 font-heading text-2xl font-bold text-emerald-900">
+                  تم إرسال رسالتك بنجاح!
+                </h3>
+                <p className="mt-3 max-w-sm text-sm leading-7 text-emerald-800/80">
+                  شكرًا لتواصلك مع خوارزم. استلمنا رسالتك، وفريقنا هيراجعها ويتواصل معاك في أقرب وقت.
+                </p>
+                <p className="mt-5 text-xs font-medium text-emerald-700">
+                  مش محتاج تبعت الرسالة مرة تانية.
+                </p>
+              </div>
+            ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="الاسم بالكامل">
@@ -226,6 +246,7 @@ function ContactPage() {
                 )}
               </div>
             </form>
+            )}
           </FadeIn>
         </div>
       </Section>
