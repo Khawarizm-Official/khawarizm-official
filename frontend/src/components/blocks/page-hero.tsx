@@ -13,12 +13,12 @@ function PageHero({ title, lead }: PageHeroProps) {
   return (
     <Section
       tone="navy"
-      containerClassName="flex min-h-80 flex-col items-center justify-center pb-14 pt-10 text-center md:pb-16"
+      containerClassName="flex min-h-56 flex-col items-center justify-center pb-10 pt-8 text-center md:min-h-60 md:pb-12 md:pt-10"
     >
       <motion.div variants={staggerContainer} initial="hidden" animate="visible">
         <motion.h1
           variants={fadeUpItem}
-          className="font-display text-5xl font-extrabold leading-tight text-white md:text-7xl"
+          className="font-display text-[44px] font-extrabold leading-[60px] text-white md:text-[72px] md:leading-[92px]"
         >
           {title}
         </motion.h1>
