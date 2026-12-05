@@ -1,4 +1,5 @@
-import { AtSign, ExternalLink, ImagePlus, Link as LinkIcon, Share2, Send } from "lucide-react";
+import { useState } from "react";
+import { ExternalLink, ImagePlus, Link as LinkIcon, Linkedin, MessageCircle, Share2 } from "lucide-react";
 import { useParams } from "react-router";
 import {
   BackLink,
@@ -6,7 +7,6 @@ import {
   MetaStrip,
   PageIntro,
   Section,
-  ShareRow,
   ShowcaseCard,
 } from "@/components/blocks";
 import { FadeIn } from "@/components/motion";
@@ -16,20 +16,12 @@ import { SEO } from "@/seo";
 import { ROUTES } from "@/router/routes";
 import { NotFoundPage } from "@/pages/not-found";
 
-const SHARE_ACTIONS = [
-  { label: "مشاركة الرابط", icon: Share2, onSelect: () => typeof navigator !== "undefined" && void navigator.share?.({ title: document.title, url: window.location.href }) },
-  { label: "نسخ الرابط", icon: LinkIcon, onSelect: () => void navigator.clipboard?.writeText(window.location.href) },
-  { label: "مشاركة عبر البريد", icon: AtSign, href: `mailto:?body=${typeof window !== "undefined" ? encodeURIComponent(window.location.href) : ""}` },
-  { label: "إرسال المشاركة", icon: Send, onSelect: () => undefined },
-];
-
 const SCREENSHOT_SLOTS = [
   { number: "01", title: "الواجهة الرئيسية", hint: "لقطة توضح أول شاشة يراها المستخدم" },
   { number: "02", title: "الصفحة الداخلية", hint: "لقطة لأهم صفحة أو مساحة داخل المشروع" },
   { number: "03", title: "التفاصيل والخصائص", hint: "لقطة لميزة أساسية داخل المشروع" },
   { number: "04", title: "تجربة الاستخدام", hint: "لقطة إضافية توضح رحلة المستخدم" },
 ];
-
 
 const PROJECT_DETAILS: Record<string, { overview: string; features: string[] }> = {
   "modar-erp": {
@@ -66,10 +58,33 @@ function ScreenshotPlaceholder({ number, title, hint }: (typeof SCREENSHOT_SLOTS
 
 function ProjectPage() {
   const { projectId } = useParams();
+  const [copied, setCopied] = useState(false);
   const project = PROJECTS.find((item) => item.id === projectId);
   if (!project) return <NotFoundPage />;
   const related = PROJECTS.filter((item) => item.id !== project.id).slice(0, 2);
   const details = PROJECT_DETAILS[project.id];
+  const currentUrl = typeof window !== "undefined" ? window.location.href : "";
+  const encodedUrl = encodeURIComponent(currentUrl);
+  const encodedTitle = encodeURIComponent(project.title);
+
+  const copyProjectLink = async () => {
+    if (typeof navigator === "undefined" || !navigator.clipboard) return;
+    try {
+      await navigator.clipboard.writeText(currentUrl);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const shareProject = async () => {
+    if (typeof navigator === "undefined" || !navigator.share) return;
+    try {
+      await navigator.share({ title: project.title, url: currentUrl });
+    } catch {
+      // The visitor may dismiss the native share sheet.
+    }
+  };
 
   return (
     <>
@@ -189,7 +204,48 @@ function ProjectPage() {
               فتح الموقع <ExternalLink className="size-4" />
             </RouteLink>
           </div>
-          <ShareRow className="mt-10" actions={SHARE_ACTIONS} />
+
+          <div className="mt-10 rounded-md border border-[#EBD9B0] bg-white p-6 md:p-8">
+            <div className="flex flex-col gap-2 text-center">
+              <span className="mx-auto flex size-11 items-center justify-center rounded-full bg-[#FBF3E3] text-[#8A5C14]">
+                <Share2 className="size-5" />
+              </span>
+              <h2 className="font-heading text-lg font-bold text-brand-ink">شارك المشروع</h2>
+              <p className="text-sm leading-7 text-muted">لو المشروع عجبك، ابعته لحد ممكن يستفيد منه أو يهمه يشوفه.</p>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={copyProjectLink}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-brand-ink px-5 py-3 font-heading text-sm font-bold text-white transition-colors hover:bg-[#1E376B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+              >
+                <LinkIcon className="size-4" /> {copied ? "تم نسخ الرابط" : "نسخ رابط المشروع"}
+              </button>
+              <a
+                href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-[#EBD9B0] bg-[#FBF3E3] px-5 py-3 font-heading text-sm font-bold text-brand-ink transition-colors hover:border-[#B88B3D] hover:bg-[#F5E6C8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+              >
+                <MessageCircle className="size-4" /> واتساب
+              </a>
+              <a
+                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-[#EBD9B0] bg-[#FBF3E3] px-5 py-3 font-heading text-sm font-bold text-brand-ink transition-colors hover:border-[#B88B3D] hover:bg-[#F5E6C8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+              >
+                <Linkedin className="size-4" /> LinkedIn
+              </a>
+              <button
+                type="button"
+                onClick={shareProject}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-[#EBD9B0] px-5 py-3 font-heading text-sm font-bold text-brand-ink transition-colors hover:bg-[#FBF3E3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+              >
+                <Share2 className="size-4" /> مشاركة أخرى
+              </button>
+            </div>
+          </div>
         </FadeIn>
       </Section>
 
