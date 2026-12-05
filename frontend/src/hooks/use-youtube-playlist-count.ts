@@ -2,9 +2,13 @@ import { useEffect, useState } from "react";
 
 const PLAYLIST_ID = "PLbSL3giyvFyc";
 let cachedCountRequest: Promise<number> | null = null;
+let cachedCountAt = 0;
+const CACHE_DURATION = 5 * 60 * 1000;
 
 function fetchPlaylistCount(): Promise<number> {
-  if (cachedCountRequest) return cachedCountRequest;
+  if (cachedCountRequest && Date.now() - cachedCountAt < CACHE_DURATION) {
+    return cachedCountRequest;
+  }
 
   const apiKey = import.meta.env.VITE_YOUTUBE_API_KEY;
   if (!apiKey) {
@@ -18,6 +22,7 @@ function fetchPlaylistCount(): Promise<number> {
     key: apiKey,
   }).toString();
 
+  cachedCountAt = Date.now();
   cachedCountRequest = fetch(url.toString())
     .then(async (response) => {
       if (!response.ok) throw new Error("YouTube API request failed");
@@ -30,8 +35,13 @@ function fetchPlaylistCount(): Promise<number> {
       }
       return count;
     })
+    .then((count) => {
+      cachedCountAt = Date.now();
+      return count;
+    })
     .catch((error: unknown) => {
       cachedCountRequest = null;
+      cachedCountAt = 0;
       throw error;
     });
 
@@ -45,16 +55,25 @@ export function useYoutubePlaylistCount() {
   useEffect(() => {
     let active = true;
 
-    fetchPlaylistCount()
-      .then((value) => {
-        if (active) setCount(value);
-      })
-      .catch(() => {
-        if (active) setError(true);
-      });
+    const refreshCount = () => {
+      fetchPlaylistCount()
+        .then((value) => {
+          if (active) {
+            setCount(value);
+            setError(false);
+          }
+        })
+        .catch(() => {
+          if (active) setError(true);
+        });
+    };
+
+    refreshCount();
+    const intervalId = window.setInterval(refreshCount, 10 * 60 * 1000);
 
     return () => {
       active = false;
+      window.clearInterval(intervalId);
     };
   }, []);
 
