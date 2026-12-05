@@ -233,12 +233,6 @@ function ContactPage() {
               </button>
 
               <div aria-live="polite" className="min-h-6">
-                {status === "success" && (
-                  <p className="flex items-center gap-2 text-sm font-semibold text-emerald-700">
-                    <CheckCircle2 className="size-5 shrink-0" />
-                    وصلت رسالتك بنجاح! شكرًا لثقتك في خوارزم.
-                  </p>
-                )}
                 {status === "error" && (
                   <p className="text-sm font-semibold text-red-700">
                     حصلت مشكلة أثناء الإرسال. جرّب مرة تانية أو تواصل معانا مباشرة من وسائل التواصل.
