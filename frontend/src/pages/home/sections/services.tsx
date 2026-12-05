@@ -1,4 +1,4 @@
-import { Section, IconCard, StaggerGrid, StaggerItem, lift } from "@/components/blocks";
+import { Section, SectionAction, IconCard, StaggerGrid, StaggerItem, lift } from "@/components/blocks";
 import { SectionHeading } from "@/components/ui";
 import { SERVICES } from "@/constants/home";
 import { ROUTES } from "@/router/routes";
@@ -12,7 +12,7 @@ function Services() {
     <Section
       id="services"
       tone="background"
-      containerClassName="pt-10 pb-16 md:pt-32 md:pb-28"
+      containerClassName="pt-16 pb-16 md:pt-24 md:pb-24"
     >
       <SectionHeading
         size="md"
@@ -32,6 +32,14 @@ function Services() {
           </StaggerItem>
         ))}
       </StaggerGrid>
+
+      <SectionAction
+        href={ROUTES.services}
+        variant="surface"
+        rowClassName="mt-10 md:mt-12"
+      >
+        استكشف كل الخدمات
+      </SectionAction>
     </Section>
   );
 }
