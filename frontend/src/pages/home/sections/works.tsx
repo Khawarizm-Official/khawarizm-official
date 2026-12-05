@@ -1,22 +1,10 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Section, SectionAction, FilterSelect, FilterTabs, ShowcaseCard, lift } from "@/components/blocks";
+import { Section, SectionAction, FilterSelect, FilterTabs, ShowcaseCard } from "@/components/blocks";
 import { RouteLink, SectionHeading } from "@/components/ui";
 import { KIND_LABELS, PROJECTS, PROJECT_FILTERS } from "@/constants/home";
 import type { ProjectKind } from "@/types";
-import { cn } from "@/lib/utils";
 import { ROUTES } from "@/router/routes";
-
-/** Column spans repeat 5/7 · 7/5 on a 12-col grid (static strings so Tailwind can see them). Mobile stacks full-width. */
-const SPANS = [
-  "md:col-span-5",
-  "md:col-span-7",
-  "md:col-span-7",
-  "md:col-span-5",
-];
-
-/** Figma column shifts cycle over four tiles: down, up, deeper, up-scale. */
-const LIFTS = ["md:top-10", "md:-top-8", "md:top-12", "md:-top-6"];
 
 type Filter = "all" | ProjectKind;
 
@@ -25,7 +13,7 @@ function Works() {
   const visible = PROJECTS.filter((p) => filter === "all" || p.kind === filter);
 
   return (
-    <Section id="works" tone="navy" containerClassName="pt-16 md:pt-24">
+    <Section id="works" tone="navy" containerClassName="pt-16 pb-16 md:pt-24 md:pb-24">
       <SectionHeading
         tone="dark"
         align="center"
@@ -40,7 +28,6 @@ function Works() {
         ariaLabel="تصفية الأعمال"
         className="mt-8"
       />
-      {/* Desktop — plain text tabs; active tab is plain white on the navy band. */}
       <FilterTabs
         value={filter}
         onChange={(id) => setFilter(id as Filter)}
@@ -50,18 +37,18 @@ function Works() {
         className="mt-8"
       />
 
-      <ul className="mt-10 grid gap-8 md:grid-cols-12">
+      <ul className="mt-10 grid items-start gap-x-6 gap-y-8 md:grid-cols-12">
         <AnimatePresence mode="popLayout">
           {visible.map((project, i) => (
             <motion.li
               key={project.id}
               layout
-              initial={{ opacity: 0, scale: 0.97 }}
+              initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.97 }}
+              exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.25 }}
-              whileHover={{ scale: 1.015 }}
-              className={cn("relative", SPANS[i % SPANS.length], lift(i, LIFTS))}
+              whileHover={{ scale: 1.01 }}
+              className={i % 4 === 0 || i % 4 === 3 ? "md:col-span-7" : "md:col-span-5"}
             >
               <RouteLink href={`${ROUTES.works}/${project.id}`}>
                 <ShowcaseCard
@@ -76,11 +63,10 @@ function Works() {
         </AnimatePresence>
       </ul>
 
-      {/* pb lives here: this action row closes the navy band. */}
       <SectionAction
         href={ROUTES.works}
         variant="light"
-        rowClassName="mt-12 pb-16 md:pb-24"
+        rowClassName="mt-12"
       >
         عرض كل الأعمال
       </SectionAction>
