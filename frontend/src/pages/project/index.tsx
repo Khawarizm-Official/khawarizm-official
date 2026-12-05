@@ -30,7 +30,26 @@ const SCREENSHOT_SLOTS = [
   { number: "04", title: "تجربة الاستخدام", hint: "لقطة إضافية توضح رحلة المستخدم" },
 ];
 
-function ScreenshotPlaceholder({ number, title, hint }: (typeof SCREENSHOT_SLOTS)[number]) {
+
+const PROJECT_DETAILS: Record<string, { overview: string; features: string[] }> = {
+  "modar-erp": {
+    overview: "مدار ERP مساحة عمل عربية لإدارة الأعمال. النسخة العامة المتاحة حاليًا تركز على شاشة الدخول، بينما تظل تفاصيل لوحة التحكم الداخلية غير منشورة.",
+    features: ["واجهة دخول عربية واضحة", "تسجيل الدخول باستخدام Google OAuth", "إدارة جلسات المستخدم عبر Supabase Auth", "فصل الواجهة العامة عن مساحة العمل الداخلية"],
+  },
+  "coffee-wizard": {
+    overview: "موقع concept لمقهى مختص في المنصورة، يعرض هوية المكان ومشروباته ومخبوزاته في تجربة واحدة تساعد الزائر على الاستكشاف واختيار ما يناسبه.",
+    features: ["عرض قصة وهوية المقهى", "استكشاف القهوة المختصة والماتشا", "قسم للمخبوزات وتجارب الاقتران", "مساعد لاختيار المشروب وروابط الطلب والوصول للمكان"],
+  },
+  "molouk-alta7leel": {
+    overview: "منصة تعليمية لمستر جمال عيسى لتنظيم محتوى اللغة العربية لطلاب المراحل الإعدادية والثانوية، مع تجربة مخصصة للطلاب المسجلين.",
+    features: ["تنظيم دروس الفيديو حسب المنهج", "الوصول للمحتوى باستخدام أكواد الطلاب", "تسجيل دخول للحسابات", "تجميع المحتوى التعليمي في منصة واحدة"],
+  },
+  "mahmoud-elgendy": {
+    overview: "موقع تعريفي وتعليمي لمستر محمود الجندي، يقدّم المدرس ومجالات تدريسه ونتائجه وروابط التواصل، مع بوابة منفصلة للمعلم.",
+    features: ["التعريف بالمدرس والمراحل التعليمية", "إبراز التعليم البريطاني والأمريكي", "عرض النتائج والمعلومات التعليمية", "بوابة للمعلم وروابط قنوات التواصل"],
+  },
+};
+\nfunction ScreenshotPlaceholder({ number, title, hint }: (typeof SCREENSHOT_SLOTS)[number]) {
   return (
     <div className="group flex min-h-64 flex-col items-center justify-center rounded-md border border-dashed border-[#D8C69F] bg-white/70 px-6 py-10 text-center transition-colors hover:border-[#B88B3D] hover:bg-white md:min-h-80">
       <span className="mb-5 flex size-14 items-center justify-center rounded-full bg-[#F5E6C8] text-[#8A5C14]">
@@ -48,7 +67,7 @@ function ProjectPage() {
   const { projectId } = useParams();
   const project = PROJECTS.find((item) => item.id === projectId);
   if (!project) return <NotFoundPage />;
-  const related = PROJECTS.filter((item) => item.id !== project.id).slice(0, 2);
+  const related = PROJECTS.filter((item) => item.id !== project.id).slice(0, 2);\n  const details = PROJECT_DETAILS[project.id];
 
   return (
     <>
@@ -111,6 +130,20 @@ function ProjectPage() {
         <FadeIn className="mx-auto mt-20 max-w-4xl md:mt-28">
           <SectionHeading title="عن المشروع" />
           <p className="mt-6 text-base leading-8 text-muted md:text-lg md:leading-9">{project.description}</p>
+        </FadeIn>
+
+        <FadeIn className="mx-auto mt-16 max-w-4xl rounded-md border border-border bg-white p-6 md:mt-20 md:p-10" delay={0.06}>
+          <span className="font-mono text-xs tracking-[0.2em] text-[#8A5C14]">PROJECT OVERVIEW</span>
+          <SectionHeading title="ماذا يقدم المشروع؟" />
+          <p className="mt-5 text-base leading-8 text-muted">{details?.overview ?? project.description}</p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {(details?.features ?? []).map((feature, index) => (
+              <div key={feature} className="flex items-start gap-3 rounded-md bg-[#FBF3E3] p-4">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#E5B65C] font-mono text-xs font-bold text-brand-ink">{String(index + 1).padStart(2, "0")}</span>
+                <p className="pt-0.5 text-sm leading-7 text-brand-ink">{feature}</p>
+              </div>
+            ))}
+          </div>
         </FadeIn>
 
         <FadeIn className="mx-auto mt-16 grid max-w-4xl gap-10 border-t border-border pt-12 md:mt-20 md:grid-cols-2 md:gap-14 md:pt-16">
