@@ -24,38 +24,38 @@ const services = [
 
 export function AboutIdentity() {
   return (
-    <section id="what-we-do" className="scroll-mt-24 bg-surface py-20 md:py-32">
+    <section id="what-we-do" className="scroll-mt-24 bg-surface py-16 md:py-24">
       <Container>
         <div dir="rtl">
           <FadeIn>
-            <p className="font-heading text-sm font-semibold text-brand-ink">مساحات شغلنا</p>
-            <h2 className="mt-3 max-w-2xl font-display text-3xl font-extrabold leading-relaxed text-foreground sm:text-4xl md:text-5xl">
+            <p className="font-heading text-sm font-semibold leading-6 text-brand-ink">مساحات شغلنا</p>
+            <h2 className="mt-4 max-w-2xl font-display text-[36px] font-extrabold leading-[1.4] text-foreground md:text-[56px] md:leading-[1.3]">
               طيب… بنعمل إيه في خوارزم؟
             </h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-muted sm:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
               بنشتغل على 3 مسارات بتكمّل بعض: نتعلّم، نطوّر، ونحوّل الأفكار لحلول قابلة للاستخدام.
             </p>
           </FadeIn>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {services.map((service, index) => (
               <FadeIn key={service.number} delay={index * 0.08}>
-                <article className="group h-full rounded-control border border-border/70 bg-background p-8 shadow-elevation-1 transition duration-300 hover:-translate-y-1 hover:border-brand/60 hover:shadow-elevation-2">
+                <article className="group h-full rounded-control border border-border/70 bg-background p-6 shadow-elevation-1 transition duration-300 hover:-translate-y-1 hover:border-brand/60 hover:shadow-elevation-2 sm:p-8">
                   <div className="flex items-center justify-between">
                     <span className="grid size-12 place-items-center rounded-control bg-brand/15 text-brand-ink transition group-hover:bg-brand group-hover:text-navy">{service.icon}</span>
                     <span className="font-display text-sm font-bold tracking-widest text-muted/70">{service.number}</span>
                   </div>
-                  <h3 className="mt-7 font-heading text-xl font-bold text-foreground sm:text-2xl">{service.title}</h3>
-                  <p className="mt-3 text-sm leading-8 text-muted sm:text-base">{service.text}</p>
+                  <h3 className="mt-6 font-heading text-xl font-semibold leading-8 text-foreground">{service.title}</h3>
+                  <p className="mt-3 text-base leading-7 text-muted">{service.text}</p>
                 </article>
               </FadeIn>
             ))}
           </div>
 
-          <div className="mt-12 grid gap-8 rounded-control border border-brand/20 bg-background p-8 sm:grid-cols-2">
+          <div className="mt-10 grid gap-6 rounded-control border border-brand/20 bg-background p-6 sm:grid-cols-2 sm:gap-8 sm:p-8">
             <div>
               <p className="font-heading text-xs font-semibold tracking-wide text-brand-ink">رسالتنا</p>
-              <p className="mt-2 text-base leading-8 text-foreground">نخلّي المعرفة التقنية أقرب وأسهل، ونستخدمها في بناء تجارب وحلول رقمية مفيدة.</p>
+              <p className="mt-2 text-base leading-7 text-foreground">نخلّي المعرفة التقنية أقرب وأسهل، ونستخدمها في بناء تجارب وحلول رقمية مفيدة.</p>
             </div>
             <div className="border-border/70 sm:border-r sm:pr-8">
               <p className="font-heading text-xs font-semibold tracking-wide text-brand-ink">رؤيتنا</p>
