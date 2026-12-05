@@ -188,7 +188,7 @@ function ContactPage() {
                 <FieldTextarea required name="message" minLength={10} maxLength={3000} placeholder="اكتب تفاصيل فكرتك أو استفسارك هنا..." rows={4} className="text-right leading-7" />
               </Field>
 
-              <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+              <div className="sr-only" aria-hidden="true">
                 <label htmlFor="contact-website">اترك هذا الحقل فارغًا</label>
                 <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
               </div>
