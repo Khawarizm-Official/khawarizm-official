@@ -10,7 +10,7 @@ import { Container } from "./container";
 import { Logo } from "./logo";
 
 const linkClass =
-  "relative whitespace-nowrap rounded-lg px-2.5 py-2 font-sans text-sm font-semibold text-white/75 transition-colors after:absolute after:bottom-1 after:right-2.5 after:h-0.5 after:w-0 after:rounded-full after:bg-brand after:transition-all after:duration-300 hover:bg-white/8 hover:text-brand hover:after:w-[calc(100%-1.25rem)]";
+  "relative whitespace-nowrap rounded-lg px-2.5 py-2 font-heading text-sm font-semibold text-white/75 transition-colors after:absolute after:bottom-1 after:right-2.5 after:h-0.5 after:w-0 after:rounded-full after:bg-brand after:transition-all after:duration-300 hover:bg-white/8 hover:text-brand hover:after:w-[calc(100%-1.25rem)]";
 
 function Header() {
   const [open, setOpen] = useState(false);
@@ -109,7 +109,7 @@ function Header() {
                           onClick={() => setOpen(false)}
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "block rounded-lg border px-4 py-2.5 text-sm font-semibold transition",
+                            "block rounded-control border px-4 py-2.5 font-heading text-sm font-semibold transition",
                             active
                               ? "border-brand/55 bg-brand/12 text-brand"
                               : "border-white/10 bg-white/[0.035] text-white/85 hover:border-brand/50 hover:text-brand",
