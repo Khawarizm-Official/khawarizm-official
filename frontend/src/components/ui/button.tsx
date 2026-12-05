@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 /* Figma buttons: 48px tall · 32px side padding · 6px radius · 15px Readex Pro semibold. */
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md font-heading text-[15px] leading-6 font-semibold whitespace-nowrap transition-all outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-control font-heading text-[15px] leading-6 font-semibold whitespace-nowrap transition-all outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
