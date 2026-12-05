@@ -11,7 +11,7 @@ export function AboutStory() {
             <div className="relative overflow-hidden rounded-[1.6rem] bg-[#f1eee6] p-3 shadow-xl">
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Al-Khwarizmi.jpg"
-                alt="تصوير فني تخيلي للعالم محمد بن موسى الخوارزمي"
+                alt="محمد بن موسى الخوارزمي"
                 className="max-h-[520px] w-full rounded-xl object-cover object-top"
                 loading="lazy"
               />
@@ -21,7 +21,7 @@ export function AboutStory() {
               </div>
             </div>
             <p className="mt-5 text-center text-[11px] leading-6 text-muted">
-              رسم فني تخيّلي للفنان Muntadher Saleh، عبر <a href="https://commons.wikimedia.org/wiki/File:Al-Khwarizmi.jpg" target="_blank" rel="noreferrer" className="font-bold text-brand-ink underline underline-offset-4">Wikimedia Commons</a>، بترخيص CC BY-SA 4.0.
+              الصورة للفنان Muntadher Saleh، من <a href="https://commons.wikimedia.org/wiki/File:Al-Khwarizmi.jpg" target="_blank" rel="noreferrer" className="font-bold text-brand-ink underline underline-offset-4">Wikimedia Commons</a>، بترخيص CC BY-SA 4.0.
             </p>
           </FadeIn>
 
