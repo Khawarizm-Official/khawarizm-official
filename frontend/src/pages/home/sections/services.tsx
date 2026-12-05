@@ -1,12 +1,9 @@
-import { Section, SectionAction, IconCard, StaggerGrid, StaggerItem, lift } from "@/components/blocks";
+import { Section, SectionAction, IconCard, StaggerGrid, StaggerItem } from "@/components/blocks";
 import { SectionHeading } from "@/components/ui";
 import { SERVICES } from "@/constants/home";
 import { ROUTES } from "@/router/routes";
 
-/** Figma staggering: card 1 rises, card 2 (تصميم المواقع) dips, card 3 rises a little. */
-const LIFTS = ["md:-top-8", "md:top-12", "md:-top-5"];
-
-/** Three separate bordered cards (400px tall in Figma); the middle card carries the featured shadow. */
+/** Homepage services preview with aligned cards and direct links to each service detail. */
 function Services() {
   return (
     <Section
@@ -16,18 +13,22 @@ function Services() {
     >
       <SectionHeading
         size="md"
+        align="center"
         eyebrow="ما نقدمه"
         title="كل ما تحتاجه لرحلتك التقنية"
       />
-      <StaggerGrid className="mt-10 gap-6 md:mt-16 md:grid-cols-3">
+
+      <StaggerGrid className="mt-10 gap-5 md:mt-14 md:grid-cols-3 md:gap-6">
         {SERVICES.map(({ icon, title, description }, i) => (
-          <StaggerItem key={title} className={lift(i, LIFTS)}>
+          <StaggerItem key={title} className="h-full">
             <IconCard
               icon={icon}
               title={title}
               body={description}
-              href={ROUTES.services}
+              href={`${ROUTES.services}#service-${i + 1}`}
+              linkLabel="اكتشف تفاصيل الخدمة"
               featured={i === 1}
+              className="h-full"
             />
           </StaggerItem>
         ))}
