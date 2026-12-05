@@ -2,8 +2,11 @@ import { CourseCard, Section, SectionAction, StaggerGrid, StaggerItem } from "@/
 import { SectionHeading } from "@/components/ui";
 import { COURSES } from "@/constants/home";
 import { ROUTES } from "@/router/routes";
+import { useYoutubePlaylistCount } from "@/hooks/use-youtube-playlist-count";
 
 function Courses() {
+  const { count, error } = useYoutubePlaylistCount();
+
   return (
     <Section
       id="courses"
@@ -28,7 +31,7 @@ function Courses() {
               className="w-full"
               index={i + 1}
               level={course.level}
-              duration={course.duration}
+              duration={count !== null ? `${count} فيديو منشور` : error ? "تعذّر تحديث العدد حاليًا" : "جارٍ تحديث عدد الفيديوهات"}
               title={course.title}
               body={course.description}
               href={course.youtubeUrl ?? "/"}
