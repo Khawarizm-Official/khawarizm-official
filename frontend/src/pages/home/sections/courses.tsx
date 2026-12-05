@@ -1,6 +1,7 @@
-import { CourseCard, Section, StaggerGrid, StaggerItem } from "@/components/blocks";
+import { CourseCard, Section, SectionAction, StaggerGrid, StaggerItem } from "@/components/blocks";
 import { SectionHeading } from "@/components/ui";
 import { COURSES } from "@/constants/home";
+import { ROUTES } from "@/router/routes";
 
 function Courses() {
   return (
@@ -8,7 +9,7 @@ function Courses() {
       id="courses"
       tone="navy"
       className="scroll-mt-24"
-      containerClassName="pt-16 pb-16 md:pt-28 md:pb-24"
+      containerClassName="pt-16 pb-16 md:pt-24 md:pb-24"
     >
       <SectionHeading
         tone="dark"
@@ -37,6 +38,14 @@ function Courses() {
           </StaggerItem>
         ))}
       </StaggerGrid>
+
+      <SectionAction
+        href={ROUTES.courses}
+        variant="light"
+        rowClassName="mt-10 md:mt-12"
+      >
+        اضغط لرؤية باقي الدورات
+      </SectionAction>
     </Section>
   );
 }
