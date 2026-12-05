@@ -37,9 +37,9 @@ function Cta() {
   return (
     <Section id="contact" tone="background" containerClassName="pb-16 md:pb-24">
       <CtaBand
-        title="جاهز تبدأ مشروعك؟"
-        description="تواصل معنا اليوم، وسنساعدك في تحويل فكرتك إلى مشروع حقيقي."
-        cta={{ href: ROUTES.contact, label: "تواصل معنا" }}
+        title="خطوتك الجاية تبدأ مع خوارزم"
+        description="سواء عايز تتعلم البرمجة أو تطوّر فكرة لمشروع رقمي، نساعدك تبدأ بخطوة واضحة."
+        cta={{ href: ROUTES.contact, label: "ابدأ مع خوارزم" }}
         media={<CtaArt />}
       />
     </Section>
