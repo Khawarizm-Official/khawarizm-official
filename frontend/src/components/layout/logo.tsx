@@ -18,7 +18,7 @@ export function Logo({ className }: { className?: string }) {
         src="/assets/brand/logo.svg"
         alt=""
         aria-hidden="true"
-        className="h-16 w-16 rounded-md object-contain"
+        className="size-10 rounded-control object-contain md:size-12"
       />
       <span className="font-heading text-xl font-bold text-brand md:text-2xl">
         {SITE.name}
