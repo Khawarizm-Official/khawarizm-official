@@ -8,7 +8,6 @@ import { Services } from "./sections/services";
 import { Stats } from "./sections/stats";
 import { Testimonials } from "./sections/testimonials";
 import { Works } from "./sections/works";
-import { WhoWeAre } from "./sections/who-we-are";
 
 /** Home: hero → about/stats/services → works/courses → testimonials/CTA. Code in `./sections`, content in `@/constants/home`. */
 function HomePage() {
@@ -17,13 +16,12 @@ function HomePage() {
       {/* Home uses the site-wide defaults (brand title + description) from `@/seo`. */}
       <SEO canonical={ROUTES.home} />
       <Hero />
-      <About />
       <Stats />
       <Services />
       <Works />
       <Courses />
       <Testimonials />
-      <WhoWeAre />
+      <About />
       <Cta />
     </>
   );
