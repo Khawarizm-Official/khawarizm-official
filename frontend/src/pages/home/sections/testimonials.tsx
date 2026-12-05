@@ -26,7 +26,7 @@ const reviewCardVariants: Variants = {
 function Testimonials() {
   const [items, setItems] = useState<YouTubeTestimonial[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activePage, setActivePage] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -47,8 +47,11 @@ function Testimonials() {
     return () => controller.abort();
   }, []);
 
+  const pageCount = Math.ceil(items.length / 2);
+  const visibleItems = items.slice(activePage * 2, activePage * 2 + 2);
+
   const move = (direction: -1 | 1) => {
-    setActiveIndex((current) => (current + direction + items.length) % items.length);
+    setActivePage((current) => (current + direction + pageCount) % pageCount);
   };
 
   if (loading || items.length === 0) return null;
@@ -72,7 +75,7 @@ function Testimonials() {
           className="grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
           viewport={{ once: true, amount: 0.15 }}
         >
-          {items.map((item, index) => (
+          {visibleItems.map((item, index) => (
             <StaggerItem key={item.id} variants={reviewCardVariants}>
               <TestimonialCard
                 index={index}
@@ -87,7 +90,7 @@ function Testimonials() {
           ))}
         </StaggerGrid>
 
-        {items.length > 1 ? (
+        {pageCount > 1 ? (
           <div className="mt-7 flex items-center justify-center gap-3">
             <button
               type="button"
@@ -98,7 +101,7 @@ function Testimonials() {
               <ChevronRight className="size-5" />
             </button>
             <span className="min-w-12 text-center font-mono text-sm text-muted" dir="ltr">
-              {activeIndex + 1} / {items.length}
+              {activePage + 1} / {pageCount}
             </span>
             <button
               type="button"
