@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ExternalLink, ImagePlus, Link as LinkIcon, MessageCircle, Share2 } from "lucide-react";
+import { ExternalLink, ImagePlus, Link as LinkIcon, Share2 } from "lucide-react";
 import { useParams } from "react-router";
 import {
   BackLink,
