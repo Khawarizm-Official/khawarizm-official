@@ -190,11 +190,11 @@ function ProjectPage() {
             </div>
             {details?.sourceUrl ? (
               <a href={details.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-control bg-brand-ink px-5 py-3 font-heading text-sm font-bold text-white transition-colors hover:bg-[#1E376B]">
-                <img src="https://api.iconify.design/simple-icons:github.svg?color=%230F1F45" alt="" aria-hidden="true" className="size-4" /> عرض الكود على GitHub <ExternalLink className="size-4" />
+                <img src="https://api.iconify.design/simple-icons/github.svg?color=%23FFFFFF" alt="" aria-hidden="true" className="size-4" /> عرض الكود على GitHub <ExternalLink className="size-4" />
               </a>
             ) : (
               <span className="inline-flex shrink-0 items-center gap-2 rounded-control border border-[#EBD9B0] px-4 py-3 text-xs font-semibold text-muted">
-                <img src="https://api.iconify.design/simple-icons:github.svg?color=%230F1F45" alt="" aria-hidden="true" className="size-4" /> رابط GitHub قيد الإضافة
+                <img src="https://api.iconify.design/simple-icons/github.svg?color=%23FFFFFF" alt="" aria-hidden="true" className="size-4" /> رابط GitHub قيد الإضافة
               </span>
             )}
           </div>
@@ -250,11 +250,11 @@ function ProjectPage() {
               <h2 className="font-heading text-lg font-bold text-brand-ink">شارك المشروع</h2>
               <p className="text-sm leading-7 text-muted">لو المشروع عجبك، ابعته لحد ممكن يستفيد منه أو يهمه يشوفه.</p>
             </div>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <button
                 type="button"
                 onClick={copyProjectLink}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-brand-ink px-5 py-3 font-heading text-sm font-bold text-white transition-colors hover:bg-[#1E376B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-control bg-brand-ink px-5 py-3 font-heading text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1E376B] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
               >
                 <LinkIcon className="size-4" /> {copied ? "تم نسخ الرابط" : "نسخ رابط المشروع"}
               </button>
@@ -262,22 +262,14 @@ function ProjectPage() {
                 href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-[#EBD9B0] bg-[#FBF3E3] px-5 py-3 font-heading text-sm font-bold text-brand-ink transition-colors hover:border-[#B88B3D] hover:bg-[#F5E6C8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-control border border-[#D9E9DE] bg-[#F2F8F3] px-5 py-3 font-heading text-sm font-bold text-brand-ink transition-all hover:-translate-y-0.5 hover:border-[#25D366] hover:bg-[#E8F5EB] hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
               >
-                <MessageCircle className="size-4" /> واتساب
-              </a>
-              <a
-                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-[#EBD9B0] bg-[#FBF3E3] px-5 py-3 font-heading text-sm font-bold text-brand-ink transition-colors hover:border-[#B88B3D] hover:bg-[#F5E6C8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
-              >
-                <img src="https://api.iconify.design/simple-icons:linkedin.svg?color=%230A66C2" alt="" aria-hidden="true" className="size-4" /> LinkedIn
+                <img src="https://api.iconify.design/simple-icons/whatsapp.svg?color=%2325D366" alt="" aria-hidden="true" className="size-4 shrink-0" /> واتساب
               </a>
               <button
                 type="button"
                 onClick={shareProject}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-[#EBD9B0] px-5 py-3 font-heading text-sm font-bold text-brand-ink transition-colors hover:bg-[#FBF3E3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-control border border-[#EBD9B0] bg-white px-5 py-3 font-heading text-sm font-bold text-brand-ink transition-all hover:-translate-y-0.5 hover:bg-[#FBF3E3] hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
               >
                 <Share2 className="size-4" /> مشاركة أخرى
               </button>
