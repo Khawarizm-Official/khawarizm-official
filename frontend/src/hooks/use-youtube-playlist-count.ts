@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 
-const PLAYLIST_ID = "PLbSL3giyvFyc";
 let cachedCountRequest: Promise<number> | null = null;
 let cachedCountAt = 0;
 const CACHE_DURATION = 5 * 60 * 1000;
@@ -10,30 +9,15 @@ function fetchPlaylistCount(): Promise<number> {
     return cachedCountRequest;
   }
 
-  const apiKey = import.meta.env.VITE_YOUTUBE_API_KEY;
-  if (!apiKey) {
-    return Promise.reject(new Error("YouTube API key is not configured"));
-  }
-
-  const url = new URL("https://youtube.googleapis.com/youtube/v3/playlists");
-  url.search = new URLSearchParams({
-    part: "contentDetails",
-    id: PLAYLIST_ID,
-    key: apiKey,
-  }).toString();
-
   cachedCountAt = Date.now();
-  cachedCountRequest = fetch(url.toString())
+  cachedCountRequest = fetch("/api/youtube-playlist-count")
     .then(async (response) => {
-      if (!response.ok) throw new Error("YouTube API request failed");
-      const data: {
-        items?: Array<{ contentDetails?: { itemCount?: number } }>;
-      } = await response.json();
-      const count = data.items?.[0]?.contentDetails?.itemCount;
-      if (typeof count !== "number") {
-        throw new Error("YouTube playlist was not found");
+      if (!response.ok) throw new Error("YouTube playlist count request failed");
+      const data: { count?: number } = await response.json();
+      if (typeof data.count !== "number") {
+        throw new Error("YouTube playlist count is unavailable");
       }
-      return count;
+      return data.count;
     })
     .then((count) => {
       cachedCountAt = Date.now();
