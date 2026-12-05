@@ -28,19 +28,19 @@ function CtaBand({
   return (
     <div
       className={cn(
-        "grid gap-10 rounded-md bg-brand px-6 py-10 md:grid-cols-2 md:items-center md:gap-12 md:px-16 md:py-24",
+        "grid gap-8 rounded-large bg-brand px-6 py-10 md:grid-cols-2 md:items-center md:gap-12 md:px-12 md:py-16",
         className,
       )}
     >
       <FadeIn
-        className="order-last flex flex-col items-start gap-6 md:order-none md:gap-8"
+        className="order-last flex flex-col items-start gap-5 md:order-none md:gap-6"
         y={24}
       >
-        <h2 className="font-display text-[36px] font-extrabold leading-12.5 text-brand-foreground md:text-[56px] md:leading-18">
+        <h2 className="font-display text-[36px] font-extrabold leading-[1.35] text-brand-foreground md:text-[56px] md:leading-[1.3]">
           {title}
         </h2>
         {description && (
-          <p className="max-w-117.5 text-base leading-7.5 text-brand-foreground">
+          <p className="max-w-117.5 text-base leading-7 text-brand-foreground">
             {description}
           </p>
         )}
