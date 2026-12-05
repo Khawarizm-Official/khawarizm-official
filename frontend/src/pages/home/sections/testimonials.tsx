@@ -60,7 +60,7 @@ function Testimonials() {
     <Section tone="background" containerClassName="pt-16 pb-16 md:pt-24 md:pb-20">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <SectionHeading
-          align="right"
+          align="start"
           eyebrow="آراء وتجارب"
           title="كلام من مجتمع خوارزم"
         />
