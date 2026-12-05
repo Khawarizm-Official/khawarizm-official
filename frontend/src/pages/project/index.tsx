@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ExternalLink, ImagePlus, Link as LinkIcon, Linkedin, MessageCircle, Share2 } from "lucide-react";
+import { ExternalLink, Github, ImagePlus, Link as LinkIcon, Linkedin, MessageCircle, Share2 } from "lucide-react";
 import { useParams } from "react-router";
 import {
   BackLink,
@@ -23,22 +23,22 @@ const SCREENSHOT_SLOTS = [
   { number: "04", title: "تجربة الاستخدام", hint: "لقطة إضافية توضح رحلة المستخدم" },
 ];
 
-const PROJECT_DETAILS: Record<string, { overview: string; features: string[] }> = {
+const PROJECT_DETAILS: Record<string, { overview: string; features: string[]; technologies: string[]; sourceUrl?: string }> = {
   "modar-erp": {
     overview: "مدار ERP مساحة عمل عربية لإدارة الأعمال. النسخة العامة المتاحة حاليًا تركز على شاشة الدخول، بينما تظل تفاصيل لوحة التحكم الداخلية غير منشورة.",
-    features: ["واجهة دخول عربية واضحة", "تسجيل الدخول باستخدام Google OAuth", "إدارة جلسات المستخدم عبر Supabase Auth", "فصل الواجهة العامة عن مساحة العمل الداخلية"],
+    features: ["واجهة دخول عربية واضحة", "تسجيل الدخول باستخدام Google OAuth", "إدارة جلسات المستخدم عبر Supabase Auth", "فصل الواجهة العامة عن مساحة العمل الداخلية"],\n    technologies: ["Supabase Auth", "Google OAuth"],
   },
   "coffee-wizard": {
     overview: "موقع concept لمقهى مختص في المنصورة، يعرض هوية المكان ومشروباته ومخبوزاته في تجربة واحدة تساعد الزائر على الاستكشاف واختيار ما يناسبه.",
-    features: ["عرض قصة وهوية المقهى", "استكشاف القهوة المختصة والماتشا", "قسم للمخبوزات وتجارب الاقتران", "مساعد لاختيار المشروب وروابط الطلب والوصول للمكان"],
+    features: ["عرض قصة وهوية المقهى", "استكشاف القهوة المختصة والماتشا", "قسم للمخبوزات وتجارب الاقتران", "مساعد لاختيار المشروب وروابط الطلب والوصول للمكان"],\n    technologies: [],
   },
   "molouk-alta7leel": {
     overview: "منصة تعليمية لمستر جمال عيسى لتنظيم محتوى اللغة العربية لطلاب المراحل الإعدادية والثانوية، مع تجربة مخصصة للطلاب المسجلين.",
-    features: ["تنظيم دروس الفيديو حسب المنهج", "الوصول للمحتوى باستخدام أكواد الطلاب", "تسجيل دخول للحسابات", "تجميع المحتوى التعليمي في منصة واحدة"],
+    features: ["تنظيم دروس الفيديو حسب المنهج", "الوصول للمحتوى باستخدام أكواد الطلاب", "تسجيل دخول للحسابات", "تجميع المحتوى التعليمي في منصة واحدة"],\n    technologies: [],
   },
   "mahmoud-elgendy": {
     overview: "موقع تعريفي وتعليمي لمستر محمود الجندي، يقدّم المدرس ومجالات تدريسه ونتائجه وروابط التواصل، مع بوابة منفصلة للمعلم.",
-    features: ["التعريف بالمدرس والمراحل التعليمية", "إبراز التعليم البريطاني والأمريكي", "عرض النتائج والمعلومات التعليمية", "بوابة للمعلم وروابط قنوات التواصل"],
+    features: ["التعريف بالمدرس والمراحل التعليمية", "إبراز التعليم البريطاني والأمريكي", "عرض النتائج والمعلومات التعليمية", "بوابة للمعلم وروابط قنوات التواصل"],\n    technologies: [],
   },
 };
 
@@ -160,6 +160,39 @@ function ProjectPage() {
                 <p className="pt-0.5 text-sm leading-7 text-brand-ink">{feature}</p>
               </div>
             ))}
+          </div>
+        </FadeIn>
+
+        <FadeIn className="mx-auto mt-16 max-w-4xl rounded-md border border-border bg-white p-6 md:mt-20 md:p-10" delay={0.04}>
+          <span className="font-mono text-xs tracking-[0.2em] text-[#8A5C14]">TECHNOLOGY & SOURCE</span>
+          <SectionHeading title="التقنيات المستخدمة" />
+          <p className="mt-4 text-sm leading-7 text-muted">التقنيات والتكاملات التي تم التأكد منها لهذا المشروع.</p>
+          {details?.technologies?.length ? (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {details.technologies.map((technology) => (
+                <span key={technology} className="inline-flex items-center gap-2 rounded-control border border-[#EBD9B0] bg-[#FBF3E3] px-4 py-2.5 text-sm font-semibold text-brand-ink">
+                  <span className="size-2 rounded-full bg-[#E5B65C]" />
+                  {technology}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-5 rounded-md bg-[#FBF3E3] px-4 py-3 text-sm leading-7 text-muted">هنضيف أسماء التقنيات هنا بعد مراجعة مستودع المشروع والتأكد منها.</p>
+          )}
+          <div className="mt-8 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 className="font-heading text-base font-bold text-brand-ink">الكود المصدري</h3>
+              <p className="mt-1 text-sm leading-7 text-muted">{details?.sourceUrl ? "استعرض المستودع والملفات الخاصة بالمشروع." : "لم يُضف رابط مستودع عام لهذا المشروع بعد."}</p>
+            </div>
+            {details?.sourceUrl ? (
+              <a href={details.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-control bg-brand-ink px-5 py-3 font-heading text-sm font-bold text-white transition-colors hover:bg-[#1E376B]">
+                <Github className="size-4" /> عرض الكود على GitHub <ExternalLink className="size-4" />
+              </a>
+            ) : (
+              <span className="inline-flex shrink-0 items-center gap-2 rounded-control border border-[#EBD9B0] px-4 py-3 text-xs font-semibold text-muted">
+                <Github className="size-4" /> رابط GitHub قيد الإضافة
+              </span>
+            )}
           </div>
         </FadeIn>
 
