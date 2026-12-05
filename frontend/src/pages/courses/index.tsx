@@ -32,7 +32,7 @@ function CoursesPage() {
               ابدأ بالكورس المتاح
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-7 text-muted">
-              بنعرض هنا الدورات المنشورة بالفعل، وأي دورة جديدة هتظهر بمجرد ما تكون جاهزة.
+              المحتوى بيتضاف تدريجيًا؛ وهنعلن عن أي دورة جديدة أول ما تكون جاهزة للمشاهدة.
             </p>
           </div>
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-brand/35 bg-brand/10 px-3 py-2 text-xs font-semibold text-brand-ink">
