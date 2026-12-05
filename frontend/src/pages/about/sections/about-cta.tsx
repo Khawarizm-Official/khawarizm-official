@@ -3,7 +3,7 @@ import { ROUTES } from "@/router/routes";
 
 export function AboutCta() {
   return (
-    <Section tone="background" containerClassName="py-20 md:py-24">
+    <Section tone="background" containerClassName="py-20 md:py-32">
       <CtaBand
         title="جاهز تبدأ مشروعك؟"
         description="تواصل معنا اليوم، وسنساعدك في تحويل فكرتك إلى مشروع حقيقي."
