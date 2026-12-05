@@ -1,16 +1,20 @@
-# YouTube comments in testimonials
+# YouTube integration
 
-The homepage automatically displays up to 12 of the newest public top-level comments from the Khawarizm YouTube channel.
+The homepage uses the server-side YouTube Data API integration for public channel comments and the Go course playlist count.
 
 ## Configure the YouTube API key
 
 1. Enable **YouTube Data API v3** in a Google Cloud project.
 2. Create an API key and restrict it to YouTube Data API v3.
 3. In the Vercel project, add the key as an environment variable named `YOUTUBE_API_KEY`.
-4. Do not use a `VITE_` prefix and do not commit the key to GitHub.
+4. Keep the variable server-side: do not use a `VITE_` prefix and do not commit the key to GitHub.
 
 ## Deploy
 
-Redeploy the production project after adding the environment variable. The API route at `/api/youtube-testimonials` will fetch up to 100 recent channel comment threads, then return the newest 12 comments to the homepage.
+Redeploy the production project after adding the environment variable.
 
-Each displayed comment keeps the author's public YouTube display name and avatar and links to the original comment. Comments are shown as public channel comments; they are not represented as verified customer reviews or endorsements.
+- `/api/youtube-testimonials` fetches recent public channel comments.
+- `/api/youtube-playlist-count` returns the current video count for the public Go course playlist.
+- The frontend calls the playlist-count endpoint without ever receiving the API key.
+
+Both endpoints use Vercel response caching to reduce YouTube Data API requests.
