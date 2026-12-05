@@ -1,4 +1,4 @@
-import { ArrowUpLeft, Clock3, GraduationCap, Play, Users } from "lucide-react";
+import { ArrowUpLeft, BookOpen, GraduationCap, Play, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type CourseCardProps = {
@@ -13,7 +13,7 @@ type CourseCardProps = {
   className?: string;
 };
 
-/** Wide course feature card with an embedded YouTube playlist preview. */
+/** Brand-led course feature card with an embedded YouTube playlist preview. */
 function CourseCard({
   index,
   level,
@@ -30,11 +30,12 @@ function CourseCard({
   return (
     <article
       className={cn(
-        "grid w-full overflow-hidden rounded-2xl border border-white/10 bg-navy-surface/70 shadow-2xl shadow-black/10 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]",
+        "relative grid w-full overflow-hidden rounded-[1.75rem] border border-brand/25 bg-[#14213D] shadow-[0_24px_70px_rgba(15,31,69,0.16)] md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]",
         className,
       )}
     >
-      <div className="relative min-h-60 bg-black md:min-h-[360px]">
+      <div className="relative min-h-64 overflow-hidden bg-[#0B1730] md:min-h-[390px]">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_15%,rgba(214,178,94,0.16),transparent_38%)]" />
         {playlistId ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/videoseries?list=${playlistId}`}
@@ -46,59 +47,80 @@ function CourseCard({
             allowFullScreen
           />
         ) : (
-          <div className="flex h-full min-h-60 items-center justify-center text-white/70">
+          <div className="relative flex h-full min-h-64 items-center justify-center text-brand">
             <Play className="size-12" />
           </div>
         )}
-        <span className="absolute right-4 top-4 rounded-full border border-white/15 bg-navy/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+        <span className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full border border-brand/40 bg-[#101D36]/95 px-3.5 py-2 text-xs font-bold text-brand shadow-lg backdrop-blur">
+          <span className="size-1.5 rounded-full bg-brand" />
           معاينة قائمة التشغيل
         </span>
       </div>
 
-      <div className="flex flex-col justify-center p-6 md:p-10 lg:p-12">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-white/75">
-          <span className="rounded-full bg-white/10 px-3 py-1.5" dir="ltr">
-            {String(index).padStart(2, "0")}
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5">
-            <GraduationCap className="size-3.5" />
-            {level}
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5">
-            <Clock3 className="size-3.5" />
-            {duration}
-          </span>
-        </div>
+      <div className="relative flex flex-col justify-center overflow-hidden p-6 sm:p-8 md:p-10 lg:p-12">
+        <div className="pointer-events-none absolute -left-20 -top-20 size-56 rounded-full border border-brand/10" />
+        <div className="pointer-events-none absolute -left-12 -top-12 size-40 rounded-full border border-brand/10" />
 
-        <h3 className="mt-6 font-heading text-2xl font-bold leading-relaxed text-white md:text-3xl">
-          {title}
-        </h3>
-        <p className="mt-4 max-w-2xl text-base leading-8 text-white/70">
-          {body}
-        </p>
+        <div className="relative">
+          <div className="mb-6 flex items-center gap-3">
+            <span className="flex size-10 items-center justify-center rounded-xl border border-brand/35 bg-brand/10 font-display text-lg font-extrabold text-brand">
+              K
+            </span>
+            <div>
+              <p className="font-heading text-xs font-extrabold tracking-[0.18em] text-brand">
+                KHAWARIZM
+              </p>
+              <p className="mt-0.5 text-[11px] font-medium tracking-wide text-white/45">
+                LEARNING EXPERIENCE
+              </p>
+            </div>
+          </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href={youtubeUrl ?? href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-brand px-5 py-3 font-heading text-sm font-bold text-brand-foreground transition hover:bg-brand-hover"
-          >
-            <Play className="size-4 fill-current" />
-            شاهد الكورس على YouTube
-            <ArrowUpLeft className="size-4" />
-          </a>
-          {communityUrl ? (
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span className="rounded-full bg-brand px-3 py-1.5 font-extrabold text-[#14213D]" dir="ltr">
+              {String(index).padStart(2, "0")}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-white/75">
+              <GraduationCap className="size-3.5 text-brand" />
+              {level}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-white/75">
+              <BookOpen className="size-3.5 text-brand" />
+              {duration}
+            </span>
+          </div>
+
+          <h3 className="mt-6 font-heading text-2xl font-extrabold leading-relaxed text-white md:text-3xl">
+            {title}
+          </h3>
+          <div className="mt-3 h-1 w-16 rounded-full bg-brand" />
+          <p className="mt-5 max-w-2xl text-sm leading-8 text-white/70 md:text-base">
+            {body}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
-              href={communityUrl}
+              href={youtubeUrl ?? href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-white/20 px-5 py-3 font-heading text-sm font-semibold text-white transition hover:border-brand hover:text-brand"
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand px-5 py-3 font-heading text-sm font-extrabold text-[#14213D] shadow-lg shadow-brand/10 transition hover:-translate-y-0.5 hover:bg-brand-hover"
             >
-              <Users className="size-4" />
-              جروب المتابعة
+              <Play className="size-4 fill-current" />
+              شاهد الكورس على YouTube
+              <ArrowUpLeft className="size-4" />
             </a>
-          ) : null}
+            {communityUrl ? (
+              <a
+                href={communityUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-white/20 px-5 py-3 font-heading text-sm font-semibold text-white/85 transition hover:border-brand hover:text-brand"
+              >
+                <Users className="size-4" />
+                جروب المتابعة
+              </a>
+            ) : null}
+          </div>
         </div>
       </div>
     </article>
