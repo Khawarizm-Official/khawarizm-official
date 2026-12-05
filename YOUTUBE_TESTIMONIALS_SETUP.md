@@ -18,3 +18,5 @@ Redeploy the production project after adding the environment variable.
 - The frontend calls the playlist-count endpoint without ever receiving the API key.
 
 Both endpoints use Vercel response caching to reduce YouTube Data API requests.
+
+The homepage testimonials section currently displays a maximum of two YouTube comments. The homepage About section follows the testimonials.
