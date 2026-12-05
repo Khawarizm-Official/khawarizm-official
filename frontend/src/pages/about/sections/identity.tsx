@@ -42,7 +42,7 @@ export function AboutIdentity() {
               <FadeIn key={service.number} delay={index * 0.08}>
                 <article className="group h-full rounded-control border border-border/70 bg-background p-8 shadow-elevation-1 transition duration-300 hover:-translate-y-1 hover:border-brand/60 hover:shadow-elevation-2">
                   <div className="flex items-center justify-between">
-                    <span className="grid size-12 place-items-center rounded-xl bg-brand/15 text-brand-ink transition group-hover:bg-brand group-hover:text-navy">{service.icon}</span>
+                    <span className="grid size-12 place-items-center rounded-control bg-brand/15 text-brand-ink transition group-hover:bg-brand group-hover:text-navy">{service.icon}</span>
                     <span className="font-display text-sm font-bold tracking-widest text-muted/70">{service.number}</span>
                   </div>
                   <h3 className="mt-7 font-heading text-xl font-bold text-foreground sm:text-2xl">{service.title}</h3>
@@ -58,7 +58,7 @@ export function AboutIdentity() {
               <p className="mt-2 text-base leading-8 text-foreground">نخلّي المعرفة التقنية أقرب وأسهل، ونستخدمها في بناء تجارب وحلول رقمية مفيدة.</p>
             </div>
             <div className="border-border/70 sm:border-r sm:pr-8">
-              <p className="text-xs font-extrabold tracking-wide text-brand-ink">رؤيتنا</p>
+              <p className="font-heading text-xs font-semibold tracking-wide text-brand-ink">رؤيتنا</p>
               <p className="mt-2 text-base leading-8 text-foreground">نساهم في مجتمع عربي بيحب يتعلّم، يجرّب، ويشارك في صناعة التكنولوجيا بدل الاكتفاء باستخدامها.</p>
             </div>
           </div>
