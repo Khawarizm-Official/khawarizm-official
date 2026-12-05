@@ -12,6 +12,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "الأعمال", href: ROUTES.works },
   { label: "الدورات", href: HOME_ANCHORS.courses },
   { label: "من نحن", href: ROUTES.about },
+  { label: "تواصل معنا", href: ROUTES.contact },
 ];
 
 export const FOOTER_MENU: NavItem[] = [
