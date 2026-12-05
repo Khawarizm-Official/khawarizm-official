@@ -3,13 +3,14 @@ import { CourseCard, PageHero, Section } from "@/components/blocks";
 import { COURSES } from "@/constants/home";
 import { SEO } from "@/seo";
 import { ROUTES } from "@/router/routes";
+import { Testimonials } from "../home/sections/testimonials";
 
 function CoursesPage() {
   return (
     <>
       <SEO
         title="دوراتنا"
-        description="تعرّف على الدورات التعليمية المتاحة حاليًا من أكاديمية خوارزم."
+        description="تعلّم البرمجة مع خوارزم من خلال دورات تقنية باللغة العربية ومحتوى عملي يُنشر تدريجيًا."
         canonical={ROUTES.courses}
         keywords={["دورات برمجة", "تعلم Go", "Golang بالعربي"]}
         breadcrumb={[
@@ -20,15 +21,15 @@ function CoursesPage() {
 
       <PageHero
         title="دوراتنا"
-        lead="مساحة للتعلّم والتطبيق، نشارك فيها المعرفة التقنية خطوة بخطوة."
+        lead="ابدأ من الأساسيات، تابع الدروس على راحتك، وطبّق كل فكرة خطوة بخطوة."
       />
 
       <Section tone="background" containerClassName="py-9 md:py-12">
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-bold text-brand-ink">ابدأ رحلتك التعليمية</p>
+            <p className="text-xs font-bold text-brand-ink">تعلّم على راحتك</p>
             <h2 className="mt-2 font-heading text-2xl font-bold text-foreground sm:text-3xl">
-              الدورات المتاحة
+              ابدأ بالكورس المتاح
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-7 text-muted">
               بنعرض هنا الدورات المنشورة بالفعل، وأي دورة جديدة هتظهر بمجرد ما تكون جاهزة.
@@ -62,6 +63,8 @@ function CoursesPage() {
           <span>الدروس متاحة أونلاين، وتقدر تتابعها في الوقت المناسب ليك.</span>
         </div>
       </Section>
+
+      <Testimonials />
 
       <Section tone="navy" containerClassName="py-8 md:py-10">
         <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-right">
