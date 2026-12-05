@@ -27,7 +27,7 @@ export function AboutReel() {
                 <div className="grid size-20 place-items-center rounded-full border border-brand/40 bg-brand/10 text-brand">
                   <svg viewBox="0 0 24 24" className="mr-[-2px] size-8" fill="currentColor" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.2 5.2a1 1 0 0 1 0 1.8l-9.2 5.2c-.7.4-1.6-.1-1.6-.9V5.8Z" /></svg>
                 </div>
-                <p className="mt-6 text-xs font-extrabold tracking-[0.2em] text-brand">KH​​AWARIZM • REEL 01</p>
+                <p className="mt-6 text-xs font-extrabold tracking-[0.2em] text-brand">KHAWARIZM • REEL 01</p>
                 <h3 className="mt-3 text-2xl font-extrabold text-white sm:text-3xl">أول حكاية مصوّرة… قريبًا</h3>
                 <p className="mt-3 max-w-lg text-sm leading-7 text-navy-muted">المكان جاهز، ومستنيين الفيديو يكتمل عشان نشاركه معاكم هنا.</p>
                 <span className="mt-7 rounded-full border border-white/15 px-4 py-2 text-xs font-bold text-white/80">الفيديو قيد التجهيز</span>
