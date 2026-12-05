@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ExternalLink, ImagePlus, Link as LinkIcon, Share2 } from "lucide-react";
+import { Check, ExternalLink, ImagePlus, Link as LinkIcon, Share2 } from "lucide-react";
 import { useParams } from "react-router";
 import {
   BackLink,
@@ -28,11 +28,13 @@ const PROJECT_DETAILS: Record<string, { overview: string; features: string[]; te
     overview: "مدار ERP مساحة عمل عربية لإدارة الأعمال. النسخة العامة المتاحة حاليًا تركز على شاشة الدخول، بينما تظل تفاصيل لوحة التحكم الداخلية غير منشورة.",
     features: ["واجهة دخول عربية واضحة", "تسجيل الدخول باستخدام Google OAuth", "إدارة جلسات المستخدم عبر Supabase Auth", "فصل الواجهة العامة عن مساحة العمل الداخلية"],
     technologies: ["Supabase Auth", "Google OAuth"],
+    sourceUrl: "https://github.com/Khawarizm-Official/modar-erp",
   },
   "coffee-wizard": {
     overview: "موقع concept لمقهى مختص في المنصورة، يعرض هوية المكان ومشروباته ومخبوزاته في تجربة واحدة تساعد الزائر على الاستكشاف واختيار ما يناسبه.",
     features: ["عرض قصة وهوية المقهى", "استكشاف القهوة المختصة والماتشا", "قسم للمخبوزات وتجارب الاقتران", "مساعد لاختيار المشروب وروابط الطلب والوصول للمكان"],
     technologies: [],
+    sourceUrl: "https://github.com/Khawarizm-Official/Coffee-Wizard",
   },
   "molouk-alta7leel": {
     overview: "منصة تعليمية لمستر جمال عيسى لتنظيم محتوى اللغة العربية لطلاب المراحل الإعدادية والثانوية، مع تجربة مخصصة للطلاب المسجلين.",
@@ -62,7 +64,7 @@ function ScreenshotPlaceholder({ number, title, hint }: (typeof SCREENSHOT_SLOTS
 
 function ProjectPage() {
   const { projectId } = useParams();
-  const [copied, setCopied] = useState(false);
+  const [copyFeedback, setCopyFeedback] = useState<"success" | "error" | null>(null);
   const project = PROJECTS.find((item) => item.id === projectId);
   if (!project) return <NotFoundPage />;
   const related = PROJECTS.filter((item) => item.id !== project.id).slice(0, 2);
@@ -72,12 +74,24 @@ function ProjectPage() {
   const encodedTitle = encodeURIComponent(project.title);
 
   const copyProjectLink = async () => {
-    if (typeof navigator === "undefined" || !navigator.clipboard) return;
     try {
-      await navigator.clipboard.writeText(currentUrl);
-      setCopied(true);
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(currentUrl);
+      } else {
+        const field = document.createElement("textarea");
+        field.value = currentUrl;
+        field.setAttribute("readonly", "");
+        field.style.position = "absolute";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        const copiedSuccessfully = document.execCommand("copy");
+        document.body.removeChild(field);
+        if (!copiedSuccessfully) throw new Error("Copy command failed");
+      }
+      setCopyFeedback("success");
     } catch {
-      setCopied(false);
+      setCopyFeedback("error");
     }
   };
 
@@ -194,7 +208,7 @@ function ProjectPage() {
               </a>
             ) : (
               <span className="inline-flex shrink-0 items-center gap-2 rounded-control border border-[#EBD9B0] px-4 py-3 text-xs font-semibold text-muted">
-                <img src="https://api.iconify.design/simple-icons/github.svg?color=%23FFFFFF" alt="" aria-hidden="true" className="size-4" /> رابط GitHub قيد الإضافة
+                <img src="https://api.iconify.design/simple-icons/github.svg?color=%230F1F45" alt="" aria-hidden="true" className="size-4 shrink-0" /> رابط GitHub قيد الإضافة
               </span>
             )}
           </div>
@@ -256,15 +270,15 @@ function ProjectPage() {
                 onClick={copyProjectLink}
                 className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-control bg-brand-ink px-5 py-3 font-heading text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1E376B] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
               >
-                <LinkIcon className="size-4" /> {copied ? "تم نسخ الرابط" : "نسخ رابط المشروع"}
+                <LinkIcon className="size-4" /> نسخ رابط المشروع
               </button>
               <a
                 href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-control border border-[#D9E9DE] bg-[#F2F8F3] px-5 py-3 font-heading text-sm font-bold text-brand-ink transition-all hover:-translate-y-0.5 hover:border-[#25D366] hover:bg-[#E8F5EB] hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-control border border-[#EBD9B0] bg-[#FBF3E3] px-5 py-3 font-heading text-sm font-bold text-brand-ink transition-all hover:-translate-y-0.5 hover:border-[#B88B3D] hover:bg-[#F5E6C8] hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
               >
-                <img src="https://api.iconify.design/simple-icons/whatsapp.svg?color=%2325D366" alt="" aria-hidden="true" className="size-4 shrink-0" /> واتساب
+                <img src="https://api.iconify.design/simple-icons/whatsapp.svg?color=%230F1F45" alt="" aria-hidden="true" className="size-4 shrink-0" /> واتساب
               </a>
               <button
                 type="button"
@@ -274,6 +288,19 @@ function ProjectPage() {
                 <Share2 className="size-4" /> مشاركة أخرى
               </button>
             </div>
+            {copyFeedback && (
+              <p
+                role="status"
+                aria-live="polite"
+                className={`mt-4 flex items-center justify-center gap-2 rounded-control px-4 py-3 text-sm font-semibold ${copyFeedback === "success" ? "bg-[#FBF3E3] text-brand-ink" : "bg-[#FBE0DE] text-[#9F2D29]"}`}
+              >
+                {copyFeedback === "success" ? (
+                  <><Check className="size-4" /> تم نسخ رابط المشروع بنجاح</>
+                ) : (
+                  "تعذر نسخ الرابط، حاول مرة أخرى"
+                )}
+              </p>
+            )}
           </div>
         </FadeIn>
       </Section>
