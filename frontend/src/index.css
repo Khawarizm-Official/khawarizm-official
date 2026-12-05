@@ -93,6 +93,7 @@
   --color-navy-surface: var(--app-navy-surface);
   --color-navy-border: var(--app-navy-border);
   --color-accent: var(--app-accent);
+  --color-focus: var(--app-accent);
   --color-action-blue: var(--app-action-blue);
   --color-action-blue-hover: var(--app-action-blue-hover);
   --color-overlay: var(--app-overlay);
