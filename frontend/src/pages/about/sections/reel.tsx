@@ -1,0 +1,41 @@
+import { Container } from "@/components/layout";
+import { FadeIn } from "@/components/motion";
+
+export function AboutReel() {
+  return (
+    <section className="bg-background py-16 md:py-24">
+      <Container>
+        <div dir="rtl">
+          <FadeIn>
+            <div className="flex flex-wrap items-end justify-between gap-5">
+              <div>
+                <p className="text-sm font-bold text-brand-ink">من قلب خوارزم</p>
+                <h2 className="mt-3 font-display text-3xl font-extrabold leading-relaxed text-foreground sm:text-4xl md:text-5xl">قريبًا… هنحكيلكم بالصورة والصوت.</h2>
+                <p className="mt-3 max-w-2xl text-base leading-8 text-muted">بنجهّز أول فيديو قصير يعرّفكم أكتر بخوارزم، وطريقتنا في التعلّم والتطوير.</p>
+              </div>
+              <a href="https://www.instagram.com/khawarizm_official/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-bold text-foreground transition hover:border-brand hover:text-brand-ink">
+                تابعنا على إنستجرام <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </FadeIn>
+
+          <FadeIn delay={0.1}>
+            <div className="relative mt-9 overflow-hidden rounded-[1.75rem] border border-border/70 bg-navy p-6 shadow-xl sm:p-10 md:p-14">
+              <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full bg-brand/15 blur-3xl" />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 right-1/3 size-72 rounded-full bg-brand/10 blur-3xl" />
+              <div className="relative mx-auto flex min-h-64 max-w-3xl flex-col items-center justify-center text-center">
+                <div className="grid size-20 place-items-center rounded-full border border-brand/40 bg-brand/10 text-brand">
+                  <svg viewBox="0 0 24 24" className="mr-[-2px] size-8" fill="currentColor" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.2 5.2a1 1 0 0 1 0 1.8l-9.2 5.2c-.7.4-1.6-.1-1.6-.9V5.8Z" /></svg>
+                </div>
+                <p className="mt-6 text-xs font-extrabold tracking-[0.2em] text-brand">KH​​AWARIZM • REEL 01</p>
+                <h3 className="mt-3 text-2xl font-extrabold text-white sm:text-3xl">أول حكاية مصوّرة… قريبًا</h3>
+                <p className="mt-3 max-w-lg text-sm leading-7 text-navy-muted">المكان جاهز، ومستنيين الفيديو يكتمل عشان نشاركه معاكم هنا.</p>
+                <span className="mt-7 rounded-full border border-white/15 px-4 py-2 text-xs font-bold text-white/80">الفيديو قيد التجهيز</span>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </Container>
+    </section>
+  );
+}
