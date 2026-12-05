@@ -49,7 +49,8 @@ const PROJECT_DETAILS: Record<string, { overview: string; features: string[] }> 
     features: ["التعريف بالمدرس والمراحل التعليمية", "إبراز التعليم البريطاني والأمريكي", "عرض النتائج والمعلومات التعليمية", "بوابة للمعلم وروابط قنوات التواصل"],
   },
 };
-\nfunction ScreenshotPlaceholder({ number, title, hint }: (typeof SCREENSHOT_SLOTS)[number]) {
+
+function ScreenshotPlaceholder({ number, title, hint }: (typeof SCREENSHOT_SLOTS)[number]) {
   return (
     <div className="group flex min-h-64 flex-col items-center justify-center rounded-md border border-dashed border-[#D8C69F] bg-white/70 px-6 py-10 text-center transition-colors hover:border-[#B88B3D] hover:bg-white md:min-h-80">
       <span className="mb-5 flex size-14 items-center justify-center rounded-full bg-[#F5E6C8] text-[#8A5C14]">
@@ -67,7 +68,8 @@ function ProjectPage() {
   const { projectId } = useParams();
   const project = PROJECTS.find((item) => item.id === projectId);
   if (!project) return <NotFoundPage />;
-  const related = PROJECTS.filter((item) => item.id !== project.id).slice(0, 2);\n  const details = PROJECT_DETAILS[project.id];
+  const related = PROJECTS.filter((item) => item.id !== project.id).slice(0, 2);
+  const details = PROJECT_DETAILS[project.id];
 
   return (
     <>
