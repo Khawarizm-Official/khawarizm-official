@@ -20,9 +20,9 @@ export const HERO_IMAGES: HeroImages = {
 /* Keep academy-owned statistics and testimonials unpublished until verified data is supplied. */
 
 export const STATS: Stat[] = [
-  { value: "[00]", label: "عدد الطلاب" },
-  { value: "[00]", label: "عدد المشاريع" },
-  { value: "[00]", label: "عدد الخدمات" },
+  { value: "04", label: "أعمال في معرض خوارزم" },
+  { value: "03", label: "مجالات نقدم فيها خدماتنا" },
+  { value: "05", label: "فيديوهات منشورة في كورس Go" },
 ];
 
 export const SERVICES: Service[] = [
