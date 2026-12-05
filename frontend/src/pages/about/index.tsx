@@ -26,23 +26,23 @@ export function AboutPage() {
           { name: "من نحن" },
         ]}
       />
-      <Section tone="navy" containerClassName="relative overflow-hidden py-20 md:py-32">
+      <Section tone="navy" containerClassName="relative overflow-hidden py-16 md:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-20 size-96 rounded-full bg-brand/10 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 right-1/3 size-80 rounded-full bg-brand/10 blur-3xl" />
         <Container>
-          <div className="relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16" dir="rtl">
+          <div className="relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16" dir="rtl">
             <div className="relative z-10">
-              <div className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2">
+              <div className="inline-flex items-center gap-3 rounded-pill border border-white/10 bg-white/5 px-4 py-2">
                 <img src="/assets/brand/logo.svg" alt="" className="size-7 object-contain" />
-                <span className="text-sm font-bold tracking-wide text-brand">خوارزم | تعلّم • تطوير • ابتكار</span>
+                <span className="font-heading text-sm font-semibold tracking-wide text-brand">خوارزم | تعلّم • تطوير • ابتكار</span>
               </div>
-              <h1 className="mt-7 max-w-2xl font-display text-[44px] font-extrabold leading-[60px] text-white md:text-[72px] md:leading-[92px]">
+              <h1 className="mt-6 max-w-2xl font-display text-[44px] font-extrabold leading-[1.35] text-white md:text-[64px] md:leading-[1.3]">
                 بنحوّل الفضول إلى معرفة، <span className="text-brand">والأفكار إلى واقع.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-9 text-navy-muted sm:text-lg">
+              <p className="mt-6 max-w-xl text-base leading-7 text-navy-muted sm:text-lg sm:leading-8">
                 خوارزم مساحة تقنية بنشارك فيها المعرفة، ونتعلّم البرمجة بالتطبيق، ونصمّم ونطوّر مواقع وحلول رقمية. بنؤمن إن التكنولوجيا مش مجرد أدوات؛ دي طريقة نفكّر بيها ونصنع بيها فرق.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a href="#about-story" className="inline-flex items-center gap-3 rounded-control bg-brand px-6 py-3.5 font-heading text-[15px] font-semibold text-navy transition hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-elevation-1">
                   احكيلي حكاية خوارزم <span aria-hidden="true">←</span>
                 </a>
@@ -50,7 +50,7 @@ export function AboutPage() {
                   بنعمل إيه؟
                 </a>
               </div>
-              <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-navy-muted">
+              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-navy-muted">
                 <span className="inline-flex items-center gap-2"><span className="size-1.5 rounded-full bg-brand" /> تعلّم عملي</span>
                 <span className="inline-flex items-center gap-2"><span className="size-1.5 rounded-full bg-brand" /> تطوير رقمي</span>
                 <span className="inline-flex items-center gap-2"><span className="size-1.5 rounded-full bg-brand" /> أفكار بتتنفّذ</span>
@@ -59,29 +59,29 @@ export function AboutPage() {
 
             <div className="relative mx-auto w-full max-w-xl lg:mx-0">
               <div className="absolute -inset-4 rounded-[2rem] border border-brand/25" aria-hidden="true" />
-              <div className="relative rounded-control border border-white/10 bg-navy-soft/80 p-6 shadow-elevation-2 sm:p-8">
-                <div className="mb-4 flex items-center justify-between gap-3">
+              <div className="relative rounded-control border border-white/10 bg-navy-soft/80 p-6 shadow-elevation-2 sm:p-7">
+                <div className="mb-6 flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-bold text-brand">الناس وراء الفكرة</p>
-                    <p className="mt-1 text-lg font-extrabold text-white">فريق خوارزم</p>
+                    <p className="font-heading text-xs font-semibold text-brand">الناس وراء الفكرة</p>
+                    <p className="mt-1 font-heading text-lg font-semibold text-white">فريق خوارزم</p>
                   </div>
                   <img src="/assets/brand/logo.svg" alt="شعار خوارزم" className="size-12 object-contain" />
                 </div>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-3 gap-4">
                   {people.map((person, index) => (
                     <div key={person.name} className={index === 1 ? "mt-7" : ""}>
                       <div className="overflow-hidden rounded-thumbnail border border-white/10 bg-white/5">
                         <img src={person.image} alt={person.name} className="aspect-[3/4] w-full object-cover" loading="eager" />
                       </div>
-                      <p className="mt-2 text-center text-[11px] font-bold text-white sm:text-xs">{person.name}</p>
+                      <p className="mt-3 text-center font-heading text-xs font-medium text-white">{person.name}</p>
                     </div>
                   ))}
                 </div>
-                <div className="mt-6 flex items-center gap-3 rounded-control border border-brand/20 bg-brand/10 px-4 py-4">
+                <div className="mt-6 flex items-center gap-3 rounded-control border border-brand/20 bg-brand/10 px-4 py-3">
                   <span className="grid size-9 shrink-0 place-items-center rounded-control bg-brand text-navy" aria-hidden="true">
                     <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg>
                   </span>
-                  <p className="text-xs font-semibold leading-6 text-white sm:text-sm">نتعلّم مع بعض، ونبني حاجات ليها استخدام حقيقي.</p>
+                  <p className="text-sm leading-6 text-white">نتعلّم مع بعض، ونبني حاجات ليها استخدام حقيقي.</p>
                 </div>
               </div>
             </div>
