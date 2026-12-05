@@ -267,7 +267,7 @@ function ContactPage() {
         </div>
       </Section>
 
-      <Section tone="inverse" containerClassName="py-12 md:py-16">
+      <Section tone="navy" containerClassName="py-12 md:py-16">
         <div className="flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-right">
           <div>
             <p className="text-sm font-semibold text-brand">عندك فكرة مستنيّة التنفيذ؟</p>
