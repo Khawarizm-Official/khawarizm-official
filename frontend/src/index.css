@@ -40,6 +40,33 @@
   --app-navy-300: #9aabd0;
   --app-blue-300: #6eb6ff;
 
+  /* Semantic controls and status colours from Figma. */
+  --app-action-blue: #1568d1;
+  --app-action-blue-hover: #1052a6;
+  --app-overlay: #070f2699;
+  --app-field-bg: #ffffff;
+  --app-field-border: #ebd9b0;
+  --app-field-text: #0f1f45;
+  --app-field-placeholder: #0f1f45a3;
+  --app-success: #1f8a55;
+  --app-success-bg: #ddf3e7;
+  --app-warning: #b7791f;
+  --app-warning-bg: #fcefd2;
+  --app-danger: #c93c37;
+  --app-danger-bg: #fbe0de;
+
+  /* Layout, shape and elevation foundations. */
+  --layout-container: 1170px;
+  --layout-mobile-gutter: 24px;
+  --layout-section-rhythm: 128px;
+  --radius-control: 6px;
+  --radius-thumbnail: 12px;
+  --radius-large: 24px;
+  --radius-pill: 999px;
+  --shadow-elevation-1: 0 3px 9px rgba(15, 31, 69, 0.08);
+  --shadow-elevation-2: 0 24px 48px rgba(15, 31, 69, 0.08);
+  --shadow-elevation-3: 0 32px 64px rgba(15, 31, 69, 0.04);
+
   color-scheme: light;
 }
 
@@ -66,6 +93,20 @@
   --color-navy-surface: var(--app-navy-surface);
   --color-navy-border: var(--app-navy-border);
   --color-accent: var(--app-accent);
+  --color-action-blue: var(--app-action-blue);
+  --color-action-blue-hover: var(--app-action-blue-hover);
+  --color-overlay: var(--app-overlay);
+  --color-field-bg: var(--app-field-bg);
+  --color-field-border: var(--app-field-border);
+  --color-field-text: var(--app-field-text);
+  --color-field-placeholder: var(--app-field-placeholder);
+  --color-success: var(--app-success);
+  --color-success-bg: var(--app-success-bg);
+  --color-warning: var(--app-warning);
+  --color-warning-bg: var(--app-warning-bg);
+  --color-danger: var(--app-danger);
+  --color-danger-bg: var(--app-danger-bg);
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --color-navy-500: var(--app-navy-500);
   --color-navy-400: var(--app-navy-400);
   --color-navy-300: var(--app-navy-300);
@@ -111,6 +152,15 @@
    "reduce motion" setting get a static page.
    ============================================ */
 @theme {
+  --radius-control: 6px;
+  --radius-thumbnail: 12px;
+  --radius-large: 24px;
+  --radius-pill: 999px;
+  --shadow-elevation-1: 0 3px 9px rgba(15, 31, 69, 0.08);
+  --shadow-elevation-2: 0 24px 48px rgba(15, 31, 69, 0.08);
+  --shadow-elevation-3: 0 32px 64px rgba(15, 31, 69, 0.04);
+  --spacing-section: 128px;
+
   /* Gentle vertical bob for floating ornaments. */
   --animate-float: float 7s ease-in-out infinite;
   /* Same bob, slower — for lower pieces to move out of phase. */
