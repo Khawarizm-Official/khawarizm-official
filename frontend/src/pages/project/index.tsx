@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ExternalLink, Code, ImagePlus, Link as LinkIcon, Briefcase, MessageCircle, Share2 } from "lucide-react";
+import { ExternalLink, ImagePlus, Link as LinkIcon, MessageCircle, Share2 } from "lucide-react";
 import { useParams } from "react-router";
 import {
   BackLink,
@@ -190,11 +190,11 @@ function ProjectPage() {
             </div>
             {details?.sourceUrl ? (
               <a href={details.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-control bg-brand-ink px-5 py-3 font-heading text-sm font-bold text-white transition-colors hover:bg-[#1E376B]">
-                <Code className="size-4" /> عرض الكود على GitHub <ExternalLink className="size-4" />
+                <img src="https://api.iconify.design/simple-icons:github.svg?color=%230F1F45" alt="" aria-hidden="true" className="size-4" /> عرض الكود على GitHub <ExternalLink className="size-4" />
               </a>
             ) : (
               <span className="inline-flex shrink-0 items-center gap-2 rounded-control border border-[#EBD9B0] px-4 py-3 text-xs font-semibold text-muted">
-                <Code className="size-4" /> رابط GitHub قيد الإضافة
+                <img src="https://api.iconify.design/simple-icons:github.svg?color=%230F1F45" alt="" aria-hidden="true" className="size-4" /> رابط GitHub قيد الإضافة
               </span>
             )}
           </div>
@@ -272,7 +272,7 @@ function ProjectPage() {
                 rel="noreferrer"
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-[#EBD9B0] bg-[#FBF3E3] px-5 py-3 font-heading text-sm font-bold text-brand-ink transition-colors hover:border-[#B88B3D] hover:bg-[#F5E6C8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
               >
-                <Briefcase className="size-4" /> LinkedIn
+                <img src="https://api.iconify.design/simple-icons:linkedin.svg?color=%230A66C2" alt="" aria-hidden="true" className="size-4" /> LinkedIn
               </a>
               <button
                 type="button"
