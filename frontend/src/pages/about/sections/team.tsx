@@ -4,7 +4,7 @@ import { TEAM } from "@/constants/about";
 
 export function AboutTeam() {
   return (
-    <Section tone="navy" containerClassName="py-24 md:py-28">
+    <Section tone="navy" containerClassName="py-24 md:py-32">
       <div className="mx-auto max-w-5xl">
         <SectionHeading
           tone="dark"
