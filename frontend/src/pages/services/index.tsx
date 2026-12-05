@@ -5,21 +5,24 @@ import { ServicesCta } from "./sections/cta";
 import { ServicesList } from "./sections/services-list";
 import { ServiceSteps } from "./sections/steps";
 
-/** Services: intro + accordion → steps of work → CTA. Code in `./sections`; content in `@/constants/services`. */
+/** Services: learning and digital product services, with a clear path from brief to delivery. */
 function ServicesPage() {
   return (
     <>
       <SEO
         title="خدماتنا"
-        description="خدمات تصميم المواقع وتطوير التطبيقات والحلول الرقمية من أكاديمية خوارزم."
+        description="تعلّم البرمجة بالعربية، أو نفّذ موقعك وتطبيقك مع خوارزم — من فهم الفكرة إلى تجربة جاهزة للاستخدام."
         canonical={ROUTES.services}
-        keywords={["تصميم مواقع", "تطوير تطبيقات", "خدمات رقمية"]}
+        keywords={["تعليم البرمجة", "تصميم مواقع", "تطوير تطبيقات", "حلول رقمية"]}
         breadcrumb={[
           { name: "الرئيسية", path: ROUTES.home },
           { name: "خدماتنا" },
         ]}
       />
-      <PageHero title="خدماتنا" lead="نقدّم الدورات التعليمية وتصميم المواقع وتطوير التطبيقات بجودة وبساطة." />
+      <PageHero
+        title="خدمات خوارزم"
+        lead="نتعلّم التقنية ونحوّل الأفكار إلى منتجات رقمية واضحة وسهلة الاستخدام."
+      />
       <ServicesList />
       <ServiceSteps />
       <ServicesCta />
