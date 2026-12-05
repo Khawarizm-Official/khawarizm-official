@@ -1,4 +1,4 @@
-import { AtSign, ExternalLink, Link as LinkIcon, Share2, Send } from "lucide-react";
+import { AtSign, ExternalLink, ImagePlus, Link as LinkIcon, Share2, Send } from "lucide-react";
 import { useParams } from "react-router";
 import {
   BackLink,
@@ -8,7 +8,6 @@ import {
   Section,
   ShareRow,
   ShowcaseCard,
-  VideoTile,
 } from "@/components/blocks";
 import { FadeIn } from "@/components/motion";
 import { RouteLink, SectionHeading } from "@/components/ui";
@@ -24,12 +23,32 @@ const SHARE_ACTIONS = [
   { label: "إرسال المشاركة", icon: Send, onSelect: () => undefined },
 ];
 
+const SCREENSHOT_SLOTS = [
+  { number: "01", title: "الواجهة الرئيسية", hint: "لقطة توضح أول شاشة يراها المستخدم" },
+  { number: "02", title: "الصفحة الداخلية", hint: "لقطة لأهم صفحة أو مساحة داخل المشروع" },
+  { number: "03", title: "التفاصيل والخصائص", hint: "لقطة لميزة أساسية داخل المشروع" },
+  { number: "04", title: "تجربة الاستخدام", hint: "لقطة إضافية توضح رحلة المستخدم" },
+];
+
+function ScreenshotPlaceholder({ number, title, hint }: (typeof SCREENSHOT_SLOTS)[number]) {
+  return (
+    <div className="group flex min-h-64 flex-col items-center justify-center rounded-md border border-dashed border-[#D8C69F] bg-white/70 px-6 py-10 text-center transition-colors hover:border-[#B88B3D] hover:bg-white md:min-h-80">
+      <span className="mb-5 flex size-14 items-center justify-center rounded-full bg-[#F5E6C8] text-[#8A5C14]">
+        <ImagePlus className="size-6" strokeWidth={1.7} />
+      </span>
+      <span className="font-mono text-xs tracking-[0.2em] text-[#8A5C14]">SCREENSHOT {number}</span>
+      <h3 className="mt-3 font-heading text-lg font-bold text-brand-ink">{title}</h3>
+      <p className="mt-2 max-w-xs text-sm leading-7 text-muted">{hint}</p>
+      <span className="mt-5 rounded-full border border-[#EBD9B0] px-4 py-2 text-xs font-semibold text-muted">مساحة مخصصة للصورة</span>
+    </div>
+  );
+}
+
 function ProjectPage() {
   const { projectId } = useParams();
   const project = PROJECTS.find((item) => item.id === projectId);
   if (!project) return <NotFoundPage />;
   const related = PROJECTS.filter((item) => item.id !== project.id).slice(0, 2);
-  const gallery = project.gallery.length > 1 ? project.gallery.slice(1) : project.gallery;
 
   return (
     <>
@@ -44,62 +63,99 @@ function ProjectPage() {
           { name: project.title },
         ]}
       />
-      <Section tone="background" containerClassName="pt-10 pb-20 md:pt-12 md:pb-28">
+
+      <Section tone="background" containerClassName="pt-8 pb-20 md:pt-12 md:pb-28">
         <BackLink href={ROUTES.works}>العودة إلى الأعمال</BackLink>
-        <FadeIn className="mx-auto mt-16 max-w-142.5">
+
+        <FadeIn className="mx-auto mt-12 max-w-4xl md:mt-16">
           <PageIntro
             eyebrow={KIND_LABELS[project.kind]}
             title={project.title}
             lead={project.description}
             note={project.note}
           />
+
+          <div className="mt-8 flex flex-col gap-4 rounded-md border border-[#EBD9B0] bg-white p-5 shadow-elevation-1 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold tracking-wide text-muted">رابط المشروع المباشر</p>
+              <p dir="ltr" className="mt-2 break-all text-left font-mono text-sm text-brand-ink sm:text-base">{project.liveUrl}</p>
+            </div>
+            <RouteLink
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-control bg-brand-ink px-6 py-3 font-heading text-sm font-bold text-white transition-colors hover:bg-[#1E376B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+            >
+              زيارة المشروع <ExternalLink className="size-4" />
+            </RouteLink>
+          </div>
         </FadeIn>
-        <FadeIn className="mx-auto mt-20 max-w-142.5 md:mt-28" delay={0.08}>
+
+        <FadeIn className="mx-auto mt-10 max-w-4xl md:mt-12" delay={0.08}>
           <MetaStrip
             items={[
               { label: "الفئة", value: KIND_LABELS[project.kind] },
               { label: "العميل", value: project.client },
-              { label: "التاريخ", value: project.date },
+              { label: "سنة التنفيذ", value: project.date },
             ]}
           />
         </FadeIn>
-        <FadeIn className="mt-16 md:mt-24" delay={0.12}>
-          <div className={`relative h-80 overflow-hidden rounded-md bg-gradient-to-br md:h-180 ${project.gradient}`}>
-            {project.image && <img src={project.image} alt={project.title} className="h-full w-full object-cover" />}
-            <div aria-hidden className="absolute inset-0 bg-navy/20" />
+
+        <FadeIn className="mt-14 md:mt-20" delay={0.12}>
+          <div className={`relative h-72 overflow-hidden rounded-md bg-gradient-to-br md:h-[560px] ${project.gradient}`}>
+            {project.image && <img src={project.image} alt={`الهوية البصرية لمشروع ${project.title}`} className="h-full w-full object-cover" />}
+            <div aria-hidden className="absolute inset-0 bg-navy/10" />
           </div>
         </FadeIn>
 
-        <FadeIn className="mx-auto mt-20 max-w-142.5 md:mt-28" delay={0.08}>
-          <SectionHeading title="التحدي" />
-          <p className="mt-8 text-base leading-8 text-muted">{project.challenge}</p>
-        </FadeIn>
-        <FadeIn className="mt-16 grid gap-6 md:grid-cols-[270px_270px_570px] md:grid-rows-2" delay={0.1}>
-          {gallery.slice(0, 3).map((src) => (
-            <img key={src} src={src} alt={`${project.title} — لقطة من المشروع`} className="h-52 w-full rounded-md object-cover md:h-52" />
-          ))}
-          <VideoTile
-            src={project.image ?? gallery[0]}
-            duration=""
-            playSize="md"
-            dim
-            className="row-span-2 h-80 bg-navy md:col-start-3 md:row-start-1 md:h-full"
-          />
+        <FadeIn className="mx-auto mt-20 max-w-4xl md:mt-28">
+          <SectionHeading title="عن المشروع" />
+          <p className="mt-6 text-base leading-8 text-muted md:text-lg md:leading-9">{project.description}</p>
         </FadeIn>
 
-        <FadeIn className="mx-auto mt-20 max-w-142.5 md:mt-28" delay={0.08}>
-          <SectionHeading title="الحل" />
-          <p className="mt-8 text-base leading-8 text-muted">{project.solution}</p>
-          <RouteLink
-            href={project.liveUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-8 inline-flex items-center gap-2 font-heading text-base font-bold text-brand-ink transition-colors hover:text-foreground"
-          >
-            زيارة المشروع <ExternalLink className="size-4" />
-          </RouteLink>
+        <FadeIn className="mx-auto mt-16 grid max-w-4xl gap-10 border-t border-border pt-12 md:mt-20 md:grid-cols-2 md:gap-14 md:pt-16">
+          <div>
+            <span className="font-mono text-xs tracking-[0.2em] text-[#8A5C14]">01 / THE CHALLENGE</span>
+            <SectionHeading title="التحدي" />
+            <p className="mt-5 text-base leading-8 text-muted">{project.challenge}</p>
+          </div>
+          <div>
+            <span className="font-mono text-xs tracking-[0.2em] text-[#8A5C14]">02 / THE SOLUTION</span>
+            <SectionHeading title="الحل والتنفيذ" />
+            <p className="mt-5 text-base leading-8 text-muted">{project.solution}</p>
+          </div>
         </FadeIn>
-        <ShareRow className="mt-12" actions={SHARE_ACTIONS} />
+
+        <FadeIn className="mt-20 md:mt-28" delay={0.08}>
+          <div className="mx-auto max-w-4xl">
+            <span className="font-mono text-xs tracking-[0.2em] text-[#8A5C14]">03 / PROJECT GALLERY</span>
+            <SectionHeading title="لقطات من المشروع" />
+            <p className="mt-5 max-w-2xl text-base leading-8 text-muted">
+              هنضيف هنا صورًا فعلية من داخل المشروع لتوضيح الواجهات والخصائص وطريقة الاستخدام. المساحات دي جاهزة لاستقبال السكرينات الخاصة بكل مشروع.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:gap-6">
+            {SCREENSHOT_SLOTS.map((slot) => <ScreenshotPlaceholder key={slot.number} {...slot} />)}
+          </div>
+        </FadeIn>
+
+        <FadeIn className="mx-auto mt-20 max-w-4xl border-t border-border pt-12 md:mt-28 md:pt-16">
+          <div className="flex flex-col gap-6 rounded-md bg-[#F5E6C8]/55 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+            <div>
+              <h2 className="font-heading text-xl font-bold text-brand-ink">جرّب المشروع بنفسك</h2>
+              <p className="mt-2 text-sm leading-7 text-muted">افتح النسخة المنشورة واستكشف التجربة مباشرة.</p>
+            </div>
+            <RouteLink
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-control border border-brand-ink px-6 py-3 font-heading text-sm font-bold text-brand-ink transition-colors hover:bg-brand-ink hover:text-white"
+            >
+              فتح الموقع <ExternalLink className="size-4" />
+            </RouteLink>
+          </div>
+          <ShareRow className="mt-10" actions={SHARE_ACTIONS} />
+        </FadeIn>
       </Section>
 
       <Section tone="background" containerClassName="border-t border-border py-16 md:py-20">
