@@ -10,7 +10,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "الرئيسية", href: ROUTES.home },
   { label: "الخدمات", href: ROUTES.services },
   { label: "الأعمال", href: ROUTES.works },
-  { label: "الدورات", href: HOME_ANCHORS.courses },
+  { label: "الدورات", href: ROUTES.courses },
   { label: "من نحن", href: ROUTES.about },
   { label: "تواصل معنا", href: ROUTES.contact },
 ];
@@ -23,7 +23,7 @@ export const FOOTER_MENU: NavItem[] = [
 ];
 
 export const FOOTER_SERVICES: NavItem[] = [
-  { label: "الدورات التعليمية", href: HOME_ANCHORS.courses },
+  { label: "الدورات التعليمية", href: ROUTES.courses },
   { label: "تصميم المواقع", href: HOME_ANCHORS.services },
   { label: "تطوير التطبيقات", href: HOME_ANCHORS.services },
   { label: "خدمات أخرى", href: HOME_ANCHORS.services },
