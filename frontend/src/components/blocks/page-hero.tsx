@@ -8,24 +8,24 @@ type PageHeroProps = {
   lead?: string;
 };
 
-/** Navy intro band for routed pages: centered oversized display title (+ optional lead) that staggers in on load. Reuse for الخدمات / الأعمال / الدورات / تواصل. */
+/** Navy intro band for routed pages: centered display title (+ optional lead) with a consistent type scale. */
 function PageHero({ title, lead }: PageHeroProps) {
   return (
     <Section
       tone="navy"
-      containerClassName="flex min-h-56 flex-col items-center justify-center pb-10 pt-8 text-center md:min-h-60 md:pb-12 md:pt-10"
+      containerClassName="flex min-h-56 flex-col items-center justify-center py-12 text-center md:min-h-60 md:py-14"
     >
       <motion.div variants={staggerContainer} initial="hidden" animate="visible">
         <motion.h1
           variants={fadeUpItem}
-          className="font-display text-[44px] font-extrabold leading-[60px] text-white md:text-[72px] md:leading-[92px]"
+          className="font-display text-[40px] font-extrabold leading-[1.3] text-white md:text-[56px] md:leading-[1.3]"
         >
           {title}
         </motion.h1>
         {lead && (
           <motion.p
             variants={fadeUpItem}
-            className="mx-auto mt-6 max-w-142.5 text-base leading-7 text-navy-muted"
+            className="mx-auto mt-4 max-w-2xl text-base leading-7 text-navy-muted md:mt-5"
           >
             {lead}
           </motion.p>
