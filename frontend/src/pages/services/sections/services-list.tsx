@@ -20,21 +20,22 @@ function ServicesList() {
 
       <div className="mt-12 md:mt-16">
         {SERVICES_DETAIL.map((service, index) => (
-          <FadeIn
+          <div
             id={`service-${index + 1}`}
             key={service.title}
             className="scroll-mt-28 border-b border-border py-10 first:pt-0 md:py-14"
-            delay={index * 0.06}
           >
-            <ServiceDetailCard
-              title={service.title}
-              heading={service.heading}
-              body={service.body}
-              icon={service.icon}
-              points={service.points}
-              defaultOpen={index === 0}
-            />
-          </FadeIn>
+            <FadeIn delay={index * 0.06}>
+              <ServiceDetailCard
+                title={service.title}
+                heading={service.heading}
+                body={service.body}
+                icon={service.icon}
+                points={service.points}
+                defaultOpen={index === 0}
+              />
+            </FadeIn>
+          </div>
         ))}
       </div>
     </Section>
