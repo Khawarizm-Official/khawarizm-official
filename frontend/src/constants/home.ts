@@ -22,7 +22,6 @@ export const HERO_IMAGES: HeroImages = {
 export const STATS: Stat[] = [
   { value: "04", label: "أعمال في معرض خوارزم" },
   { value: "03", label: "مجالات نقدم فيها خدماتنا" },
-  { value: "05", label: "فيديوهات منشورة في كورس Go" },
 ];
 
 export const SERVICES: Service[] = [
@@ -134,7 +133,7 @@ export const COURSES: Course[] = [
   {
     title: "تعلم Go (Golang) بالعربي",
     level: "لمن لديه أساسيات البرمجة",
-    duration: "5 فيديوهات حاليًا · جاري النشر",
+    duration: "عدد الفيديوهات بيتحدّث تلقائيًا من يوتيوب",
     description:
       "كورس مجاني باللغة العربية تبدأ فيه التعرّف على لغة Go وأساسياتها، من المقدمة وأنواع البيانات والمتغيرات إلى عرض البيانات وإسناد القيم. الدروس بتتنشر تدريجيًا، والقائمة بتتحدّث مع كل درس جديد.",
     youtubeUrl: "https://youtube.com/playlist?list=PLbSL3giyvFyc",
