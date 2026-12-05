@@ -21,8 +21,9 @@ function ServicesList() {
       <div className="mt-12 md:mt-16">
         {SERVICES_DETAIL.map((service, index) => (
           <FadeIn
+            id={`service-${index + 1}`}
             key={service.title}
-            className="border-b border-border py-10 first:pt-0 md:py-14"
+            className="scroll-mt-28 border-b border-border py-10 first:pt-0 md:py-14"
             delay={index * 0.06}
           >
             <ServiceDetailCard
