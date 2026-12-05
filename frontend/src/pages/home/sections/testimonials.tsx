@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Variants } from "motion/react";
 import { Section, TestimonialCard, StaggerGrid, StaggerItem } from "@/components/blocks";
 import { SectionHeading } from "@/components/ui";
@@ -25,6 +26,7 @@ const reviewCardVariants: Variants = {
 function Testimonials() {
   const [items, setItems] = useState<YouTubeTestimonial[]>([]);
   const [loading, setLoading] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -34,46 +36,81 @@ function Testimonials() {
         if (!response.ok) throw new Error("Could not load YouTube comments");
         return response.json() as Promise<{ items?: YouTubeTestimonial[] }>;
       })
-      .then((data) => setItems(data.items ?? []))
-      .finally(() => setLoading(false))
+      .then((data) => setItems((data.items ?? []).slice(0, 2)))
       .catch(() => {
         if (!controller.signal.aborted) setItems([]);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
       });
 
     return () => controller.abort();
   }, []);
 
+  const move = (direction: -1 | 1) => {
+    setActiveIndex((current) => (current + direction + items.length) % items.length);
+  };
+
   if (loading || items.length === 0) return null;
 
   return (
-    <Section
-      tone="background"
-      containerClassName="pt-16 pb-16 md:pt-32 md:pb-24"
-    >
-      <SectionHeading
-        align="center"
-        eyebrow="من YouTube"
-        title="تعليقات مجتمع خوارزم"
-      />
+    <Section tone="background" containerClassName="pt-16 pb-16 md:pt-24 md:pb-20">
+      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <SectionHeading
+          align="right"
+          eyebrow="آراء وتجارب"
+          title="كلام من مجتمع خوارزم"
+        />
+        <p className="max-w-xl text-base leading-8 text-muted md:text-left">
+          آراء حقيقية من الناس اللي اتعلموا وتفاعلوا معانا، وهنضيف هنا تجارب من
+          منصات مختلفة قريبًا.
+        </p>
+      </div>
 
-      <StaggerGrid
-        className="mt-10 grid-cols-1 gap-6 md:mt-16 md:grid-cols-2"
-        viewport={{ once: true, amount: 0.15 }}
-      >
-        {items.map((item) => (
-          <StaggerItem key={item.id} variants={reviewCardVariants}>
-            <TestimonialCard
-              index={0}
-              quote={item.quote}
-              name={item.name}
-              role={item.role}
-              avatar={item.avatar}
-              sourceUrl={item.sourceUrl}
-              className="h-full"
-            />
-          </StaggerItem>
-        ))}
-      </StaggerGrid>
+      <div className="relative mt-10 md:mt-14">
+        <StaggerGrid
+          className="grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
+          viewport={{ once: true, amount: 0.15 }}
+        >
+          {items.map((item, index) => (
+            <StaggerItem key={item.id} variants={reviewCardVariants}>
+              <TestimonialCard
+                index={index}
+                quote={item.quote}
+                name={item.name}
+                role={item.role}
+                avatar={item.avatar}
+                sourceUrl={item.sourceUrl}
+                className="h-full min-h-72 rounded-md border-border bg-surface p-6 shadow-[0_18px_48px_rgba(15,31,69,0.05)] md:p-8"
+              />
+            </StaggerItem>
+          ))}
+        </StaggerGrid>
+
+        {items.length > 1 ? (
+          <div className="mt-7 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => move(-1)}
+              aria-label="التعليق السابق"
+              className="flex size-11 items-center justify-center rounded-full border border-border bg-surface text-navy transition hover:border-gold hover:bg-sand"
+            >
+              <ChevronRight className="size-5" />
+            </button>
+            <span className="min-w-12 text-center font-mono text-sm text-muted" dir="ltr">
+              {activeIndex + 1} / {items.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => move(1)}
+              aria-label="التعليق التالي"
+              className="flex size-11 items-center justify-center rounded-full border border-border bg-surface text-navy transition hover:border-gold hover:bg-sand"
+            >
+              <ChevronLeft className="size-5" />
+            </button>
+          </div>
+        ) : null}
+      </div>
     </Section>
   );
 }
