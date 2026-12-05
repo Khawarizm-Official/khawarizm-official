@@ -25,11 +25,11 @@ export function MemberCard({
   return (
     <article
       className={cn(
-        "relative rounded-md border border-navy-border p-6",
+        "relative rounded-control border border-navy-border p-8 shadow-elevation-1",
         className,
       )}
     >
-      <div className="aspect-[4/5] w-full overflow-hidden rounded-md bg-navy-surface">
+      <div className="aspect-[4/5] w-full overflow-hidden rounded-thumbnail bg-navy-surface">
         <img
           src={image}
           alt={name}
