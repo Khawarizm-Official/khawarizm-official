@@ -24,11 +24,11 @@ const services = [
 
 export function AboutIdentity() {
   return (
-    <section id="what-we-do" className="scroll-mt-24 bg-surface py-16 md:py-24">
+    <section id="what-we-do" className="scroll-mt-24 bg-surface py-20 md:py-32">
       <Container>
         <div dir="rtl">
           <FadeIn>
-            <p className="text-sm font-bold text-brand-ink">مساحات شغلنا</p>
+            <p className="font-heading text-sm font-semibold text-brand-ink">مساحات شغلنا</p>
             <h2 className="mt-3 max-w-2xl font-display text-3xl font-extrabold leading-relaxed text-foreground sm:text-4xl md:text-5xl">
               طيب… بنعمل إيه في خوارزم؟
             </h2>
@@ -40,7 +40,7 @@ export function AboutIdentity() {
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {services.map((service, index) => (
               <FadeIn key={service.number} delay={index * 0.08}>
-                <article className="group h-full rounded-2xl border border-border/70 bg-background p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand/60 hover:shadow-lg sm:p-7">
+                <article className="group h-full rounded-control border border-border/70 bg-background p-8 shadow-elevation-1 transition duration-300 hover:-translate-y-1 hover:border-brand/60 hover:shadow-elevation-2">
                   <div className="flex items-center justify-between">
                     <span className="grid size-12 place-items-center rounded-xl bg-brand/15 text-brand-ink transition group-hover:bg-brand group-hover:text-navy">{service.icon}</span>
                     <span className="font-display text-sm font-bold tracking-widest text-muted/70">{service.number}</span>
@@ -52,9 +52,9 @@ export function AboutIdentity() {
             ))}
           </div>
 
-          <div className="mt-10 grid gap-5 rounded-2xl border border-brand/20 bg-background p-6 sm:grid-cols-2 sm:p-8">
+          <div className="mt-12 grid gap-8 rounded-control border border-brand/20 bg-background p-8 sm:grid-cols-2">
             <div>
-              <p className="text-xs font-extrabold tracking-wide text-brand-ink">رسالتنا</p>
+              <p className="font-heading text-xs font-semibold tracking-wide text-brand-ink">رسالتنا</p>
               <p className="mt-2 text-base leading-8 text-foreground">نخلّي المعرفة التقنية أقرب وأسهل، ونستخدمها في بناء تجارب وحلول رقمية مفيدة.</p>
             </div>
             <div className="border-border/70 sm:border-r sm:pr-8">
