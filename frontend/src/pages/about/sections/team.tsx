@@ -4,14 +4,14 @@ import { TEAM } from "@/constants/about";
 
 export function AboutTeam() {
   return (
-    <Section tone="navy" containerClassName="py-24 md:py-32">
+    <Section tone="navy" containerClassName="py-16 md:py-24">
       <div className="mx-auto max-w-5xl">
         <SectionHeading
           tone="dark"
           eyebrow="فريقنا"
           title="الأشخاص وراء خوارزم"
         />
-        <StaggerGrid className="mt-14 gap-6 md:grid-cols-3">
+        <StaggerGrid className="mt-10 gap-6 md:grid-cols-3">
           {TEAM.map((member) => (
             <StaggerItem key={member.name}>
               <MemberCard
