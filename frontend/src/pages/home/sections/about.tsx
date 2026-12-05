@@ -39,7 +39,7 @@ function About() {
     <Section
       id="about"
       tone="background"
-      containerClassName="pt-8 pb-16 md:pt-36 md:pb-24"
+      containerClassName="pt-12 pb-16 md:pt-24 md:pb-24"
     >
       <Split
         className="gap-12"
