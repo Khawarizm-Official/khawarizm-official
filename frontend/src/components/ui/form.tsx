@@ -5,11 +5,11 @@ import { cn } from "@/lib/utils";
 // eslint-disable-next-line react-refresh/only-export-components
 export const FIELD_CONTROL = {
   input:
-    "h-12 w-full rounded-md border border-border bg-white px-4 font-sans text-base outline-none transition focus:border-brand",
+    "h-12 w-full rounded-control border border-field-border bg-field-bg px-4 font-sans text-base text-field-text outline-none transition placeholder:text-field-placeholder focus:border-focus focus:ring-2 focus:ring-focus/20",
   select:
     "h-12 w-full rounded-md border border-border bg-white px-4 font-sans text-base outline-none transition focus:border-brand",
   textarea:
-    "w-full resize-none rounded-md border border-border bg-white px-4 py-3 font-sans text-base outline-none transition focus:border-brand",
+    "w-full resize-none rounded-control border border-field-border bg-field-bg px-4 py-3 font-sans text-base text-field-text outline-none transition placeholder:text-field-placeholder focus:border-focus focus:ring-2 focus:ring-focus/20",
 } as const;
 
 type FieldProps = {
