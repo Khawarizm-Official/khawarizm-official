@@ -4,8 +4,11 @@ import { motion, useReducedMotion } from "motion/react";
 import { Section } from "@/components/blocks";
 import { SectionHeading } from "@/components/ui";
 
-// Add the real WhatsApp/social screenshot paths here when they are ready.
-const REVIEW_IMAGES: (string | null)[] = [null, null, null, null, null];
+// Community screenshots uploaded to public/assets/community-reviews.
+const REVIEW_IMAGES = [
+  "/assets/community-reviews/rev1.jfif",
+  "/assets/community-reviews/rev2.jfif",
+];
 
 function CommunityReviews() {
   const [active, setActive] = useState(0);
