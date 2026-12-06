@@ -14,7 +14,7 @@ function Stats() {
   ];
 
   return (
-    <Section aria-label="أرقامنا" tone="background" containerClassName="pb-16 md:pb-24">
+    <Section aria-label="أرقامنا" tone="background" containerClassName="pt-8 pb-14 md:pt-12 md:pb-20">
       <StatsBand stats={stats} />
     </Section>
   );
