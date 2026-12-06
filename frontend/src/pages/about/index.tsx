@@ -60,7 +60,7 @@ export function AboutPage() {
 
             <FadeIn delay={0.18} className="relative mx-auto w-full max-w-xl lg:mx-0">
               <div className="absolute -inset-4 rounded-[2rem] border border-brand/25" aria-hidden="true" />
-              <div className="relative rounded-control border border-white/10 bg-navy-soft/80 p-6 shadow-elevation-2 transition duration-250 hover:-translate-y-1 hover:border-brand/35 hover:shadow-elevation-2 sm:p-7">
+              <div className="group relative rounded-control border border-white/10 bg-navy-soft/80 p-6 shadow-elevation-2 transition duration-250 hover:-translate-y-1 hover:border-brand/35 hover:shadow-elevation-2 sm:p-7">
                 <div className="mb-6 flex items-center justify-between gap-3">
                   <div>
                     <p className="font-heading text-xs font-semibold text-brand">الناس وراء الفكرة</p>
