@@ -9,19 +9,18 @@ import { Stats } from "./sections/stats";
 import { Testimonials } from "./sections/testimonials";
 import { Works } from "./sections/works";
 
-/** Home: hero → about/stats/services → works/courses → testimonials/CTA. Code in `./sections`, content in `@/constants/home`. */
+/** Home: hero → stats → about → services/works/courses → course testimonials → community reviews/CTA. */
 function HomePage() {
   return (
     <>
-      {/* Home uses the site-wide defaults (brand title + description) from `@/seo`. */}
       <SEO canonical={ROUTES.home} />
       <Hero />
       <Stats />
+      <About />
       <Services />
       <Works />
       <Courses />
       <Testimonials />
-      <About />
       <Cta />
     </>
   );
