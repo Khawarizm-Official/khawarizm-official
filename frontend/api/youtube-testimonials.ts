@@ -52,7 +52,7 @@ function mapThread(thread: YouTubeThread) {
   };
 }
 
-/** Displays a small recent sample of public comments from the academy's YouTube channel. */
+/** Returns a larger sample of public comments, excluding the team's own account. */
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
@@ -90,13 +90,14 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       .map(mapThread)
       .filter((item): item is NonNullable<typeof item> => item !== null)
       .filter((item) => item.authorKey !== channelId)
+      .filter((item) => item.name.trim().replace(/^@/, "").toLocaleLowerCase() !== "oceandevdx")
       .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
       .filter((item) => {
         if (uniqueAuthors.has(item.authorKey)) return false;
         uniqueAuthors.add(item.authorKey);
         return true;
       })
-      .slice(0, 2)
+      .slice(0, 12)
       .map(({ authorKey: _authorKey, ...item }) => item);
 
     return send(res, 200, { items });
