@@ -14,6 +14,14 @@
 - **YouTube:** https://www.youtube.com/@KhawarizmOfficial
 - **Linktree:** https://linktr.ee/khawarizm.official
 - **WhatsApp Channel:** https://whatsapp.com/channel/0029Vb8JAoYJZg48Aczxuf1R
+- **WhatsApp Community:** https://chat.whatsapp.com/B9aemG6ShXf4VFEleGg9HA
+
+## نماذج من الأعمال
+
+- **مدار ERP:** https://modar-erp.vercel.app/
+- **Coffee Wizard:** https://coffee-wizard-one.vercel.app/
+- **ملوك التحليل:** https://molouk-alta7leel.vercel.app/
+- **Mr. Mahmoud El-Gendy:** https://mr-mahmoud-elgendy.vercel.app/
 
 ## صفحات الموقع
 
