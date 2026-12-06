@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type TouchEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Section } from "@/components/blocks";
@@ -30,7 +30,7 @@ function CommunityReviews() {
     setActive((current) => (current + direction + reviewCount) % reviewCount);
   };
 
-  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
     if (touchStartX.current === null) return;
     const endX = event.changedTouches[0]?.clientX;
     if (endX !== undefined) {
