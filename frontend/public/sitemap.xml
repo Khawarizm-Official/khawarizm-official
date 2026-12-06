@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://khawarizm.vercel.app/</loc></url>
-  <url><loc>https://khawarizm.vercel.app/about</loc></url>
-  <url><loc>https://khawarizm.vercel.app/services</loc></url>
-  <url><loc>https://khawarizm.vercel.app/works</loc></url>
-  <url><loc>https://khawarizm.vercel.app/contact</loc></url>
-  <url><loc>https://khawarizm.vercel.app/privacy</loc></url>
-  <url><loc>https://khawarizm.vercel.app/terms</loc></url>
-  <url><loc>https://khawarizm.vercel.app/works/modar-erp</loc></url>
-  <url><loc>https://khawarizm.vercel.app/works/coffee-wizard</loc></url>
-  <url><loc>https://khawarizm.vercel.app/works/molouk-alta7leel</loc></url>
-  <url><loc>https://khawarizm.vercel.app/works/mahmoud-elgendy</loc></url>
+  <url><loc>https://khawarizm-launch-nxvn.vercel.app/</loc></url>
+  <url><loc>https://khawarizm-launch-nxvn.vercel.app/about</loc></url>
+  <url><loc>https://khawarizm-launch-nxvn.vercel.app/services</loc></url>
+  <url><loc>https://khawarizm-launch-nxvn.vercel.app/works</loc></url>
+  <url><loc>https://khawarizm-launch-nxvn.vercel.app/contact</loc></url>
+  <url><loc>https://khawarizm-launch-nxvn.vercel.app/privacy</loc></url>
+  <url><loc>https://khawarizm-launch-nxvn.vercel.app/terms</loc></url>
+  <url><loc>https://khawarizm-launch-nxvn.vercel.app/works/modar-erp</loc></url>
+  <url><loc>https://khawarizm-launch-nxvn.vercel.app/works/coffee-wizard</loc></url>
+  <url><loc>https://khawarizm-launch-nxvn.vercel.app/works/molouk-alta7leel</loc></url>
+  <url><loc>https://khawarizm-launch-nxvn.vercel.app/works/mahmoud-elgendy</loc></url>
+  <url><loc>https://khawarizm-launch-nxvn.vercel.app/courses</loc></url>
 </urlset>
