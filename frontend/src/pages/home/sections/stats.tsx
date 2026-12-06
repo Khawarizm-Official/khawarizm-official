@@ -2,7 +2,7 @@ import { Section, StatsBand } from "@/components/blocks";
 import { STATS } from "@/constants/home";
 import { useYoutubePlaylistCount } from "@/hooks/use-youtube-playlist-count";
 
-/** Three flush stat cards (176px tall in the Figma grid), separated by hairline gold borders; numbers rise staggered — shared `StatsBand` block. */
+/** Tightened the transition from About while preserving the shared Figma stats band. */
 function Stats() {
   const { count } = useYoutubePlaylistCount();
   const stats = [
@@ -14,7 +14,11 @@ function Stats() {
   ];
 
   return (
-    <Section aria-label="أرقامنا" tone="background" containerClassName="pt-8 pb-14 md:pt-12 md:pb-20">
+    <Section
+      aria-label="أرقامنا"
+      tone="background"
+      containerClassName="pt-4 pb-12 md:pt-6 md:pb-16"
+    >
       <StatsBand stats={stats} />
     </Section>
   );
