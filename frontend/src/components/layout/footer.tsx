@@ -63,7 +63,7 @@ function Footer() {
             {SITE.name}
           </Link>
           <p className="max-w-56 text-sm leading-7 text-muted">
-            لأن البرمجة ليست مادة تُحفَظ… بل عقلٌ يُبنى.
+            مجتمع تقني نتعلّم فيه بالتطبيق، ونحوّل الأفكار إلى منتجات وحلول رقمية.
           </p>
         </div>
 
@@ -137,7 +137,7 @@ function Footer() {
         <div className="border-t border-border pt-8">
           <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
             <p className="font-sans text-sm leading-7.5 text-muted">
-              © {new Date().getFullYear()} أكاديمية {SITE.name}. جميع الحقوق محفوظة.
+              © {new Date().getFullYear()} {SITE.name}. جميع الحقوق محفوظة.
             </p>
             <ul className="flex items-center gap-8 md:gap-12">
               {FOOTER_LEGAL.map((item) => (
