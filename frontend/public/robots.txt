@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# Reserved for future backend endpoints — nothing public is blocked.
+# Keep API endpoints out of search results.
 Disallow: /api/
 
-Sitemap: https://khawarizm.vercel.app/sitemap.xml
+Sitemap: https://khawarizm-launch-nxvn.vercel.app/sitemap.xml
