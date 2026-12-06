@@ -8,11 +8,11 @@ export function AboutStory() {
         <div className="grid items-center gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16" dir="rtl">
           <FadeIn className="relative mx-auto w-full max-w-[360px]">
             <div className="absolute -inset-3 rounded-large border border-brand/40" aria-hidden="true" />
-            <div className="group relative overflow-hidden rounded-large bg-[#f1eee6] p-3 shadow-elevation-2 transition duration-250 hover:-translate-y-1 hover:shadow-elevation-2">
+            <div className="group relative overflow-hidden rounded-large bg-[#f1eee6] p-3 shadow-elevation-2 transition duration-[250ms] hover:-translate-y-1 hover:shadow-elevation-2">
               <img
                 src="https://commons.wikimedia.org/wiki/Special:FilePath/1983_CPA_5426_(1).png"
                 alt="محمد بن موسى الخوارزمي"
-                className="max-h-[440px] w-full rounded-thumbnail object-cover object-top transition duration-250 group-hover:scale-[1.02]"
+                className="max-h-[440px] w-full rounded-thumbnail object-cover object-top transition duration-[250ms] group-hover:scale-[1.02]"
                 loading="lazy"
               />
               <div className="px-3 pb-2 pt-4 text-center">
