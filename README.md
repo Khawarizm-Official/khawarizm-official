@@ -6,7 +6,7 @@
 
 ## روابط خوارزم
 
-- **الموقع:** https://khawarizm-launch-nxvn.vercel.app
+- **رابط Vercel الحالي:** https://khawarizm-launch-nxvn.vercel.app (إعدادات الحماية تتطلب تسجيل الدخول حاليًا)
 - **Instagram:** https://instagram.com/khawarizm_official
 - **TikTok:** https://www.tiktok.com/@khawarizm.official
 - **Facebook:** https://facebook.com/khawarizm.official
