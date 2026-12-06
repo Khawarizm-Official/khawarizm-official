@@ -28,8 +28,27 @@ export function AboutPage() {
         ]}
       />
       <Section tone="navy" containerClassName="relative overflow-hidden py-16 md:py-24">
-        <div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-20 size-96 rounded-full bg-brand/10 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 right-1/3 size-80 rounded-full bg-brand/10 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-[8%] size-56 rounded-full bg-brand/[0.07] blur-[72px]" />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 520 180"
+          fill="none"
+          className="pointer-events-none absolute bottom-0 left-0 hidden h-36 w-[min(42vw,520px)] opacity-30 md:block"
+        >
+          <path
+            d="M-28 146C76 40 166 28 252 82C326 128 392 132 548 18"
+            stroke="#E5B65C"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+          />
+          <path
+            d="M-20 166C82 70 168 58 246 106C326 154 408 154 536 48"
+            stroke="#E5B65C"
+            strokeWidth="0.75"
+            strokeLinecap="round"
+            strokeOpacity="0.55"
+          />
+        </svg>
         <Container>
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16" dir="rtl">
             <FadeIn className="relative z-10">
@@ -60,7 +79,7 @@ export function AboutPage() {
 
             <FadeIn delay={0.18} className="relative mx-auto w-full max-w-xl lg:mx-0">
               <div className="absolute -inset-4 rounded-[2rem] border border-brand/25" aria-hidden="true" />
-              <div className="group relative rounded-control border border-white/10 bg-navy-soft/80 p-6 shadow-elevation-2 transition duration-[250ms] hover:-translate-y-1 hover:border-brand/35 hover:shadow-elevation-2 sm:p-7">
+              <div className="group relative rounded-control border border-white/10 bg-navy-soft/80 p-6 shadow-elevation-2 transition duration-[250ms] hover:-translate-y-1 hover:border-brand/35 hover:shadow-elevation-3 sm:p-7">
                 <div className="mb-6 flex items-center justify-between gap-3">
                   <div>
                     <p className="font-heading text-xs font-semibold text-brand">الناس وراء الفكرة</p>
