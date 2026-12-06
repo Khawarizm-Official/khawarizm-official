@@ -3,7 +3,7 @@ import { HOME_ANCHORS, ROUTES } from "@/router/routes";
 
 export const SITE = {
   name: "خوارزم",
-  tagline: "أكاديمية تقنية · استوديو رقمي",
+  tagline: "مجتمع تقني · استوديو رقمي",
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [
