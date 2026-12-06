@@ -34,9 +34,9 @@ const SOCIAL_ICONS: Record<(typeof SOCIAL_LINKS)[number]["label"], string> = {
 const SOCIAL_DESCRIPTIONS: Record<(typeof SOCIAL_LINKS)[number]["label"], string> = {
   Instagram: "لقطات من أنشطتنا وأحدث أخبارنا",
   TikTok: "محتوى تقني سريع ومفيد",
-  Facebook: "تابع أخبار الأكاديمية ومجتمعنا",
+  Facebook: "تحديثات خوارزم وأخبار المجتمع",
   LinkedIn: "تابع رحلتنا وأعمالنا المهنية",
-  YouTube: "الدروس والكورسات التعليمية",
+  YouTube: "الدروس والمحتوى التقني",
   Linktree: "كل روابط خوارزم في مكان واحد",
 };
 
@@ -249,7 +249,7 @@ function ContactPage() {
         <div className="mb-6 text-center">
           <p className="text-xs font-bold text-brand-ink">خليك قريب مننا</p>
           <h2 className="mt-2 font-heading text-2xl font-bold text-foreground">تابع خوارزم على السوشيال ميديا</h2>
-          <p className="mx-auto mt-2 max-w-2xl text-sm leading-7 text-muted">تابع آخر أخبارنا، محتوى الأكاديمية، والمشاريع الجديدة من خلال منصاتنا المختلفة.</p>
+          <p className="mx-auto mt-2 max-w-2xl text-sm leading-7 text-muted">تابع آخر أخبار خوارزم، المحتوى التقني، والمشروعات الجديدة من خلال منصاتنا المختلفة.</p>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
