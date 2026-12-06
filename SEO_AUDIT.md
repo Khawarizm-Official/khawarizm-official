@@ -1,47 +1,38 @@
-# SEO and architecture update
+# SEO and architecture notes
 
-## Implemented
+## Central SEO configuration
 
-- **Centralized SEO module** in `frontend/src/seo/` (imported as `@/seo`):
-  `SEO` component (title, description, canonical, robots, theme-color, Open
-  Graph, Twitter), `StructuredData` (JSON-LD), `siteConfig` (production
-  origin `https://khawarizm.vercel.app` + brand facts), `defaultSEO`,
-  `generateCanonicalUrl`, `generateMetadata`, and reusable Schema.org
-  factories in `seo/schemas/` (Organization, WebSite, WebPage,
-  BreadcrumbList, Article/BlogPosting).
-- **Helmet integration**: `react-helmet-async` v3 (React 19 support) with
-  `HelmetProvider` in `src/main.tsx`; the previous imperative `RouteSEO` in
-  `components/seo.tsx` was removed — pages own their metadata via `<SEO />`.
-- **Static prerendering**: `@prerenderer/rollup-plugin` +
-  `@prerenderer/renderer-puppeteer` (React-snap is incompatible with
-  React 19/Vite 8). All 11 public routes render real content + page-specific
-  metadata into `dist/**/index.html` at build time; `postProcess` rewrites
-  the render-server origin to production.
-- **Sitemap generation**: `frontend/scripts/generate-sitemap.ts` derives
-  `public/sitemap.xml` from the route registry + project data (absolute
-  URLs, no manual maintenance); runs inside `bun run build`.
-- **robots.txt**: production sitemap URL, crawl allow-all with a reserved
-  `/api/` exclusion.
-- **og-image**: `public/og-image.png` (1200×630, regenerate with
-  `bun scripts/generate-og-image.ts`).
-- Kept React, Vite, TypeScript, React Router, routing structure, and the
-  existing visual system unchanged.
+SEO metadata is managed in frontend/src/seo/.
 
-## Notes
+- siteConfig.ts is the source of truth for the current site origin, brand title, description, locale, social image, and theme color.
+- SEO.tsx and generateMetadata.ts provide page metadata, canonical URLs, Open Graph, and Twitter tags.
+- schemas/ contains reusable Schema.org structured-data builders.
+- scripts/generate-sitemap.ts builds the sitemap from the route registry and project data.
+- public/robots.txt points crawlers to the sitemap.
 
-- `Product`/`ContactPoint`/aggregate-rating schemas are intentionally absent:
-  the site sells nothing yet and contact channels are placeholders — no data
-  is fabricated. Add `Product` via the `schema` prop of `<SEO />` when
-  applicable.
-- Project detail pages currently share the title `[اسم المشروع] | خوارزم`
-  because the project names in `@/constants/home` are placeholders; titles
-  become unique automatically once real names land.
-- `vite preview` resolves extensionless routes only with a trailing slash
-  (`/about/`); static hosts (e.g. Vercel) map `/about` → `about/index.html`
-  directly — this is a local preview quirk, not a deployment issue.
+## Public pages
 
-## Checks
+The router includes Home, About, Services, Works, Courses, Contact, Privacy, Terms, project detail routes, and a catch-all 404 page.
 
-Run `bun run typecheck`, `bun run lint`, and `bun run build` from
-`frontend/`. The build generates the sitemap, builds, prerenders all public
-routes, and rewrites asset URLs to the production origin.
+The build prerenders public routes using the Vite prerender plugin. The route list is maintained in frontend/vite.config.ts; keep it aligned with the router and sitemap generator when adding or removing public pages.
+
+## Build checks
+
+Run from frontend/:
+
+~~~bash
+bun run typecheck
+bun run lint
+bun run build
+~~~
+
+The build runs the sitemap generator before TypeScript checking and the Vite production build.
+
+## Deployment configuration
+
+- The canonical origin is configured in frontend/src/seo/siteConfig.ts.
+- The same origin is used by canonical metadata, prerender asset rewriting, and sitemap generation.
+- Vercel environment variables required by integrations: YOUTUBE_API_KEY for YouTube-backed course data and RESEND_API_KEY for the contact form.
+- CONTACT_TO_EMAIL and RESEND_FROM_EMAIL are optional overrides.
+
+Never commit API keys or other secrets to the repository.
