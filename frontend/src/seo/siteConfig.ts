@@ -5,7 +5,7 @@
  */
 
 /** Production origin (no trailing slash). */
-export const SITE_URL = "https://khawarizm.vercel.app";
+export const SITE_URL = "https://khawarizm-launch-nxvn.vercel.app";
 
 export const SITE_CONFIG = {
   /** Production origin — canonical URLs, og:url and schema URLs are built from it. */
@@ -13,9 +13,9 @@ export const SITE_CONFIG = {
   /** Brand name — used as the title suffix and og:site_name. */
   name: "خوارزم",
   /** Full brand title — the default (Home) page title. */
-  title: "خوارزم | أكاديمية تقنية واستوديو رقمي",
+  title: "خوارزم | مجتمع تقني واستوديو رقمي",
   description:
-    "خوارزم — أكاديمية تقنية عربية تعلّم الخوارزميات والبرمجة، واستوديو رقمي يصمم المواقع ويطور التطبيقات.",
+    "خوارزم مجتمع تقني واستوديو رقمي؛ بنشارك المعرفة التقنية ونتعلم بالتطبيق، ونصمم ونطور المواقع والتطبيقات والحلول الرقمية.",
   /** Content language — drives og:locale and `inLanguage` in schemas. */
   locale: "ar",
   /**
@@ -23,7 +23,7 @@ export const SITE_CONFIG = {
    * PNG/JPG for the widest crawler support; resolved to an absolute URL per page.
    */
   image: "/og-image.png",
-  imageAlt: "خوارزم — أكاديمية تقنية واستوديو رقمي",
+  imageAlt: "خوارزم — مجتمع تقني واستوديو رقمي",
   /** Browser UI color (theme-color meta). Matches the `--navy` token. */
   themeColor: "#0f1f45",
   /** Twitter card layout — `summary_large_image` suits the 1200×630 og image. */
