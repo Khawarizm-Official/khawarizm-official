@@ -39,7 +39,7 @@ function About() {
     <Section
       id="about"
       tone="background"
-      containerClassName="pt-12 pb-16 md:pt-24 md:pb-24"
+      containerClassName="pt-14 pb-12 md:pt-24 md:pb-14"
     >
       <Split
         className="gap-12"
@@ -53,7 +53,7 @@ function About() {
         <FadeIn delay={0.1} className="flex flex-col items-start gap-5">
           <SectionHeading
             eyebrow="من نحن"
-            title="أكاديمية تقنية واستوديو رقمي"
+            title="مجتمع تقني ومساحة لصناعة الأفكار"
           />
           <p className="mt-2 text-xl leading-9 text-foreground">
             نعلّم البرمجة ونبني المنتجات الرقمية
