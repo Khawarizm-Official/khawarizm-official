@@ -23,7 +23,7 @@ import { SEO } from "@/seo";
 import { ROUTES } from "@/router/routes";
 import { cn } from "@/lib/utils";
 
-const MOTION_EASE = "cubic-bezier(0.2, 0, 0, 1)";
+const MOTION_EASE: [number, number, number, number] = [0.2, 0, 0, 1];
 const REVEAL = {
   initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
