@@ -105,7 +105,7 @@ export const PROJECTS: Project[] = [
     solution: "قدمت المنصة دروس فيديو مرتبة حسب المنهج، مع وصول آمن يعتمد على أكواد موثوقة للطلاب وتسجيل دخول للحسابات.",
     note: "الاسم التجاري للمنصة واسم المدرس هما البيانات العامة الظاهرة في الموقع؛ لم تُنشر تفاصيل تقنية أو إحصاءات إضافية.",
     liveUrl: "https://molouk-alta7leel.vercel.app/",
-    image: "/assets/projects/mlok 1.jfif",
+    image: "/assets/projects/molouk-alta7leel-favicon.jpeg",
     gallery: [
       "/assets/projects/mlok 1.jfif",
       "/assets/projects/mlok 2.jfif",
