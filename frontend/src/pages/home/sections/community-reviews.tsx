@@ -32,9 +32,10 @@ function CommunityReviews() {
 
   const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
     if (touchStartX.current === null) return;
-    const distance = event.changedTouches[0]?.clientX - touchStartX.current;
-    if (typeof distance === "number" && Math.abs(distance) > 45) {
-      move(distance > 0 ? -1 : 1);
+    const endX = event.changedTouches[0]?.clientX;
+    if (endX !== undefined) {
+      const distance = endX - touchStartX.current;
+      if (Math.abs(distance) > 45) move(distance > 0 ? -1 : 1);
     }
     touchStartX.current = null;
     setIsPaused(false);
@@ -70,7 +71,11 @@ function CommunityReviews() {
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         onFocus={() => setIsPaused(true)}
-        onBlur={() => setIsPaused(false)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setIsPaused(false);
+          }
+        }}
         onTouchStart={(event) => {
           touchStartX.current = event.touches[0]?.clientX ?? null;
           setIsPaused(true);
