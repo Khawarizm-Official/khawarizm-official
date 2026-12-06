@@ -23,7 +23,11 @@ const reviewCardVariants: Variants = {
   },
 };
 
-function Testimonials() {
+type TestimonialsProps = {
+  limit?: number;
+};
+
+function Testimonials({ limit = 2 }: TestimonialsProps) {
   const [items, setItems] = useState<YouTubeTestimonial[]>([]);
   const [loading, setLoading] = useState(true);
   const [activePage, setActivePage] = useState(0);
@@ -36,7 +40,7 @@ function Testimonials() {
         if (!response.ok) throw new Error("Could not load YouTube comments");
         return response.json() as Promise<{ items?: YouTubeTestimonial[] }>;
       })
-      .then((data) => setItems((data.items ?? []).slice(0, 2)))
+      .then((data) => setItems((data.items ?? []).slice(0, limit)))
       .catch(() => {
         if (!controller.signal.aborted) setItems([]);
       })
@@ -45,7 +49,7 @@ function Testimonials() {
       });
 
     return () => controller.abort();
-  }, []);
+  }, [limit]);
 
   const pageCount = Math.ceil(items.length / 2);
   const visibleItems = items.slice(activePage * 2, activePage * 2 + 2);
