@@ -1,29 +1,34 @@
-# `router/`
+# Router
 
-All routing truth lives here (React Router 8, data router):
+تعريف المسارات المركزي موجود في هذا المجلد، ويُستخدم للحفاظ على تطابق روابط التنقل مع إعداد React Router.
 
-- **`routes.ts`** — two registries:
-  - `ROUTES`: canonical path constants — `home "/"`, plus *planned*
-    `about / services / works / courses / contact` paths (they don't
-    route anywhere yet — the catch-all renders 404) and `notFound "*"`.
-  - `HOME_ANCHORS`: `"/#about"`-style in-page hashes. Use plain
-    `<a href>` (not `<Link>`) for these so the browser hash-scrolls from
-    any route (`index.css` sets `scroll-behavior: smooth` +
-    `scroll-padding-top`).
-- **`index.tsx`** — `createBrowserRouter` config: everything nests under
-  `RootLayout`; today only the index route (`HomePage`) +
-  catch-all (`NotFoundPage`). `AppRouter` wraps it in `RouterProvider`.
+## الملفات
 
-### Adding a route
+- routes.ts: المسارات الثابتة في ROUTES وروابط أقسام الصفحة الرئيسية في HOME_ANCHORS.
+- index.tsx: إعداد createBrowserRouter وتحميل الصفحات باستخدام lazy loading.
 
-1. Path → `ROUTES` in `routes.ts`.
-2. Element → children of `RootLayout` in `index.tsx` (lazy import when
-   pages get heavy).
-3. Folder in `../pages/<name>/`.
-4. Header/footer links: copy from nav to `ROUTES.<name>` in
-   `../constants/site.ts` (currently they deliberately target
-   `HOME_ANCHORS` deep links).
-5. `bun run typecheck && bun run lint && bun run build`.
+## المسارات الحالية
 
-Page-swap animation is owned by `RootLayout` (`AnimatePresence` +
-`pageTransitionProps`), not by individual routes.
+| المسار | الصفحة |
+| --- | --- |
+| / | الرئيسية |
+| /about | من نحن |
+| /services | الخدمات |
+| /works | الأعمال |
+| /works/:projectId | تفاصيل المشروع |
+| /courses | الدورات |
+| /contact | تواصل معنا |
+| /privacy | سياسة الخصوصية |
+| /terms | الشروط والأحكام |
+| أي مسار غير معروف | صفحة 404 |
+
+## إضافة صفحة جديدة
+
+1. أضف المسار إلى ROUTES في routes.ts.
+2. أنشئ الصفحة داخل ../pages/.
+3. أضف route element في index.tsx.
+4. حدّث روابط التنقل عند الحاجة.
+5. أضف الصفحة إلى إعدادات SEO وSitemap إذا كانت عامة وقابلة للفهرسة.
+6. شغّل bun run typecheck وbun run lint وbun run build من مجلد frontend/.
+
+روابط الأقسام داخل الصفحة الرئيسية موجودة في HOME_ANCHORS، وتستخدم روابط HTML عادية حتى يعمل الانتقال بالـ hash من أي صفحة.
