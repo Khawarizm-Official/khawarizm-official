@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FocusEvent, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft,
@@ -112,20 +112,20 @@ function ContactPage() {
     });
   }
 
-  function closeSuccess() {
+  const closeSuccess = useCallback(() => {
     formRef.current?.reset();
     setFieldErrors({});
     setStatus("idle");
     window.setTimeout(() => {
       formRef.current?.querySelector<HTMLElement>("input:not([type='hidden']), select, textarea")?.focus();
     }, 0);
-  }
+  }, []);
 
   useEffect(() => {
     if (status !== "success") return;
     const timer = window.setTimeout(closeSuccess, 3000);
     return () => window.clearTimeout(timer);
-  }, [status]);
+  }, [status, closeSuccess]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -142,6 +142,7 @@ function ContactPage() {
       return;
     }
 
+    setStatus("sending");
     const startedAt = performance.now();
     let sent = false;
 
