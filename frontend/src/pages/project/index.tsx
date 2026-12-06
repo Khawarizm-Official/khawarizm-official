@@ -17,10 +17,10 @@ import { ROUTES } from "@/router/routes";
 import { NotFoundPage } from "@/pages/not-found";
 
 const SCREENSHOT_SLOTS = [
-  { number: "01", title: "الواجهة الرئيسية", hint: "لقطة توضح أول شاشة يراها المستخدم" },
-  { number: "02", title: "الصفحة الداخلية", hint: "لقطة لأهم صفحة أو مساحة داخل المشروع" },
-  { number: "03", title: "التفاصيل والخصائص", hint: "لقطة لميزة أساسية داخل المشروع" },
-  { number: "04", title: "تجربة الاستخدام", hint: "لقطة إضافية توضح رحلة المستخدم" },
+  { number: "01", title: "الواجهة الرئيسية", hint: "لقطة توضح أول شاشة يراها المستخدم", src: "/assets/projects/mlok 1.jfif" },
+  { number: "02", title: "الصفحة الداخلية", hint: "لقطة لأهم صفحة أو مساحة داخل المشروع", src: "/assets/projects/mlok 2.jfif" },
+  { number: "03", title: "التفاصيل والخصائص", hint: "لقطة لميزة أساسية داخل المشروع", src: "/assets/projects/mlok 3.jfif" },
+  { number: "04", title: "تجربة الاستخدام", hint: "لقطة إضافية توضح رحلة المستخدم", src: "/assets/projects/mlok 4.jfif" },
 ];
 
 const PROJECT_DETAILS: Record<string, { overview: string; features: string[]; technologies: string[]; sourceUrl?: string }> = {
@@ -48,17 +48,18 @@ const PROJECT_DETAILS: Record<string, { overview: string; features: string[]; te
   },
 };
 
-function ScreenshotPlaceholder({ number, title, hint }: (typeof SCREENSHOT_SLOTS)[number]) {
+function ScreenshotPlaceholder({ number, title, hint, src }: (typeof SCREENSHOT_SLOTS)[number]) {
   return (
-    <div className="group flex min-h-64 flex-col items-center justify-center rounded-md border border-dashed border-[#D8C69F] bg-white/70 px-6 py-10 text-center transition-colors hover:border-[#B88B3D] hover:bg-white md:min-h-80">
-      <span className="mb-5 flex size-14 items-center justify-center rounded-full bg-[#F5E6C8] text-[#8A5C14]">
-        <ImagePlus className="size-6" strokeWidth={1.7} />
-      </span>
-      <span className="font-mono text-xs tracking-[0.2em] text-[#8A5C14]">SCREENSHOT {number}</span>
-      <h3 className="mt-3 font-heading text-lg font-bold text-brand-ink">{title}</h3>
-      <p className="mt-2 max-w-xs text-sm leading-7 text-muted">{hint}</p>
-      <span className="mt-5 rounded-full border border-[#EBD9B0] px-4 py-2 text-xs font-semibold text-muted">مساحة مخصصة للصورة</span>
-    </div>
+    <figure className="overflow-hidden rounded-md border border-[#EBD9B0] bg-white shadow-elevation-1">
+      <div className="flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#F5E6C8]/45 p-2 sm:p-3">
+        <img src={src} alt={`سكرين شوت ${title} من منصة ملوك التحليل`} loading="lazy" className="h-full w-full rounded-sm object-contain" />
+      </div>
+      <figcaption className="px-5 py-4">
+        <span className="font-mono text-[11px] tracking-[0.2em] text-[#8A5C14]">SCREENSHOT {number}</span>
+        <h3 className="mt-2 font-heading text-base font-bold text-brand-ink">{title}</h3>
+        <p className="mt-1 text-sm leading-7 text-muted">{hint}</p>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -157,7 +158,7 @@ function ProjectPage() {
 
         <FadeIn className="mt-14 md:mt-20" delay={0.12}>
           <div className={`relative h-72 overflow-hidden rounded-md bg-gradient-to-br md:h-[560px] ${project.gradient}`}>
-            {project.image && <img src={project.image} alt={`الهوية البصرية لمشروع ${project.title}`} className="h-full w-full object-cover" />}
+            {project.image && <img src={project.image} alt={`لوجو وهوية مشروع ${project.title}`} className={project.id === "molouk-alta7leel" ? "h-full w-full object-contain p-12 md:p-20" : "h-full w-full object-cover"} />}
             <div aria-hidden className="absolute inset-0 bg-navy/10" />
           </div>
         </FadeIn>
