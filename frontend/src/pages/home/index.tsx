@@ -1,6 +1,7 @@
 import { SEO } from "@/seo";
 import { ROUTES } from "@/router/routes";
 import { About } from "./sections/about";
+import { CommunityReviews } from "./sections/community-reviews";
 import { Courses } from "./sections/courses";
 import { Cta } from "./sections/cta";
 import { Hero } from "./sections/hero";
