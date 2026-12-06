@@ -39,8 +39,8 @@ export function AboutIdentity() {
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {services.map((service, index) => (
-              <FadeIn key={service.number} delay={index * 0.08}>
-                <article className="group h-full rounded-control border border-border/70 bg-background p-6 shadow-elevation-1 transition duration-300 hover:-translate-y-1 hover:border-brand/60 hover:shadow-elevation-2 sm:p-8">
+              <FadeIn key={service.number} delay={index * 0.06}>
+                <article className="group h-full rounded-control border border-border/70 bg-background p-6 shadow-elevation-1 transition duration-250 hover:-translate-y-1 hover:border-brand/60 hover:shadow-elevation-2 active:scale-[0.98] sm:p-8">
                   <div className="flex items-center justify-between">
                     <span className="grid size-12 place-items-center rounded-control bg-brand/15 text-brand-ink transition group-hover:bg-brand group-hover:text-navy">{service.icon}</span>
                     <span className="font-display text-sm font-bold tracking-widest text-muted/70">{service.number}</span>
