@@ -39,6 +39,7 @@ const PRERENDER_ROUTES: string[] = [
   `${ROUTES.works}/coffee-wizard`,
   `${ROUTES.works}/molouk-alta7leel`,
   `${ROUTES.works}/mahmoud-elgendy`,
+  ROUTES.courses,
   ROUTES.contact,
   ROUTES.privacy,
   ROUTES.terms,
@@ -91,7 +92,7 @@ export default defineConfig(async () => ({
         renderedRoute.html = renderedRoute.html.replace(
           /(http:\/\/)?(localhost|127\.0\.0\.1):\d*/g,
           SITE_URL,
-        );
+        )
       },
     }),
   ],
