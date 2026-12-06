@@ -46,7 +46,7 @@ function CommunityReviews() {
       id="community-reviews"
       aria-label="تجارب وآراء الناس"
       tone="background"
-      containerClassName="overflow-hidden pt-12 pb-14 md:pt-16 md:pb-18"
+      containerClassName="overflow-hidden pt-10 pb-12 md:pt-14 md:pb-16"
     >
       <motion.div
         className="flex flex-col items-center text-center"
@@ -63,7 +63,7 @@ function CommunityReviews() {
       </motion.div>
 
       <motion.div
-        className="relative mx-auto mt-7 h-[224px] w-full max-w-5xl touch-pan-y [perspective:1200px] sm:mt-9 md:h-[278px]"
+        className="relative mx-auto mt-12 h-[250px] w-full max-w-5xl touch-pan-y [perspective:1200px] sm:mt-14 md:h-[290px]"
         role="region"
         aria-roledescription="carousel"
         aria-label="صور آراء مجتمع خوارزم"
@@ -102,12 +102,12 @@ function CommunityReviews() {
             <div
               key={slot}
               aria-hidden={offset !== 0}
-              className="absolute left-1/2 top-1/2 h-[154px] w-[min(92vw,740px)] -translate-x-1/2 -translate-y-1/2 md:h-[208px]"
+              className="absolute left-1/2 top-1/2 h-[164px] w-[min(88vw,760px)] md:h-[204px]"
               style={{
                 zIndex: 10 - distance,
                 opacity: visible ? (offset === 0 ? 1 : distance === 1 ? 0.72 : 0.28) : 0,
                 pointerEvents: offset === 0 ? "auto" : "none",
-                transform: `translate(-50%, -50%) translateX(${offset * 36}%) translateZ(${-76 * distance}px) rotateY(${offset * -15}deg) rotateZ(${offset * 1.2}deg) scale(${1 - distance * 0.075})`,
+                transform: `translate3d(calc(-50% + ${offset * 32}%), -50%, ${-64 * distance}px) rotateY(${offset * -13}deg) rotateZ(${offset * 0.8}deg) scale(${1 - distance * 0.065})`,
                 transition: reduceMotion ? "none" : "transform 250ms ease, opacity 250ms ease",
               }}
             >
