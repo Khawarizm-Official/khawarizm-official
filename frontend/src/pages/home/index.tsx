@@ -10,18 +10,19 @@ import { Stats } from "./sections/stats";
 import { Testimonials } from "./sections/testimonials";
 import { Works } from "./sections/works";
 
-/** Home: hero → stats → about → services/works/courses → course testimonials → community reviews/CTA. */
+/** Home: hero → about → stats → services/works/courses → course testimonials → community reviews → CTA. */
 function HomePage() {
   return (
     <>
       <SEO canonical={ROUTES.home} />
       <Hero />
-      <Stats />
       <About />
+      <Stats />
       <Services />
       <Works />
       <Courses />
       <Testimonials />
+      <CommunityReviews />
       <Cta />
     </>
   );
