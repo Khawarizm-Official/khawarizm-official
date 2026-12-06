@@ -34,6 +34,8 @@ function Testimonials({ limit = 2 }: TestimonialsProps) {
 
   useEffect(() => {
     const controller = new AbortController();
+    setLoading(true);
+    setActivePage(0);
 
     fetch("/api/youtube-testimonials", { signal: controller.signal })
       .then((response) => {
@@ -55,6 +57,7 @@ function Testimonials({ limit = 2 }: TestimonialsProps) {
   const visibleItems = items.slice(activePage * 2, activePage * 2 + 2);
 
   const move = (direction: -1 | 1) => {
+    if (pageCount < 2) return;
     setActivePage((current) => (current + direction + pageCount) % pageCount);
   };
 
@@ -76,6 +79,7 @@ function Testimonials({ limit = 2 }: TestimonialsProps) {
 
       <div className="relative mt-10 md:mt-14">
         <StaggerGrid
+          key={activePage}
           className="grid-cols-1 gap-5 md:grid-cols-2 md:gap-6"
           viewport={{ once: true, amount: 0.15 }}
         >
@@ -104,7 +108,7 @@ function Testimonials({ limit = 2 }: TestimonialsProps) {
             >
               <ChevronRight className="size-5" />
             </button>
-            <span className="min-w-12 text-center font-mono text-sm text-muted" dir="ltr">
+            <span className="min-w-12 text-center font-mono text-sm text-muted" dir="ltr" aria-live="polite">
               {activePage + 1} / {pageCount}
             </span>
             <button
