@@ -8,24 +8,17 @@ import { cn } from "@/lib/utils";
 function AboutArt() {
   return (
     <div aria-hidden className="mx-auto w-full max-w-142.5">
-      {/* Mobile: single image block. */}
       <img src="/assets/home/about-illustration.svg" alt="" className="h-85 w-full object-contain md:hidden" />
-
-      {/* Desktop: decorative composition (570×570 frame geometry). */}
       <div className="relative hidden h-135 md:block [&>*:not(img)]:hidden">
         <img src="/assets/home/about-illustration.svg" alt="" className="absolute inset-0 h-full w-full object-contain" />
-        {/* cream card, then brown backdrop square (per source z-order) */}
         <div className="absolute top-0 left-[12%] h-[56%] w-[67%] rounded-md bg-sand" />
         <div className="absolute top-[11%] left-[3%] h-[29%] w-[34%] bg-border-strong" />
-        {/* white chip with three avatars */}
         <div className="motion-safe:animate-float absolute top-[7%] left-[52%] flex h-[12%] w-[38%] items-center rounded-md bg-surface px-4 shadow-xl shadow-navy/10">
           <span className="size-8 shrink-0 rounded-full bg-brand" />
           <span className="-ml-2 size-8 shrink-0 rounded-full bg-accent ring-4 ring-surface" />
           <span className="-ml-2 size-8 shrink-0 rounded-full bg-gold ring-4 ring-surface" />
         </div>
-        {/* main image */}
         <Portrait className="absolute top-[24.5%] left-[17%] h-[56%] w-[82%]" />
-        {/* gold medal + its portrait */}
         <div className="absolute bottom-0 left-0 aspect-square w-[38%] rounded-full bg-brand" />
         <Portrait className="absolute bottom-0 left-[5%] h-[34%] w-[28%] rounded-none" />
       </div>
@@ -33,13 +26,12 @@ function AboutArt() {
   );
 }
 
-/** من نحن on Home: art owns the desktop's first (right) column — `Split reverse`. */
 function About() {
   return (
     <Section
       id="about"
       tone="background"
-      containerClassName="pt-14 pb-12 md:pt-24 md:pb-14"
+      containerClassName="pt-14 pb-6 md:pt-24 md:pb-8"
     >
       <Split
         className="gap-12"
