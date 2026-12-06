@@ -44,10 +44,10 @@ export function AboutPage() {
                 خوارزم مساحة تقنية بنشارك فيها المعرفة، ونتعلّم البرمجة بالتطبيق، ونصمّم ونطوّر مواقع وحلول رقمية. بنؤمن إن التكنولوجيا مش مجرد أدوات؛ دي طريقة نفكّر بيها ونصنع بيها فرق.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a href="#about-story" className="inline-flex items-center gap-3 rounded-control bg-brand px-6 py-3.5 font-heading text-[15px] font-semibold text-navy transition duration-250 hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-elevation-1 active:scale-[0.98]">
+                <a href="#about-story" className="inline-flex items-center gap-3 rounded-control bg-brand px-6 py-3.5 font-heading text-[15px] font-semibold text-navy transition duration-[250ms] hover:-translate-y-0.5 hover:bg-brand-hover hover:shadow-elevation-1 active:scale-[0.98]">
                   احكيلي حكاية خوارزم <span aria-hidden="true">←</span>
                 </a>
-                <a href="#what-we-do" className="inline-flex items-center rounded-control border border-white/20 px-6 py-3.5 font-heading text-[15px] font-semibold text-white transition duration-250 hover:border-brand hover:text-brand active:scale-[0.98]">
+                <a href="#what-we-do" className="inline-flex items-center rounded-control border border-white/20 px-6 py-3.5 font-heading text-[15px] font-semibold text-white transition duration-[250ms] hover:border-brand hover:text-brand active:scale-[0.98]">
                   بنعمل إيه؟
                 </a>
               </div>
@@ -60,7 +60,7 @@ export function AboutPage() {
 
             <FadeIn delay={0.18} className="relative mx-auto w-full max-w-xl lg:mx-0">
               <div className="absolute -inset-4 rounded-[2rem] border border-brand/25" aria-hidden="true" />
-              <div className="group relative rounded-control border border-white/10 bg-navy-soft/80 p-6 shadow-elevation-2 transition duration-250 hover:-translate-y-1 hover:border-brand/35 hover:shadow-elevation-2 sm:p-7">
+              <div className="group relative rounded-control border border-white/10 bg-navy-soft/80 p-6 shadow-elevation-2 transition duration-[250ms] hover:-translate-y-1 hover:border-brand/35 hover:shadow-elevation-2 sm:p-7">
                 <div className="mb-6 flex items-center justify-between gap-3">
                   <div>
                     <p className="font-heading text-xs font-semibold text-brand">الناس وراء الفكرة</p>
@@ -72,7 +72,7 @@ export function AboutPage() {
                   {people.map((person, index) => (
                     <div key={person.name} className={index === 1 ? "mt-7" : ""}>
                       <div className="overflow-hidden rounded-thumbnail border border-white/10 bg-white/5">
-                        <img src={person.image} alt={person.name} className="aspect-[3/4] w-full object-cover transition duration-250 group-hover:scale-[1.03]" loading="eager" />
+                        <img src={person.image} alt={person.name} className="aspect-[3/4] w-full object-cover transition duration-[250ms] group-hover:scale-[1.03]" loading="eager" />
                       </div>
                       <p className="mt-3 text-center font-heading text-xs font-medium text-white">{person.name}</p>
                     </div>
