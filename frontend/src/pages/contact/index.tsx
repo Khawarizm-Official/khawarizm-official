@@ -99,11 +99,15 @@ function getFormErrors(form: HTMLFormElement): FieldErrors {
 function ContactPage() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [validatedFields, setValidatedFields] = useState<Partial<Record<FieldName, boolean>>>({});
   const formRef = useRef<HTMLFormElement>(null);
 
   function handleFieldBlur(event: FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
     const { name, value } = event.currentTarget;
     const error = validateField(name, value);
+    if (name === "email" || name === "phone") {
+      setValidatedFields((current) => ({ ...current, [name]: Boolean(value.trim()) && !error }));
+    }
     setFieldErrors((current) => {
       const next = { ...current };
       if (error) next[name as FieldName] = error;
@@ -115,6 +119,7 @@ function ContactPage() {
   const closeSuccess = useCallback(() => {
     formRef.current?.reset();
     setFieldErrors({});
+    setValidatedFields({});
     setStatus("idle");
     window.setTimeout(() => {
       formRef.current?.querySelector<HTMLElement>("input:not([type='hidden']), select, textarea")?.focus();
@@ -259,16 +264,16 @@ function ContactPage() {
                       aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? "contact-name-error" : undefined}
                       onBlur={handleFieldBlur}
                     />
-                    {fieldErrors.name && <span id="contact-name-error" className="mt-1.5 block text-xs font-semibold text-danger">{fieldErrors.name}</span>}
+                    {fieldErrors.name && <motion.span id="contact-name-error" initial={{ x: 0 }} animate={{ x: [0, -4, 4, -4, 0] }} transition={{ duration: 0.24 }} className="mt-1.5 block text-xs font-semibold text-danger">{fieldErrors.name}</motion.span>}
                   </Field>
                   <Field label="البريد الإلكتروني">
                     <FieldInput
                       required type="email" name="email" autoComplete="email" maxLength={120}
-                      placeholder="name@example.com" className={cn("text-left hover:border-border-strong", fieldErrors.email && "border-danger focus:border-danger focus:ring-danger/15")}
+                      placeholder="name@example.com" className={cn("text-left hover:border-border-strong", fieldErrors.email ? "border-danger focus:border-danger focus:ring-danger/15" : validatedFields.email ? "border-success focus:border-success focus:ring-success/15" : "")}
                       dir="ltr" aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? "contact-email-error" : undefined}
                       onBlur={handleFieldBlur}
                     />
-                    {fieldErrors.email && <span id="contact-email-error" className="mt-1.5 block text-xs font-semibold text-danger">{fieldErrors.email}</span>}
+                    {fieldErrors.email ? <motion.span id="contact-email-error" initial={{ x: 0 }} animate={{ x: [0, -4, 4, -4, 0] }} transition={{ duration: 0.24 }} className="mt-1.5 block text-xs font-semibold text-danger">{fieldErrors.email}</motion.span> : validatedFields.email && <span className="mt-1.5 block text-xs font-semibold text-success">تم التحقق</span>}
                   </Field>
                 </div>
 
@@ -276,11 +281,11 @@ function ContactPage() {
                   <Field label="رقم الهاتف (اختياري)">
                     <FieldInput
                       type="tel" name="phone" autoComplete="tel" maxLength={30} placeholder="+20 1X XXXX XXXX"
-                      className={cn("text-left hover:border-border-strong", fieldErrors.phone && "border-danger focus:border-danger focus:ring-danger/15")}
+                      className={cn("text-left hover:border-border-strong", fieldErrors.phone ? "border-danger focus:border-danger focus:ring-danger/15" : validatedFields.phone ? "border-success focus:border-success focus:ring-success/15" : "")}
                       dir="ltr" aria-invalid={Boolean(fieldErrors.phone)} aria-describedby={fieldErrors.phone ? "contact-phone-error" : undefined}
                       onBlur={handleFieldBlur}
                     />
-                    {fieldErrors.phone && <span id="contact-phone-error" className="mt-1.5 block text-xs font-semibold text-danger">{fieldErrors.phone}</span>}
+                    {fieldErrors.phone ? <motion.span id="contact-phone-error" initial={{ x: 0 }} animate={{ x: [0, -4, 4, -4, 0] }} transition={{ duration: 0.24 }} className="mt-1.5 block text-xs font-semibold text-danger">{fieldErrors.phone}</motion.span> : validatedFields.phone && <span className="mt-1.5 block text-xs font-semibold text-success">تم التحقق</span>}
                   </Field>
                   <Field label="إيه نوع الخدمة اللي مهتم بيها؟">
                     <FieldSelect
@@ -294,7 +299,7 @@ function ContactPage() {
                       <option value="استفسار عام">استفسار عام</option>
                       <option value="شراكة أو تعاون">شراكة أو تعاون</option>
                     </FieldSelect>
-                    {fieldErrors.service && <span id="contact-service-error" className="mt-1.5 block text-xs font-semibold text-danger">{fieldErrors.service}</span>}
+                    {fieldErrors.service && <motion.span id="contact-service-error" initial={{ x: 0 }} animate={{ x: [0, -4, 4, -4, 0] }} transition={{ duration: 0.24 }} className="mt-1.5 block text-xs font-semibold text-danger">{fieldErrors.service}</motion.span>}
                   </Field>
                 </div>
 
@@ -314,7 +319,7 @@ function ContactPage() {
                     aria-invalid={Boolean(fieldErrors.message)} aria-describedby={fieldErrors.message ? "contact-message-error" : undefined}
                     onBlur={handleFieldBlur}
                   />
-                  {fieldErrors.message && <span id="contact-message-error" className="mt-1.5 block text-xs font-semibold text-danger">{fieldErrors.message}</span>}
+                  {fieldErrors.message && <motion.span id="contact-message-error" initial={{ x: 0 }} animate={{ x: [0, -4, 4, -4, 0] }} transition={{ duration: 0.24 }} className="mt-1.5 block text-xs font-semibold text-danger">{fieldErrors.message}</motion.span>}
                 </Field>
 
                 <div className="sr-only" aria-hidden="true">
