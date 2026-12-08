@@ -5,7 +5,7 @@
  */
 
 /** Production origin (no trailing slash). */
-export const SITE_URL = "https://khawarizm-launch-nxvn.vercel.app";
+export const SITE_URL = "https://khawarizm.vercel.app";
 
 export const SITE_CONFIG = {
   /** Production origin — canonical URLs, og:url and schema URLs are built from it. */
