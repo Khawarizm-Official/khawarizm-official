@@ -8,6 +8,9 @@ import { SectionHeading } from "@/components/ui";
 const REVIEW_IMAGES = [
   "/assets/community-reviews/rev1.jfif",
   "/assets/community-reviews/rev2.jfif",
+  "/assets/community-reviews/Rv 3.png",
+  "/assets/community-reviews/Rv 4.png",
+  "/assets/community-reviews/Rv 5.png",
 ];
 
 function CommunityReviews() {

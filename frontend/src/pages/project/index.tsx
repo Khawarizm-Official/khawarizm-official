@@ -16,12 +16,7 @@ import { SEO } from "@/seo";
 import { ROUTES } from "@/router/routes";
 import { NotFoundPage } from "@/pages/not-found";
 
-const SCREENSHOT_SLOTS = [
-  { number: "01", title: "الواجهة الرئيسية", hint: "لقطة توضح أول شاشة يراها المستخدم", src: "/assets/projects/mlok 1.jfif" },
-  { number: "02", title: "الصفحة الداخلية", hint: "لقطة لأهم صفحة أو مساحة داخل المشروع", src: "/assets/projects/mlok 2.jfif" },
-  { number: "03", title: "التفاصيل والخصائص", hint: "لقطة لميزة أساسية داخل المشروع", src: "/assets/projects/mlok 3.jfif" },
-  { number: "04", title: "تجربة الاستخدام", hint: "لقطة إضافية توضح رحلة المستخدم", src: "/assets/projects/mlok 4.jfif" },
-];
+
 
 const PROJECT_DETAILS: Record<string, { overview: string; features: string[]; technologies: string[]; sourceUrl?: string }> = {
   "modar-erp": {
@@ -47,21 +42,6 @@ const PROJECT_DETAILS: Record<string, { overview: string; features: string[]; te
     technologies: [],
   },
 };
-
-function ScreenshotPlaceholder({ number, title, hint, src }: (typeof SCREENSHOT_SLOTS)[number]) {
-  return (
-    <figure className="overflow-hidden rounded-md border border-[#EBD9B0] bg-white shadow-elevation-1">
-      <div className="flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#F5E6C8]/45 p-2 sm:p-3">
-        <img src={src} alt={`سكرين شوت ${title} من منصة ملوك التحليل`} loading="lazy" className="h-full w-full rounded-sm object-contain" />
-      </div>
-      <figcaption className="px-5 py-4">
-        <span className="font-mono text-[11px] tracking-[0.2em] text-[#8A5C14]">SCREENSHOT {number}</span>
-        <h3 className="mt-2 font-heading text-base font-bold text-brand-ink">{title}</h3>
-        <p className="mt-1 text-sm leading-7 text-muted">{hint}</p>
-      </figcaption>
-    </figure>
-  );
-}
 
 function ProjectPage() {
   const { projectId } = useParams();
@@ -237,8 +217,30 @@ function ProjectPage() {
             </p>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:gap-6">
-            {SCREENSHOT_SLOTS.map((slot) => <ScreenshotPlaceholder key={slot.number} {...slot} />)}
-          </div>
+            {project.gallery.map((src, index) => (
+  <figure
+    key={src}
+    className="overflow-hidden rounded-md border border-[#EBD9B0] bg-white shadow-elevation-1"
+  >
+    <div className="flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#F5E6C8]/45 p-2 sm:p-3">
+      <img
+        src={src}
+        alt={`صورة ${index + 1} من مشروع ${project.title}`}
+        loading="lazy"
+        className="h-full w-full rounded-sm object-contain"
+      />
+    </div>
+    <figcaption className="px-5 py-4">
+      <span className="font-mono text-[11px] tracking-[0.2em] text-[#8A5C14]">
+        SCREENSHOT {String(index + 1).padStart(2, "0")}
+      </span>
+      <h3 className="mt-2 font-heading text-base font-bold text-brand-ink">
+        {project.title}
+      </h3>
+    </figcaption>
+  </figure>
+))}
+              </div>
         </FadeIn>
 
         <FadeIn className="mx-auto mt-20 max-w-4xl border-t border-border pt-12 md:mt-28 md:pt-16">
