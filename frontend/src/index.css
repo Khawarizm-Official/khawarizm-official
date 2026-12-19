@@ -12,7 +12,7 @@
   /* Cream canvas + indigo ink */
   --app-bg: #fbf3e3; /* --bg-canvas: cream canvas */
   --app-foreground: #0f1f45; /* --text-primary on light bg */
-  --app-muted: #0f1f45a3; /* --text-secondary (64% ink) */
+  --app-muted: #0f1f45bd; /* --text-secondary (74% ink — ≥6:1 on cream/sand) */
   --app-border: #ebd9b0; /* --border-default (soft gold) */
   --app-border-strong: #dcc593; /* --border-strong on light bg */
   --app-surface: #ffffff; /* --bg-surface */
@@ -47,7 +47,7 @@
   --app-field-bg: #ffffff;
   --app-field-border: #ebd9b0;
   --app-field-text: #0f1f45;
-  --app-field-placeholder: #0f1f45a3;
+  --app-field-placeholder: #0f1f45a3; /* ≥4.5:1 on white */
   --app-success: #1f8a55;
   --app-success-bg: #ddf3e7;
   --app-warning: #b7791f;
@@ -161,6 +161,10 @@
   --shadow-elevation-2: 0 24px 48px rgba(15, 31, 69, 0.08);
   --shadow-elevation-3: 0 32px 64px rgba(15, 31, 69, 0.04);
   --spacing-section: 128px;
+
+  /* Type floor: Arabic glyphs get hard to read at 12px, so `text-xs` is 13px site-wide. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.375rem;
 
   /* Gentle vertical bob for floating ornaments. */
   --animate-float: float 7s ease-in-out infinite;

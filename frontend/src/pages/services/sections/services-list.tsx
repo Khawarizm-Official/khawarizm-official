@@ -6,7 +6,7 @@ import { SERVICES_DETAIL } from "@/constants/services";
 /** Services overview: clear separation between learning and digital delivery. */
 function ServicesList() {
   return (
-    <Section tone="background" containerClassName="py-20 md:py-28">
+    <Section tone="background" containerClassName="py-16 md:py-24">
       <FadeIn className="grid items-end gap-8 border-b border-border pb-12 md:grid-cols-2 md:gap-20 md:pb-16">
         <SectionHeading
           size="md"

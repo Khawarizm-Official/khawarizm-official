@@ -43,7 +43,7 @@ export function AboutIdentity() {
                 <article className="group h-full rounded-control border border-border/70 bg-background p-6 shadow-elevation-1 transition duration-[250ms] hover:-translate-y-1 hover:border-brand/60 hover:shadow-elevation-2 active:scale-[0.98] sm:p-8">
                   <div className="flex items-center justify-between">
                     <span className="grid size-12 place-items-center rounded-control bg-brand/15 text-brand-ink transition group-hover:bg-brand group-hover:text-navy">{service.icon}</span>
-                    <span className="font-display text-sm font-bold tracking-widest text-muted/70">{service.number}</span>
+                    <span className="font-display text-sm font-bold tracking-widest text-brand-ink">{service.number}</span>
                   </div>
                   <h3 className="mt-6 font-heading text-xl font-semibold leading-8 text-foreground">{service.title}</h3>
                   <p className="mt-3 text-base leading-7 text-muted">{service.text}</p>
@@ -54,11 +54,11 @@ export function AboutIdentity() {
 
           <div className="mt-10 grid gap-6 rounded-control border border-brand/20 bg-background p-6 sm:grid-cols-2 sm:gap-8 sm:p-8">
             <div>
-              <p className="font-heading text-xs font-semibold tracking-wide text-brand-ink">رسالتنا</p>
+              <p className="font-heading text-sm font-semibold tracking-wide text-brand-ink">رسالتنا</p>
               <p className="mt-2 text-base leading-7 text-foreground">نخلّي المعرفة التقنية أقرب وأسهل، ونستخدمها في بناء تجارب وحلول رقمية مفيدة.</p>
             </div>
             <div className="border-border/70 sm:border-r sm:pr-8">
-              <p className="font-heading text-xs font-semibold tracking-wide text-brand-ink">رؤيتنا</p>
+              <p className="font-heading text-sm font-semibold tracking-wide text-brand-ink">رؤيتنا</p>
               <p className="mt-2 text-base leading-8 text-foreground">نساهم في مجتمع عربي بيحب يتعلّم، يجرّب، ويشارك في صناعة التكنولوجيا بدل الاكتفاء باستخدامها.</p>
             </div>
           </div>

@@ -160,7 +160,7 @@ function CommunityReviews() {
               onClick={() => setActive(slot)}
               aria-label={`عرض الصورة ${slot + 1}`}
               aria-current={active === slot ? "true" : undefined}
-              className={`h-2 rounded-full transition-[width,background-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${active === slot ? "w-7 bg-brand" : "w-2 bg-border-strong hover:bg-brand/70"}`}
+              className={`relative h-2 rounded-full before:absolute before:-inset-x-1 before:-inset-y-3.5 before:content-[''] transition-[width,background-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${active === slot ? "w-7 bg-brand" : "w-2 bg-border-strong hover:bg-brand/70"}`}
             />
           ))}
         </div>

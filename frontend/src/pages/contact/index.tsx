@@ -198,7 +198,7 @@ function ContactPage() {
             <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand text-navy">
               <Sparkles className="size-5" />
             </span>
-            <p className="mt-5 text-xs font-semibold text-brand">خلّينا نتكلم</p>
+            <p className="mt-5 text-sm font-semibold text-brand">خلّينا نتكلم</p>
             <h2 className="mt-2 max-w-md font-heading text-2xl font-bold leading-relaxed sm:text-3xl">
               كل فكرة تستاهل إنها تبدأ.
             </h2>
@@ -228,7 +228,7 @@ function ContactPage() {
                       <Icon className="size-4.5" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-xs text-white/55">{channel.label}</span>
+                      <span className="block text-xs text-white/70">{channel.label}</span>
                       <span className="mt-1 block break-all text-sm font-semibold text-white">{channel.value}</span>
                     </span>
                     <ArrowUpLeft className="size-4 shrink-0 text-white/45 transition-transform duration-200 group-hover:-translate-x-1 group-hover:text-brand" />
@@ -237,7 +237,7 @@ function ContactPage() {
               })}
             </div>
 
-            <div className="mt-6 flex items-center gap-2.5 border-t border-white/10 pt-5 text-xs text-white/65">
+            <div className="mt-6 flex items-center gap-2.5 border-t border-white/10 pt-5 text-sm text-white/75">
               <Clock3 className="size-4 text-brand" />
               <span>هنحاول نرد عليك في أقرب وقت ممكن.</span>
             </div>
@@ -249,7 +249,7 @@ function ContactPage() {
             className="relative rounded-2xl border border-border bg-surface p-5 shadow-[0_3px_9px_rgba(15,31,69,0.06)] sm:p-7 lg:p-8"
           >
             <div className="mb-6">
-              <p className="text-xs font-bold text-brand-ink">نموذج التواصل</p>
+              <p className="text-sm font-bold text-brand-ink">نموذج التواصل</p>
               <h2 className="mt-2 font-heading text-2xl font-bold text-foreground">احكيلنا عن اللي في بالك</h2>
               <p className="mt-2 text-sm leading-7 text-muted">املأ البيانات دي، ورسالتك هتوصل لفريقنا مباشرة.</p>
             </div>
@@ -414,7 +414,7 @@ function ContactPage() {
 
       <Section tone="background" containerClassName="pb-12 pt-2 md:pb-16">
         <motion.div {...REVEAL} className="mb-7 text-center">
-          <p className="text-xs font-bold text-brand-ink">خليك قريب مننا</p>
+          <p className="text-sm font-bold text-brand-ink">خليك قريب مننا</p>
           <h2 className="mt-2 font-heading text-2xl font-bold text-foreground">تابع خوارزم على السوشيال ميديا</h2>
           <p className="mx-auto mt-2 max-w-2xl text-sm leading-7 text-muted">تابع آخر أخبار خوارزم، المحتوى التقني، والمشروعات الجديدة من خلال منصاتنا المختلفة.</p>
         </motion.div>
@@ -445,7 +445,7 @@ function ContactPage() {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-bold text-foreground">{social.label}</span>
-                <span className="mt-1 block text-xs leading-5 text-muted">{SOCIAL_DESCRIPTIONS[social.label]}</span>
+                <span className="mt-1 block text-xs leading-5.5 text-muted">{SOCIAL_DESCRIPTIONS[social.label]}</span>
               </span>
               <ArrowUpLeft className="size-4 shrink-0 text-muted transition-transform duration-200 group-hover:-translate-x-1 group-hover:text-brand-ink" />
             </motion.a>
@@ -456,7 +456,7 @@ function ContactPage() {
       <Section tone="navy" containerClassName="py-9 md:py-11">
         <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-right">
           <div>
-            <p className="text-xs font-semibold text-brand">عندك فكرة مستنيّة التنفيذ؟</p>
+            <p className="text-sm font-semibold text-brand">عندك فكرة مستنيّة التنفيذ؟</p>
             <h2 className="mt-2 font-heading text-xl font-bold text-white sm:text-2xl">خلّي الخطوة الجاية تبدأ مع خوارزم.</h2>
           </div>
           <motion.a

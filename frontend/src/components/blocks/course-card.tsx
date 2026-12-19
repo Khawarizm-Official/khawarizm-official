@@ -93,7 +93,7 @@ function CourseCard({
         <div className="w-full overflow-hidden rounded-thumbnail border border-border bg-navy shadow-elevation-1">
           <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
             <span className="text-xs font-bold text-white">معاينة الكورس</span>
-            <span className="inline-flex items-center gap-2 text-[11px] font-semibold text-navy-muted">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold text-navy-muted">
               <span className="size-1.5 rounded-full bg-brand" />
               قائمة التشغيل
             </span>

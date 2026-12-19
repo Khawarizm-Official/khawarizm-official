@@ -82,7 +82,7 @@ export function AboutPage() {
               <div className="group relative rounded-control border border-white/10 bg-navy-soft/80 p-6 shadow-elevation-2 transition duration-[250ms] hover:-translate-y-1 hover:border-brand/35 hover:shadow-elevation-3 sm:p-7">
                 <div className="mb-6 flex items-center justify-between gap-3">
                   <div>
-                    <p className="font-heading text-xs font-semibold text-brand">الناس وراء الفكرة</p>
+                    <p className="font-heading text-sm font-semibold text-brand">الناس وراء الفكرة</p>
                     <p className="mt-1 font-heading text-lg font-semibold text-white">فريق خوارزم</p>
                   </div>
                   <img src="/assets/brand/logo.svg" alt="شعار خوارزم" className="size-12 object-contain" />
@@ -93,7 +93,7 @@ export function AboutPage() {
                       <div className="overflow-hidden rounded-thumbnail border border-white/10 bg-white/5">
                         <img src={person.image} alt={person.name} className="aspect-[3/4] w-full object-cover transition duration-[250ms] group-hover:scale-[1.03]" loading="eager" />
                       </div>
-                      <p className="mt-3 text-center font-heading text-xs font-medium text-white">{person.name}</p>
+                      <p className="mt-3 text-center font-heading text-sm font-medium text-white">{person.name}</p>
                     </div>
                   ))}
                 </div>

@@ -15,7 +15,7 @@ function BackLink({ href, children, className }: BackLinkProps) {
     <RouteLink
       href={href}
       className={cn(
-        "inline-flex items-center gap-3 font-heading text-sm font-semibold text-foreground transition-colors hover:text-brand-ink",
+        "inline-flex min-h-11 items-center gap-3 font-heading text-sm font-semibold text-foreground transition-colors hover:text-brand-ink",
         className,
       )}
     >

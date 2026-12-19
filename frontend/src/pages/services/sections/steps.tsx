@@ -7,7 +7,7 @@ import { SERVICE_STEPS } from "@/constants/services";
 /** A simple, transparent delivery process. */
 function ServiceSteps() {
   return (
-    <Section tone="sand" containerClassName="py-20 md:py-28">
+    <Section tone="sand" containerClassName="py-16 md:py-24">
       <FadeIn className="grid items-start gap-10 md:grid-cols-[0.85fr_1.5fr] md:gap-20">
         <div>
           <SectionHeading eyebrow="طريقة العمل" title="كل خطوة واضحة من البداية" />

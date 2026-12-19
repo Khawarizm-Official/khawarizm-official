@@ -99,7 +99,7 @@ function ProjectPage() {
         ]}
       />
 
-      <Section tone="background" containerClassName="pt-8 pb-20 md:pt-12 md:pb-28">
+      <Section tone="background" containerClassName="pt-8 pb-16 md:pt-12 md:pb-24">
         <BackLink href={ROUTES.works}>العودة إلى الأعمال</BackLink>
 
         <FadeIn className="mx-auto mt-12 max-w-4xl md:mt-16">
@@ -112,7 +112,7 @@ function ProjectPage() {
 
           <div className="mt-8 flex flex-col gap-4 rounded-md border border-[#EBD9B0] bg-white p-5 shadow-elevation-1 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div className="min-w-0">
-              <p className="text-xs font-semibold tracking-wide text-muted">رابط المشروع المباشر</p>
+              <p className="text-sm font-semibold tracking-wide text-muted">رابط المشروع المباشر</p>
               <p dir="ltr" className="mt-2 break-all text-left font-mono text-sm text-brand-ink sm:text-base">{project.liveUrl}</p>
             </div>
             <RouteLink
@@ -155,7 +155,7 @@ function ProjectPage() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {(details?.features ?? []).map((feature, index) => (
               <div key={feature} className="flex items-start gap-3 rounded-md bg-[#FBF3E3] p-4">
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#E5B65C] font-mono text-xs font-bold text-brand-ink">{String(index + 1).padStart(2, "0")}</span>
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#E5B65C] font-mono text-xs font-bold text-navy">{String(index + 1).padStart(2, "0")}</span>
                 <p className="pt-0.5 text-sm leading-7 text-brand-ink">{feature}</p>
               </div>
             ))}
@@ -231,7 +231,7 @@ function ProjectPage() {
       />
     </div>
     <figcaption className="px-5 py-4">
-      <span className="font-mono text-[11px] tracking-[0.2em] text-[#8A5C14]">
+      <span className="font-mono text-xs tracking-[0.2em] text-[#8A5C14]">
         SCREENSHOT {String(index + 1).padStart(2, "0")}
       </span>
       <h3 className="mt-2 font-heading text-base font-bold text-brand-ink">
@@ -319,7 +319,7 @@ function ProjectPage() {
         </div>
       </Section>
 
-      <Section tone="background" containerClassName="pb-20 md:pb-24">
+      <Section tone="background" containerClassName="pb-16 md:pb-24">
         <CtaBand
           title="جاهز تبدأ مشروعك؟"
           description="تواصل معنا اليوم، وسنساعدك في تحويل فكرتك إلى مشروع حقيقي."

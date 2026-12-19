@@ -4,7 +4,7 @@ import { ROUTES } from "@/router/routes";
 /** Closing invitation to discuss a learning or digital project. */
 function ServicesCta() {
   return (
-    <Section tone="background" containerClassName="py-20 md:py-24">
+    <Section tone="background" containerClassName="py-16 md:py-24">
       <CtaBand
         title="عندك فكرة نبدأ منها؟"
         description="احكيلنا عن هدفك أو احتياجك، وخلّينا نحدّد معًا الخطوة المناسبة."

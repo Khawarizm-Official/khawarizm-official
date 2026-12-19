@@ -5,7 +5,7 @@ import { ROUTES } from "@/router/routes";
  * on a cream tail section (same tail as services/about). */
 function WorksCta() {
   return (
-    <Section tone="background" containerClassName="pb-20 md:pb-24">
+    <Section tone="background" containerClassName="pb-16 md:pb-24">
       <CtaBand
         title="جاهز تبدأ مشروعك؟"
         description="تواصل معنا اليوم، وسنساعدك في تحويل فكرتك إلى مشروع حقيقي."

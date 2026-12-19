@@ -34,12 +34,12 @@ function FooterColumn({ title, items }: { title: string; items: NavItem[] }) {
       <h2 className="font-heading text-base font-medium leading-7 text-brand-ink">
         {title}
       </h2>
-      <ul className="flex flex-col items-center gap-2.5 md:items-start">
+      <ul className="flex flex-col items-center gap-0 md:items-start md:gap-2.5">
         {items.map((item) => (
           <li key={item.label}>
             <RouteLink
               href={item.href}
-              className="font-sans text-base leading-7.5 text-foreground transition-colors hover:text-brand-ink"
+              className="inline-flex min-h-11 items-center font-sans text-base leading-7.5 text-foreground transition-colors hover:text-brand-ink md:min-h-0"
             >
               {item.label}
             </RouteLink>
@@ -58,7 +58,7 @@ function Footer() {
           <Link
             to={ROUTES.home}
             aria-label={`${SITE.name} — الرئيسية`}
-            className="font-heading text-xl font-bold text-foreground md:text-2xl"
+            className="inline-flex min-h-11 items-center font-heading text-xl font-bold text-foreground md:min-h-0 md:text-2xl"
           >
             {SITE.name}
           </Link>
@@ -104,14 +104,14 @@ function Footer() {
           <h2 className="font-heading text-base font-medium leading-7 text-brand-ink">
             تواصل معنا
           </h2>
-          <ul className="flex flex-col items-center gap-2.5 md:items-start">
+          <ul className="flex flex-col items-center gap-0 md:items-start md:gap-2.5">
             {WHATSAPP_LINKS.map((item) => (
               <li key={item.label}>
                 <a
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm leading-7 text-foreground transition-colors hover:text-brand-ink"
+                  className="inline-flex min-h-11 items-center text-sm leading-7 text-foreground transition-colors hover:text-brand-ink md:min-h-0"
                 >
                   {item.label}
                 </a>
@@ -123,7 +123,7 @@ function Footer() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm leading-7 text-foreground transition-colors hover:text-brand-ink"
+                  className="inline-flex min-h-11 items-center text-sm leading-7 text-foreground transition-colors hover:text-brand-ink md:min-h-0"
                 >
                   {item.value}
                 </a>
@@ -145,7 +145,7 @@ function Footer() {
                   <RouteLink
                     href={item.href}
                     className={cn(
-                      "font-sans text-sm leading-7.5 text-foreground",
+                      "inline-flex min-h-11 items-center font-sans text-sm leading-7.5 text-foreground md:min-h-0",
                       "transition-colors hover:text-brand-ink",
                     )}
                   >

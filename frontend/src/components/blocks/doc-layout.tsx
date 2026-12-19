@@ -34,7 +34,7 @@ function DocLayout({
   return (
     <>
       <PageHero title={doc.title} lead={lead} />
-      <Section tone="background" containerClassName="py-16 md:py-20">
+      <Section tone="background" containerClassName="py-16 md:py-24">
         <div className="grid gap-16 lg:grid-cols-[1fr_280px] lg:gap-20">
           <main className="order-last lg:order-first">
             <header className="pb-10">
@@ -69,7 +69,7 @@ function DocLayout({
               </RouteLink>
             </div>
 
-            <RouteLink href={other.href} className="mt-8 inline-block text-base text-brand-ink">
+            <RouteLink href={other.href} className="mt-6 inline-flex min-h-11 items-center text-base text-brand-ink">
               اطّلع أيضًا على {other.title} ←
             </RouteLink>
           </main>
@@ -87,9 +87,9 @@ function DocLayout({
               </nav>
               <div className="mt-8 rounded-md border border-border p-6">
                 <p className="font-heading text-base font-medium text-brand-ink">في هذه الصفحة</p>
-                <div className="mt-4 space-y-3">
+                <div className="mt-3 space-y-0.5">
                   {sections.map((section, index) => (
-                    <a key={section.title} href={`#${anchorPrefix}-${index + 1}`} className="flex gap-2 text-sm leading-7 text-foreground">
+                    <a key={section.title} href={`#${anchorPrefix}-${index + 1}`} className="flex gap-2 py-2 text-sm leading-7 text-foreground">
                       <span className="text-brand-ink">{String(index + 1).padStart(2, "0")}</span>
                       <span>{section.title}</span>
                     </a>

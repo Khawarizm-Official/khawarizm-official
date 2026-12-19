@@ -20,7 +20,7 @@ export function TextLink({
     <RouteLink
       {...props}
       className={cn(
-        "group inline-flex cursor-pointer items-center gap-2 text-base leading-7.5",
+        "group inline-flex min-h-11 cursor-pointer items-center gap-2 text-base leading-7.5 md:min-h-0",
         "text-start underline-offset-4 hover:underline",
         className,
       )}

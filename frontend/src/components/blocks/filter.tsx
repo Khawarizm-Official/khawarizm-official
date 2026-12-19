@@ -69,7 +69,7 @@ function FilterTabs({ value, onChange, options, ariaLabel, tone = "light", class
             type="button"
             aria-pressed={value === option.id}
             onClick={() => onChange(option.id)}
-            className={cn("cursor-pointer font-sans text-base leading-7.5 transition-colors", value === option.id ? tokens.active : tokens.idle)}
+            className={cn("cursor-pointer px-1 py-2 font-sans text-base leading-7.5 transition-colors", value === option.id ? tokens.active : tokens.idle)}
           >
             {option.label}
           </button>
