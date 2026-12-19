@@ -11,7 +11,6 @@ Served verbatim at the site root (`/favicon.svg`, …) — referenced from
 | `assets/`        | ✅ feature-grouped images — see [`assets/README.md`](./assets/README.md) for the full map |
 | `robots.txt`     | ✅ crawler rules |
 | `sitemap.xml`    | ✅ generated sitemap |
-| `manus-routes.json` | ✅ route manifest used by the build tooling |
 
 When adding: hash-free, referenced by absolute URL (`/…`) only. If the
 file is not shipped to the browser, keep it outside `public/` (see

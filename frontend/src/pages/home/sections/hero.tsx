@@ -31,22 +31,6 @@ function HeroArt({ images }: { images: HeroImages }) {
       {/* Mobile */}
       <div className="relative h-90 md:hidden">
         <img src="/assets/home/hero-illustration.svg" alt="" className="absolute inset-0 h-full w-full object-contain" />
-        <div className="hidden">
-        <PhotoFrame
-          tone="ghost"
-          label="Hero image"
-          mat={false}
-          className="absolute left-[18%] top-[12%] h-[67%] w-[74%] rounded-t-full rounded-b-none"
-        />
-
-        <div className="absolute left-[8%] top-[8%] size-18.5 rounded-full bg-brand">
-          <Sparkle className="m-auto size-12 p-2 text-navy" />
-        </div>
-
-        <BrainDoodle className="absolute right-[4%] top-[8%] w-24 text-navy-500" />
-
-        <MiniCard className="bottom-[5%] left-[10%] w-[48%]" />
-        </div>
       </div>
 
       {/* Desktop */}

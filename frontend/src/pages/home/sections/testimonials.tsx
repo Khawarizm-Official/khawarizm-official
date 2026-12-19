@@ -34,9 +34,6 @@ function Testimonials({ limit = 2 }: TestimonialsProps) {
 
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
-    setActivePage(0);
-
     fetch("/api/youtube-testimonials", { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("Could not load YouTube comments");

@@ -45,7 +45,7 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export const PROJECT_FILTERS: { id: "all" | ProjectKind; label: string }[] = [
+const ALL_PROJECT_FILTERS: { id: "all" | ProjectKind; label: string }[] = [
   { id: "all", label: "الكل" },
   { id: "website", label: "مواقع" },
   { id: "app", label: "تطبيقات" },
@@ -181,3 +181,8 @@ export const TESTIMONIALS: Testimonial[] = [
     avatar: "/assets/testimonials/avatar-4.webp",
   },
 ];
+
+/** Filter options, limited to categories that currently have at least one project (no empty tabs). */
+export const PROJECT_FILTERS = ALL_PROJECT_FILTERS.filter(
+  (filter) => filter.id === "all" || PROJECTS.some((project) => project.kind === filter.id),
+);

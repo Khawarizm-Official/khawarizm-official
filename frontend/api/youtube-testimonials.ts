@@ -98,7 +98,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         return true;
       })
       .slice(0, 12)
-      .map(({ authorKey: _authorKey, ...item }) => item);
+      .map((item) => {
+        const { authorKey, ...publicItem } = item;
+        void authorKey;
+        return publicItem;
+      });
 
     return send(res, 200, { items });
   } catch {

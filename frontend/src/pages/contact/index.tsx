@@ -128,7 +128,7 @@ function ContactPage() {
 
   useEffect(() => {
     if (status !== "success") return;
-    const timer = window.setTimeout(closeSuccess, 3000);
+    const timer = window.setTimeout(closeSuccess, 8000);
     return () => window.clearTimeout(timer);
   }, [status, closeSuccess]);
 
@@ -160,7 +160,7 @@ function ContactPage() {
       if (!response.ok) throw new Error("Contact request failed");
       sent = true;
     } catch {
-      sent = false;
+      // Network or server failure: `sent` stays false and the error state shows below.
     }
 
     const remaining = 600 - (performance.now() - startedAt);

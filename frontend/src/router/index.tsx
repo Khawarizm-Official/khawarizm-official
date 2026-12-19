@@ -34,7 +34,7 @@ const router = createBrowserRouter([
 ]);
 
 function AppRouter() {
-  return <Suspense fallback={<div className="min-h-svh bg-navy" aria-busy="true" />}><RouterProvider router={router} /></Suspense>;
+  return <Suspense fallback={<div className="grid min-h-svh place-items-center bg-navy" aria-busy="true" role="status" aria-label="جاري التحميل"><span className="size-10 animate-spin rounded-full border-2 border-white/15 border-t-brand motion-reduce:animate-none" /></div>}><RouterProvider router={router} /></Suspense>;
 }
 
 export { AppRouter };

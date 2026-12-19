@@ -5,7 +5,6 @@ import { SEO } from "@/seo";
 import { ROUTES } from "@/router/routes";
 import { AboutCta } from "./sections/about-cta";
 import { AboutIdentity } from "./sections/identity";
-import { AboutReel } from "./sections/reel";
 import { AboutStory } from "./sections/story";
 import { AboutTeam } from "./sections/team";
 
@@ -110,7 +109,6 @@ export function AboutPage() {
       </Section>
       <AboutStory />
       <AboutIdentity />
-      <AboutReel />
       <AboutTeam />
       <AboutCta />
     </>
