@@ -10,7 +10,7 @@ import {
   ShowcaseCard,
 } from "@/components/blocks";
 import { FadeIn } from "@/components/motion";
-import { RouteLink, SectionHeading } from "@/components/ui";
+import { BrandIcon, RouteLink, SectionHeading } from "@/components/ui";
 import { KIND_LABELS, PROJECTS } from "@/constants/home";
 import { SEO } from "@/seo";
 import { ROUTES } from "@/router/routes";
@@ -185,11 +185,11 @@ function ProjectPage() {
             </div>
             {details?.sourceUrl ? (
               <a href={details.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-control bg-brand-ink px-5 py-3 font-heading text-sm font-bold text-white transition-colors hover:bg-[#1E376B]">
-                <img src="https://api.iconify.design/simple-icons/github.svg?color=%23FFFFFF" alt="" aria-hidden="true" className="size-4" /> عرض الكود على GitHub <ExternalLink className="size-4" />
+                <BrandIcon name="github" className="size-4" /> عرض الكود على GitHub <ExternalLink className="size-4" />
               </a>
             ) : (
               <span className="inline-flex shrink-0 items-center gap-2 rounded-control border border-[#EBD9B0] px-4 py-3 text-xs font-semibold text-muted">
-                <img src="https://api.iconify.design/simple-icons/github.svg?color=%230F1F45" alt="" aria-hidden="true" className="size-4 shrink-0" /> رابط GitHub قيد الإضافة
+                <BrandIcon name="github" className="size-4 shrink-0 text-navy" /> رابط GitHub قيد الإضافة
               </span>
             )}
           </div>
@@ -281,7 +281,7 @@ function ProjectPage() {
                 rel="noreferrer"
                 className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-control border border-[#EBD9B0] bg-[#FBF3E3] px-5 py-3 font-heading text-sm font-bold text-brand-ink transition-all hover:-translate-y-0.5 hover:border-[#B88B3D] hover:bg-[#F5E6C8] hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
               >
-                <img src="https://api.iconify.design/simple-icons/whatsapp.svg?color=%230F1F45" alt="" aria-hidden="true" className="size-4 shrink-0" /> واتساب
+                <BrandIcon name="whatsapp" className="size-4 shrink-0 text-navy" /> واتساب
               </a>
               <button
                 type="button"
