@@ -42,8 +42,8 @@
 المتطلبات: Bun 1.2 أو أحدث. افتح الطرفية داخل مجلد المشروع ونفّذ:
 
 ~~~bash
-git clone https://github.com/ahmedmubarak2010/khawarizm-launch.git
-cd khawarizm-launch/frontend
+git clone https://github.com/Khawarizm-Official/khawarizm-official.git
+cd khawarizm-official/frontend
 bun install
 cp .env.example .env
 bun run dev

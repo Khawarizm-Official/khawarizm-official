@@ -24,9 +24,13 @@ function Header() {
     return pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
   };
 
-  useEffect(() => {
+  // Close the mobile menu on navigation (adjusting state during render, not in an effect).
+  const locationKey = pathname + hash;
+  const [lastLocationKey, setLastLocationKey] = useState(locationKey);
+  if (lastLocationKey !== locationKey) {
+    setLastLocationKey(locationKey);
     setOpen(false);
-  }, [pathname, hash]);
+  }
 
   useEffect(() => {
     if (!open) return;
