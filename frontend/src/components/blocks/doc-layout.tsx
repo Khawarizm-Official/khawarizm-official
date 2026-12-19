@@ -36,7 +36,7 @@ function DocLayout({
       <PageHero title={doc.title} lead={lead} />
       <Section tone="background" containerClassName="py-16 md:py-24">
         <div className="grid gap-16 lg:grid-cols-[1fr_280px] lg:gap-20">
-          <main className="order-last lg:order-first">
+          <article className="order-last lg:order-first">
             <header className="pb-10">
               <h2 className="font-display text-4xl font-extrabold leading-[1.4] text-foreground md:text-[40px]">
                 {introTitle}
@@ -72,7 +72,7 @@ function DocLayout({
             <RouteLink href={other.href} className="mt-6 inline-flex min-h-11 items-center text-base text-brand-ink">
               اطّلع أيضًا على {other.title} ←
             </RouteLink>
-          </main>
+          </article>
 
           <aside className="order-first lg:order-last">
             <div className="lg:sticky lg:top-8">

@@ -34,7 +34,21 @@ function Header() {
       if (event.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+
+    /** Lock page scroll behind the open menu, and release it if the window grows past the menu breakpoint. */
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    wide.addEventListener("change", onWide);
+
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [open]);
 
   return (
@@ -137,6 +151,17 @@ function Header() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Dim the page behind the open menu; tapping it closes the menu. Absolute (not fixed) because the header's backdrop-filter makes it the containing block. */}
+      {open && (
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-hidden="true"
+          onClick={() => setOpen(false)}
+          className="absolute inset-x-0 top-full -z-10 h-screen cursor-default bg-navy/60 lg:hidden"
+        />
+      )}
     </header>
   );
 }
