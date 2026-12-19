@@ -13,7 +13,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { PageHero, Section } from "@/components/blocks";
-import { Field, FieldInput, FieldSelect, FieldTextarea, buttonVariants } from "@/components/ui";
+import { BrandIcon, Field, FieldInput, FieldSelect, FieldTextarea, buttonVariants, type BrandIconName } from "@/components/ui";
 import {
   CONTACT_CHANNELS,
   CONTACT_SERVICE_OPTIONS,
@@ -31,7 +31,7 @@ const REVEAL = {
   transition: { duration: 0.25, ease: MOTION_EASE },
 } as const;
 
-const SOCIAL_ICONS: Record<(typeof SOCIAL_LINKS)[number]["label"], string> = {
+const SOCIAL_ICONS: Record<(typeof SOCIAL_LINKS)[number]["label"], BrandIconName> = {
   Instagram: "instagram",
   TikTok: "tiktok",
   Facebook: "facebook",
@@ -435,13 +435,7 @@ function ContactPage() {
               className="group flex min-h-24 items-center gap-3 rounded-xl border border-border bg-surface p-4 shadow-[0_3px_9px_rgba(15,31,69,0.06)] outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
             >
               <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-navy text-brand transition-colors duration-150 group-hover:bg-brand group-hover:text-navy">
-                <img
-                  src={`https://api.iconify.design/simple-icons/${SOCIAL_ICONS[social.label]}.svg?color=%23E5B65C`}
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  className="size-5 transition duration-150 group-hover:brightness-0"
-                />
+                <BrandIcon name={SOCIAL_ICONS[social.label]} className="size-5" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-bold text-foreground">{social.label}</span>

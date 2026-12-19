@@ -6,8 +6,8 @@ import { SectionHeading } from "@/components/ui";
 
 // Community screenshots uploaded to public/assets/community-reviews.
 const REVIEW_IMAGES = [
-  "/assets/community-reviews/rev1.jfif",
-  "/assets/community-reviews/rev2.jfif",
+  "/assets/community-reviews/rev1.jpg",
+  "/assets/community-reviews/rev2.jpg",
   "/assets/community-reviews/Rv 3.png",
   "/assets/community-reviews/Rv 4.png",
   "/assets/community-reviews/Rv 5.png",

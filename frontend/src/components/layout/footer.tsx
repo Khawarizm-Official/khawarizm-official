@@ -13,10 +13,10 @@ import {
 import { ROUTES } from "@/router/routes";
 import type { NavItem } from "@/types";
 import { cn } from "@/lib/utils";
-import { RouteLink } from "@/components/ui";
+import { BrandIcon, RouteLink, type BrandIconName } from "@/components/ui";
 import { Container } from "./container";
 
-const SOCIAL_ICONS: Record<(typeof SOCIAL_LINKS)[number]["label"], string> = {
+const SOCIAL_ICONS: Record<(typeof SOCIAL_LINKS)[number]["label"], BrandIconName> = {
   Instagram: "instagram",
   TikTok: "tiktok",
   Facebook: "facebook",
@@ -86,13 +86,7 @@ function Footer() {
                     title={social.label}
                     className="flex size-11 items-center justify-center rounded-full bg-brand text-navy transition-colors hover:bg-brand-hover"
                   >
-                    <img
-                      src={`https://api.iconify.design/simple-icons/${SOCIAL_ICONS[social.label]}.svg?color=%230B1F3A`}
-                      alt=""
-                      aria-hidden="true"
-                      className="size-5"
-                      loading="lazy"
-                    />
+                    <BrandIcon name={SOCIAL_ICONS[social.label]} className="size-5" />
                   </a>
                 </li>
               );

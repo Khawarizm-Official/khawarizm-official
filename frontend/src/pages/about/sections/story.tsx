@@ -1,7 +1,10 @@
+import { useState } from "react";
 import { Container } from "@/components/layout";
 import { FadeIn } from "@/components/motion";
 
 export function AboutStory() {
+  const [portraitFailed, setPortraitFailed] = useState(false);
+
   return (
     <section id="about-story" className="scroll-mt-24 overflow-hidden bg-background py-16 md:py-24">
       <Container>
@@ -9,12 +12,24 @@ export function AboutStory() {
           <FadeIn className="relative mx-auto w-full max-w-[360px]">
             <div className="absolute -inset-3 rounded-large border border-brand/40" aria-hidden="true" />
             <div className="group relative overflow-hidden rounded-large bg-[#f1eee6] p-3 shadow-elevation-2 transition duration-[250ms] hover:-translate-y-1 hover:shadow-elevation-2">
-              <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/1983_CPA_5426_(1).png"
-                alt="محمد بن موسى الخوارزمي"
-                className="max-h-[440px] w-full rounded-thumbnail object-cover object-top transition duration-[250ms] group-hover:scale-[1.02]"
-                loading="lazy"
-              />
+              {portraitFailed ? (
+                <div
+                  role="img"
+                  aria-label="محمد بن موسى الخوارزمي"
+                  className="grid h-[360px] w-full place-items-center rounded-thumbnail bg-navy font-display text-[120px] font-extrabold text-brand"
+                >
+                  خ
+                </div>
+              ) : (
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/1983_CPA_5426_(1).png"
+                  alt="محمد بن موسى الخوارزمي"
+                  className="max-h-[440px] w-full rounded-thumbnail object-cover object-top transition duration-[250ms] group-hover:scale-[1.02]"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  onError={() => setPortraitFailed(true)}
+                />
+              )}
               <div className="px-3 pb-2 pt-4 text-center">
                 <p className="font-heading text-lg font-semibold text-[#252b43]">محمد بن موسى الخوارزمي</p>
                 <p className="mt-2 text-sm leading-6 text-[#62677a]">عالم ارتبط اسمه بتاريخ الرياضيات والخوارزميات</p>

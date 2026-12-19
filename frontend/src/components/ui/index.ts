@@ -1,3 +1,4 @@
+export * from "./brand-icon";
 export * from "./button";
 export * from "./doodles";
 export * from "./form";
