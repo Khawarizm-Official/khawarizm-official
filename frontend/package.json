@@ -9,8 +9,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "bun run sitemap && tsc -b && vite build",
+    "build": "bun run sitemap && tsc -b && vite build && bun scripts/verify-dist.ts",
     "typecheck": "tsc -b",
+    "verify:dist": "bun scripts/verify-dist.ts",
     "lint": "eslint .",
     "preview": "vite preview",
     "sitemap": "bun scripts/generate-sitemap.ts"
