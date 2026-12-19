@@ -1,6 +1,6 @@
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useLocation, useOutlet } from "react-router";
-import { Footer, Header } from "@/components/layout";
+import { Footer, Header, WhatsAppFab } from "@/components/layout";
 import { pageTransitionProps } from "@/components/motion";
 
 /** App-wide wrapper every route renders into. Hosts the shared shell (header/footer) and animates between routes. */
@@ -32,6 +32,7 @@ function RootLayout() {
           </AnimatePresence>
         </main>
         <Footer />
+        <WhatsAppFab />
       </div>
     </MotionConfig>
   );
