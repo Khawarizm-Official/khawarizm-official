@@ -29,7 +29,7 @@ function HeroArt({ images }: { images: HeroImages }) {
   return (
     <div aria-hidden dir="ltr" className="w-full">
       {/* Mobile */}
-      <div className="relative h-90 md:hidden">
+      <div className="relative h-90 md:h-120 min-[1100px]:hidden">
         <img src="/assets/home/hero-illustration.svg" alt="" className="absolute inset-0 h-full w-full object-contain" />
         <div className="hidden">
         <PhotoFrame
@@ -54,7 +54,7 @@ function HeroArt({ images }: { images: HeroImages }) {
         initial={{ opacity: 0, scale: 0.96, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-        className="relative hidden h-130 w-197.5 origin-left md:block md:scale-[0.825] lg:scale-[1.2] min-[1100px]:-translate-x-[120px] min-[1100px]:scale-[1.5] [&>*:not(img)]:hidden"
+        className="relative hidden h-130 w-197.5 origin-left min-[1100px]:block min-[1100px]:-translate-x-[120px] min-[1100px]:scale-[1.08] min-[1280px]:scale-[1.2] [&>*:not(img)]:hidden"
       >
         <img src="/assets/home/hero-illustration.svg" alt="" className="absolute inset-0 h-full w-full object-contain" />
         {/* Navy disc */}
@@ -113,7 +113,8 @@ function Hero({ images = HERO_IMAGES }: { images?: HeroImages }) {
       containerClassName="pt-2 pb-16 md:pt-20 md:pb-24"
     >
       <Split
-        className="md:min-h-190"
+        className="min-[1100px]:min-h-190"
+        stackUntilWide
         media={<HeroArt images={images} />}
       >
         <motion.div
@@ -143,17 +144,17 @@ function Hero({ images = HERO_IMAGES }: { images?: HeroImages }) {
           </motion.p>
           <motion.div
             variants={fadeUpItem}
-            className="mt-2 flex flex-col items-start gap-4 md:mt-4 md:flex-row md:items-center"
+            className="mt-2 flex w-full flex-col items-stretch gap-4 sm:w-auto sm:flex-row sm:items-center md:mt-4"
           >
             <a
               href={HOME_ANCHORS.courses}
-              className={cn(buttonVariants({ size: "lg" }))}
+              className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}
             >
               تصفح الدورات
             </a>
             <a
               href={HOME_ANCHORS.works}
-              className={cn(buttonVariants({ variant: "light", size: "lg" }))}
+              className={cn(buttonVariants({ variant: "light", size: "lg" }), "w-full sm:w-auto")}
             >
               شاهد أعمالنا
             </a>
