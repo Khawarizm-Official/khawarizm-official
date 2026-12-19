@@ -53,7 +53,7 @@ function FooterColumn({ title, items }: { title: string; items: NavItem[] }) {
 function Footer() {
   return (
     <footer className="bg-background pt-16 md:pt-24">
-      <Container className="grid grid-cols-1 justify-items-center gap-10 sm:grid-cols-2 md:grid-cols-3 md:justify-items-start lg:grid-cols-5">
+      <Container className="grid grid-cols-1 justify-items-center gap-10 sm:grid-cols-2 md:grid-cols-3 md:justify-items-start min-[1280px]:grid-cols-[1.1fr_1fr_1fr_1fr_1.5fr]">
         <div className="flex flex-col items-center gap-3 text-center md:items-start md:text-right">
           <Link
             to={ROUTES.home}
@@ -111,7 +111,7 @@ function Footer() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-sm leading-7 text-foreground transition-colors hover:text-brand-ink md:min-h-0"
+                  className="inline-flex min-h-11 items-center text-sm leading-7 text-foreground transition-colors [overflow-wrap:anywhere] hover:text-brand-ink md:min-h-0"
                 >
                   {item.label}
                 </a>
@@ -123,7 +123,7 @@ function Footer() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-sm leading-7 text-foreground transition-colors hover:text-brand-ink md:min-h-0"
+                  className="inline-flex min-h-11 items-center text-sm leading-7 text-foreground transition-colors [overflow-wrap:anywhere] hover:text-brand-ink md:min-h-0"
                 >
                   {item.value}
                 </a>

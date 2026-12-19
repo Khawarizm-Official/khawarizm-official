@@ -12,6 +12,8 @@ type SplitProps = {
   /** `aria-hidden` on the media column — `true` for decorative collages (default); `false` when the media is interactive (e.g. a video button). */
   mediaHidden?: boolean;
   align?: "center" | "start";
+  /** Keep the single-column (mobile) stack until 1100px instead of switching to two columns at `md` — for art that needs a wide column. */
+  stackUntilWide?: boolean;
   /** Mobile-to-desktop gap classes — default `gap-10 md:gap-14`. */
   gap?: string;
   className?: string;
@@ -27,6 +29,7 @@ function Split({
   mediaMobileFirst = true,
   mediaHidden = true,
   align = "center",
+  stackUntilWide = false,
   gap = "gap-10 md:gap-14",
   className,
   contentClassName,
@@ -35,16 +38,19 @@ function Split({
   return (
     <div
       className={cn(
-        "grid md:grid-cols-2",
+        "grid",
+        stackUntilWide ? "min-[1100px]:grid-cols-2" : "md:grid-cols-2",
         gap,
-        align === "center" ? "md:items-center" : "md:items-start",
+        align === "center"
+          ? stackUntilWide ? "min-[1100px]:items-center" : "md:items-center"
+          : stackUntilWide ? "min-[1100px]:items-start" : "md:items-start",
         className,
       )}
     >
       <div
         className={cn(
           contentMobileOrder(mediaMobileFirst),
-          contentDesktopOrder(reverse),
+          contentDesktopOrder(reverse, stackUntilWide),
           contentClassName,
         )}
       >
@@ -54,7 +60,9 @@ function Split({
         aria-hidden={mediaHidden || undefined}
         className={cn(
           mediaMobileFirst ? "order-first" : "order-last",
-          reverse ? "md:order-first" : "md:order-none",
+          reverse
+            ? stackUntilWide ? "min-[1100px]:order-first" : "md:order-first"
+            : stackUntilWide ? "min-[1100px]:order-none" : "md:order-none",
           mediaClassName,
         )}
       >
@@ -67,7 +75,9 @@ function Split({
 const contentMobileOrder = (mediaFirst: boolean) =>
   mediaFirst ? "order-last" : "order-first";
 
-const contentDesktopOrder = (reverse: boolean) =>
-  reverse ? "md:order-last" : "md:order-none";
+const contentDesktopOrder = (reverse: boolean, wide: boolean) =>
+  reverse
+    ? wide ? "min-[1100px]:order-last" : "md:order-last"
+    : wide ? "min-[1100px]:order-none" : "md:order-none";
 
 export { Split, type SplitProps };
