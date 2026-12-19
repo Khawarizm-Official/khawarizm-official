@@ -2,30 +2,32 @@ import type { ComponentProps } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-/* Figma buttons: 48px tall · 32px side padding · 6px radius · 15px Readex Pro semibold. */
+/* New system: rectangular, 4px radius, bold label; vermilion is the only filled accent. */
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-control font-heading text-[15px] leading-6 font-semibold whitespace-nowrap transition-all outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-control border border-transparent font-heading text-base leading-6 font-semibold whitespace-nowrap transition-[background-color,color,border-color,transform] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-px disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
+        /** The single call to action — vermilion fill, ink label. */
         primary: "bg-brand text-brand-foreground hover:bg-brand-hover",
+        /** Ink outline on paper; fills with ink on hover. */
         secondary:
-          "border border-border bg-surface text-foreground hover:bg-sand",
-        ghost: "text-muted hover:bg-surface hover:text-foreground",
-        outline: "border border-brand text-brand-ink hover:bg-brand/10",
-        /** White with a soft navy shadow — featured actions on the cream canvas (`اعرف المزيد`, `كل الآراء`, gold CTA). */
-        surface:
-          "bg-surface text-foreground shadow-[0_3px_9px_rgba(15,31,69,0.08)] hover:bg-sand/60",
-        /** On indigo sections — faint white outline (`تواصل معنا`, `شاهد أعمالنا`, `عرض كل الأعمال`, `كل الدورات`)). */
-        light: "border border-white/30 text-white hover:bg-white/10",
-        /** Indigo fill — alternative dark action. */
-        dark: "bg-navy text-navy-foreground hover:opacity-90",
+          "border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background",
+        ghost: "text-foreground hover:bg-sand",
+        outline: "border-brand-ink text-brand-ink hover:bg-brand-ink hover:text-surface",
+        /** Raised paper fill with a hairline. */
+        surface: "border-border bg-surface text-foreground hover:border-foreground",
+        /** Outline for ink bands. */
+        light:
+          "border-navy-foreground/40 text-navy-foreground hover:border-navy-foreground hover:bg-navy-foreground hover:text-navy",
+        /** Ink fill — turns vermilion on hover. */
+        dark: "bg-navy text-navy-foreground hover:bg-brand hover:text-brand-foreground",
       },
       size: {
-        sm: "h-8 px-3",
-        md: "h-10 px-4",
-        lg: "h-12 px-8",
-        icon: "size-10",
+        sm: "h-9 px-4 text-sm",
+        md: "h-11 px-5",
+        lg: "h-14 px-8 text-[17px]",
+        icon: "size-11",
       },
     },
     defaultVariants: {

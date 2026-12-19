@@ -1,21 +1,24 @@
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
-  /** Brand eyebrow above the title — omit to render the title alone (plain H2 blocks like «التحدي»/«الحل»). */
+  /** Small label above the title (rendered with a short rule before it). */
   eyebrow?: string;
-  /** Omit to render the eyebrow alone (standalone `قصتنا`/`فريقنا` labels). */
+  /** Optional section number, shown in mono before the eyebrow (e.g. "01"). */
+  index?: string;
+  /** Omit to render the eyebrow alone. */
   title?: string;
-  /** `dark` = on a navy section. */
+  /** `dark` = on an ink band. */
   tone?: "light" | "dark";
   align?: "start" | "center";
-  /** Big Figma H2s are 56/72 on desktop; the services H2 is a smaller 40/56 ("md"). Both are 36/50 on mobile. */
+  /** `lg` = display-scale section title; `md` = a step smaller for dense pages. */
   size?: "lg" | "md";
   className?: string;
 };
 
-/** Eyebrow + (optional) H2 pair shared by every section. */
+/** Eyebrow (index + label) and optional H2 shared by every section. */
 function SectionHeading({
   eyebrow,
+  index,
   title,
   tone = "light",
   align = "start",
@@ -25,25 +28,32 @@ function SectionHeading({
   const dark = tone === "dark";
   return (
     <div className={cn(align === "center" && "text-center", className)}>
-      {eyebrow && (
+      {(eyebrow || index) && (
         <p
           className={cn(
             title ? "mb-6" : "",
-            "font-heading text-base font-medium leading-7",
+            "flex items-center gap-3 font-heading text-sm font-semibold",
+            align === "center" && "justify-center",
             dark ? "text-brand" : "text-brand-ink",
           )}
         >
-          {eyebrow}
+          {index && (
+            <span dir="ltr" className="font-mono text-sm font-medium tracking-wider">
+              {index}
+            </span>
+          )}
+          {index && eyebrow && <span aria-hidden className="h-px w-8 bg-current opacity-60" />}
+          {eyebrow && <span>{eyebrow}</span>}
         </p>
       )}
       {title && (
         <h2
           className={cn(
-            "font-display text-[36px] font-extrabold leading-12.5",
+            "font-heading font-bold text-balance",
             size === "lg"
-              ? "md:text-[56px] md:leading-18"
-              : "md:text-[40px] md:leading-14",
-            dark ? "text-white" : "text-foreground",
+              ? "text-[length:var(--text-title)] leading-[1.25]"
+              : "text-3xl leading-snug md:text-4xl",
+            dark ? "text-navy-foreground" : "text-foreground",
           )}
         >
           {title}

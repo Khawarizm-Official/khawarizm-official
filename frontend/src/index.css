@@ -1,53 +1,59 @@
 /* ============================================
    Global styles — Tailwind CSS v4
-   Khawarizm tokens — exact values from the
-   Figma "Semantic Light" collection used by
-   `figma-sources/home` (desktop + mobile).
-   Light theme only: the design is cream +
-   navy sections, no dark variant yet.
+   Khawarizm visual system (see STRATEGY.md §5):
+   ink + warm paper + one vermilion accent,
+   hairline rules, flat surfaces, sharp corners.
+   Light + ink bands; no dark-mode variant.
+   Fonts are self-hosted (no Google Fonts).
    ============================================ */
 @import "tailwindcss";
+@import "@fontsource-variable/readex-pro/wght.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
 
+/* Legacy token names (navy / brand / sand …) are kept so every page and
+   component keeps working; their VALUES are the new system. New code should
+   prefer the semantic aliases `ink`, `paper`, `vermilion`. */
 :root {
-  /* Cream canvas + indigo ink */
-  --app-bg: #fbf3e3; /* --bg-canvas: cream canvas */
-  --app-foreground: #0f1f45; /* --text-primary on light bg */
-  --app-muted: #0f1f45bd; /* --text-secondary (74% ink — ≥6:1 on cream/sand) */
-  --app-border: #ebd9b0; /* --border-default (soft gold) */
-  --app-border-strong: #dcc593; /* --border-strong on light bg */
-  --app-surface: #ffffff; /* --bg-surface */
-  --app-sand: #f5e6c8; /* --bg-section-alt / --cream-200 */
+  /* Warm paper canvas + ink */
+  --app-bg: #f2efe8; /* paper */
+  --app-foreground: #0b1020; /* ink */
+  --app-muted: #0b1020b8; /* ink 72% — ≥7:1 on paper */
+  --app-border: #d3cec1; /* hairline on paper */
+  --app-border-strong: #0b1020; /* ink rule */
+  --app-surface: #fbfaf6; /* raised paper */
+  --app-sand: #e8e4da; /* alternate paper band */
 
-  /* Gold brand */
-  --app-brand: #e5b65c; /* --brand-primary / --bg-cta */
-  --app-brand-hover: #d49b33; /* --brand-primary-hover */
-  --app-brand-foreground: #0f1f45; /* --text-on-gold */
-  --app-brand-ink: #8a5c14; /* --text-accent (gold readable on cream) */
-  --app-gold: #f0cb6a; /* --shape-gold (rating squares) */
-  --app-gold-100: #fbedc4; /* --gold-100 (chart bars) */
+  /* Vermilion accent (the only loud colour) */
+  --app-brand: #f2542d; /* vermilion — fills, with ink text on top (≥5:1) */
+  --app-brand-hover: #ff6a45;
+  --app-brand-foreground: #0b1020;
+  --app-brand-ink: #b23418; /* vermilion for text on paper (≥5:1) */
+  --app-gold: #e5b65c; /* the logo's gold — tiny details only */
+  --app-gold-100: #f3e1b6;
 
-  /* Dark navy sections */
-  --app-navy: #0f1f45; /* --bg-inverse */
-  --app-navy-foreground: #ffffff; /* --text-on-inverse */
-  --app-navy-muted: #ffffffa3; /* --text-on-inverse-secondary (64% white) */
-  --app-navy-surface: #172b5a; /* --bg-inverse-surface */
-  --app-navy-border: #223a74; /* --border-inverse */
+  /* Ink bands */
+  --app-navy: #0b1020; /* ink */
+  --app-navy-foreground: #f2efe8;
+  --app-navy-muted: #f2efe8b8; /* paper 72% on ink */
+  --app-navy-surface: #141b30;
+  --app-navy-border: #2b3452;
 
-  /* Blue accent + decorative collage palette */
-  --app-accent: #1e86f0; /* --shape-blue */
-  --app-navy-500: #35508f;
-  --app-navy-400: #6d82b5;
-  --app-navy-300: #9aabd0;
-  --app-blue-300: #6eb6ff;
+  /* Focus + supporting blues (kept for forms/links) */
+  --app-accent: #2f5bff;
+  --app-navy-500: #3a4568;
+  --app-navy-400: #6b7699;
+  --app-navy-300: #a0a8c2;
+  --app-blue-300: #8fa6ff;
 
-  /* Semantic controls and status colours from Figma. */
-  --app-action-blue: #1568d1;
-  --app-action-blue-hover: #1052a6;
-  --app-overlay: #070f2699;
-  --app-field-bg: #ffffff;
-  --app-field-border: #ebd9b0;
-  --app-field-text: #0f1f45;
-  --app-field-placeholder: #0f1f45a3; /* ≥4.5:1 on white */
+  /* Semantic controls and status colours. */
+  --app-action-blue: #1d4ed8;
+  --app-action-blue-hover: #1740b3;
+  --app-overlay: #0b102099;
+  --app-field-bg: #fbfaf6;
+  --app-field-border: #8a8575;
+  --app-field-text: #0b1020;
+  --app-field-placeholder: #0b1020a3; /* ≥4.5:1 on field bg */
   --app-success: #1f8a55;
   --app-success-bg: #ddf3e7;
   --app-warning: #b7791f;
@@ -56,16 +62,16 @@
   --app-danger-bg: #fbe0de;
 
   /* Layout, shape and elevation foundations. */
-  --layout-container: 1170px;
+  --layout-container: 1240px;
   --layout-mobile-gutter: 24px;
   --layout-section-rhythm: 128px;
-  --radius-control: 6px;
-  --radius-thumbnail: 12px;
-  --radius-large: 24px;
+  --radius-control: 4px;
+  --radius-thumbnail: 6px;
+  --radius-large: 10px;
   --radius-pill: 999px;
-  --shadow-elevation-1: 0 3px 9px rgba(15, 31, 69, 0.08);
-  --shadow-elevation-2: 0 24px 48px rgba(15, 31, 69, 0.08);
-  --shadow-elevation-3: 0 32px 64px rgba(15, 31, 69, 0.04);
+  --shadow-elevation-1: 0 1px 0 rgba(11, 16, 32, 0.06);
+  --shadow-elevation-2: 0 28px 48px -28px rgba(11, 16, 32, 0.45);
+  --shadow-elevation-3: 0 40px 80px -40px rgba(11, 16, 32, 0.5);
 
   color-scheme: light;
 }
@@ -108,15 +114,18 @@
   --color-danger: var(--app-danger);
   --color-danger-bg: var(--app-danger-bg);
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-ink: var(--app-navy);
+  --color-paper: var(--app-bg);
+  --color-vermilion: var(--app-brand);
   --color-navy-500: var(--app-navy-500);
   --color-navy-400: var(--app-navy-400);
   --color-navy-300: var(--app-navy-300);
   --color-blue-300: var(--app-blue-300);
 
-  /* Cairo = display, Readex Pro = headings/labels/buttons, Almarai = body */
-  --font-sans: "Almarai", system-ui, "Segoe UI", Tahoma, sans-serif;
-  --font-display: "Cairo", "Almarai", system-ui, sans-serif;
-  --font-heading: "Readex Pro", "Cairo", system-ui, sans-serif;
+  /* One family, two weights (400 body / 600-700 display). Latin labels use IBM Plex Mono. */
+  --font-sans: "Readex Pro Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Readex Pro Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-heading: "Readex Pro Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
 }
 
 @layer base {
@@ -131,7 +140,13 @@
   }
 
   body {
-    @apply min-h-svh bg-background font-sans text-foreground antialiased;
+    @apply min-h-svh bg-background font-sans text-[17px] leading-8 text-foreground antialiased;
+    font-feature-settings: "kern", "liga";
+  }
+
+  ::selection {
+    background: var(--app-brand);
+    color: var(--app-navy);
   }
 
   /* Visible keyboard focus for every plain link/button
@@ -153,14 +168,20 @@
    "reduce motion" setting get a static page.
    ============================================ */
 @theme {
-  --radius-control: 6px;
-  --radius-thumbnail: 12px;
-  --radius-large: 24px;
+  --radius-control: 4px;
+  --radius-thumbnail: 6px;
+  --radius-large: 10px;
   --radius-pill: 999px;
-  --shadow-elevation-1: 0 3px 9px rgba(15, 31, 69, 0.08);
-  --shadow-elevation-2: 0 24px 48px rgba(15, 31, 69, 0.08);
-  --shadow-elevation-3: 0 32px 64px rgba(15, 31, 69, 0.04);
+  --shadow-elevation-1: 0 1px 0 rgba(11, 16, 32, 0.06);
+  --shadow-elevation-2: 0 28px 48px -28px rgba(11, 16, 32, 0.45);
+  --shadow-elevation-3: 0 40px 80px -40px rgba(11, 16, 32, 0.5);
   --spacing-section: 128px;
+
+  /* Display type: huge, tight, one family. */
+  --text-display: clamp(2.75rem, 8vw, 6.75rem);
+  --text-display--line-height: 1.12;
+  --text-title: clamp(2rem, 4.6vw, 3.5rem);
+  --text-title--line-height: 1.25;
 
   /* Type floor: Arabic glyphs get hard to read at 12px, so `text-xs` is 13px site-wide. */
   --text-xs: 0.8125rem;
