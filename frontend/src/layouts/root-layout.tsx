@@ -13,8 +13,14 @@ function RootLayout() {
     /** `reducedMotion="user"` makes every motion animation respect the OS "reduce motion" setting. */
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-svh flex-col bg-background text-foreground">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[60] focus:rounded-control focus:bg-brand focus:px-5 focus:py-3 focus:font-heading focus:text-sm focus:font-bold focus:text-navy focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
+        >
+          تخطّي إلى المحتوى
+        </a>
         <Header />
-        <main className="flex-1 bg-navy">
+        <main id="main-content" tabIndex={-1} className="flex-1 bg-navy outline-none">
           <AnimatePresence mode="wait" initial>
             <motion.div
               key={location.pathname}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type TouchEvent } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Section } from "@/components/blocks";
 import { SectionHeading } from "@/components/ui";
@@ -16,12 +16,13 @@ const REVIEW_IMAGES = [
 function CommunityReviews() {
   const [active, setActive] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [autoplayOff, setAutoplayOff] = useState(false);
   const reduceMotion = useReducedMotion();
   const touchStartX = useRef<number | null>(null);
   const reviewCount = REVIEW_IMAGES.length;
 
   useEffect(() => {
-    if (reduceMotion || isPaused || reviewCount < 2) return;
+    if (reduceMotion || isPaused || autoplayOff || reviewCount < 2) return;
 
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") {
@@ -30,7 +31,7 @@ function CommunityReviews() {
     }, 4800);
 
     return () => window.clearInterval(timer);
-  }, [isPaused, reduceMotion, reviewCount]);
+  }, [isPaused, autoplayOff, reduceMotion, reviewCount]);
 
   const move = (direction: -1 | 1) => {
     setActive((current) => (current + direction + reviewCount) % reviewCount);
@@ -172,6 +173,17 @@ function CommunityReviews() {
         >
           <ChevronLeft className="size-5" />
         </button>
+        {reduceMotion ? null : (
+          <button
+            type="button"
+            onClick={() => setAutoplayOff((value) => !value)}
+            aria-label={autoplayOff ? "تشغيل التبديل التلقائي" : "إيقاف التبديل التلقائي"}
+            aria-pressed={autoplayOff}
+            className="flex size-12 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-[background-color,border-color] duration-200 hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            {autoplayOff ? <Play className="size-5" /> : <Pause className="size-5" />}
+          </button>
+        )}
       </div>
     </Section>
   );
