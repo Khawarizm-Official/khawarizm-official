@@ -1,5 +1,5 @@
-import heroLaptop from "@/assets/home/hero-laptop.png";
-import heroPortrait from "@/assets/home/hero-portrait.png";
+import heroLaptop from "@/assets/home/hero-laptop.webp";
+import heroPortrait from "@/assets/home/hero-portrait.webp";
 import { GraduationCap, Globe, Smartphone } from "lucide-react";
 import type {
   Course,
@@ -72,11 +72,11 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://modar-erp.vercel.app/",
     image: "/assets/projects/modar-erp/modar-erp-icon.svg",
     gallery: [
-      "/assets/projects/modar-erp/Screenshot 1.png",
-      "/assets/projects/modar-erp/Screenshot 2.png",
-      "/assets/projects/modar-erp/Screenshot 3.png",
-      "/assets/projects/modar-erp/Screenshot 4.png",
-      "/assets/projects/modar-erp/Screenshot 5.png"
+      "/assets/projects/modar-erp/Screenshot 1.webp",
+      "/assets/projects/modar-erp/Screenshot 2.webp",
+      "/assets/projects/modar-erp/Screenshot 3.webp",
+      "/assets/projects/modar-erp/Screenshot 4.webp",
+      "/assets/projects/modar-erp/Screenshot 5.webp"
     ],
     gradient: "from-[#d8ece9] via-[#eef7f5] to-[#c9dfdc]",
   },
@@ -93,11 +93,11 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://coffee-wizard-one.vercel.app/",
     image: "/assets/projects/coffee-wizard/coffee-wizard-hero.webp",
     gallery: [
-      "/assets/projects/coffee-wizard/Screenshot 1.png",
-      "/assets/projects/coffee-wizard/Screenshot 2.png",
-      "/assets/projects/coffee-wizard/Screenshot 3.png",
-      "/assets/projects/coffee-wizard/Screenshot 4.png",
-      "/assets/projects/coffee-wizard/Screenshot 5.png",
+      "/assets/projects/coffee-wizard/Screenshot 1.webp",
+      "/assets/projects/coffee-wizard/Screenshot 2.webp",
+      "/assets/projects/coffee-wizard/Screenshot 3.webp",
+      "/assets/projects/coffee-wizard/Screenshot 4.webp",
+      "/assets/projects/coffee-wizard/Screenshot 5.webp",
     ],
     gradient: "from-[#3a251b] via-[#9d6b43] to-[#d7b78f]",
   },
