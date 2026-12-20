@@ -1,4 +1,3 @@
-import { RefreshCw } from "lucide-react";
 import { Link, isRouteErrorResponse, useRouteError } from "react-router";
 import { PageTransition } from "@/components/motion";
 import { Container } from "@/components/layout";
@@ -24,22 +23,21 @@ function RouteErrorPage() {
       <SEO title={title} description={body} robots="noindex, nofollow" />
       <Container className="flex min-h-[60svh] flex-col items-start justify-center gap-5 py-16">
         {status ? (
-          <p className="font-display text-7xl leading-none font-extrabold text-white">
+          <p className="font-mono text-sm font-medium text-brand-ink">
             <span dir="ltr">{status}</span>
           </p>
         ) : null}
-        <h1 className="font-display text-3xl font-extrabold text-white md:text-4xl">{title}</h1>
-        <p className="max-w-md leading-loose text-white/80">{body}</p>
+        <h1 className="text-[length:var(--text-title)] leading-[1.2] font-bold text-foreground">{title}</h1>
+        <p className="max-w-xl text-lg leading-9 text-muted">{body}</p>
         <div className="mt-2 flex flex-wrap gap-3">
           <button
             type="button"
             onClick={() => window.location.reload()}
             className={cn(buttonVariants({ size: "lg" }))}
           >
-            <RefreshCw className="size-4" />
             إعادة تحميل الصفحة
           </button>
-          <Link to={ROUTES.home} className={cn(buttonVariants({ variant: "light", size: "lg" }))}>
+          <Link to={ROUTES.home} className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}>
             العودة إلى الرئيسية
           </Link>
         </div>
