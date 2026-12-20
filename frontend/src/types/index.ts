@@ -2,6 +2,9 @@ export type NavItem = { label: string; href: string };
 
 export type ProjectKind = "website" | "app" | "other";
 
+/** One real screen of a project: what it shows, in plain words. */
+export type ProjectScreen = { src: string; title: string; caption: string };
+
 export type Project = {
   id: string;
   title: string;
@@ -14,7 +17,14 @@ export type Project = {
   note: string;
   liveUrl: string;
   image?: string;
+  /** Real screens with a caption each; the first one is the cover. */
+  screens: ProjectScreen[];
+  /** Derived from `screens`: image paths only (cover = first). */
   gallery: string[];
+  /** What the product does, taken from its screens. */
+  features: string[];
+  technologies: string[];
+  sourceUrl?: string;
   /** Tailwind gradient classes provide a branded mat behind each real project image. */
   gradient: string;
 };

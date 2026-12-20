@@ -10,27 +10,6 @@ import { SEO } from "@/seo";
 import { ROUTES } from "@/router/routes";
 import { NotFoundPage } from "@/pages/not-found";
 
-const PROJECT_DETAILS: Record<string, { features: string[]; technologies: string[]; sourceUrl?: string }> = {
-  "modar-erp": {
-    features: ["واجهة دخول عربية واضحة", "تسجيل الدخول باستخدام Google OAuth", "إدارة جلسات المستخدم عبر Supabase Auth", "فصل الواجهة العامة عن مساحة العمل الداخلية"],
-    technologies: ["Supabase Auth", "Google OAuth"],
-    sourceUrl: "https://github.com/Khawarizm-Official/modar-erp",
-  },
-  "coffee-wizard": {
-    features: ["عرض قصة وهوية المقهى", "استكشاف القهوة المختصة والماتشا", "قسم للمخبوزات وتجارب الاقتران", "مساعد لاختيار المشروب وروابط الطلب والوصول للمكان"],
-    technologies: [],
-    sourceUrl: "https://github.com/Khawarizm-Official/Coffee-Wizard",
-  },
-  "molouk-alta7leel": {
-    features: ["تنظيم دروس الفيديو حسب المنهج", "الوصول للمحتوى باستخدام أكواد الطلاب", "تسجيل دخول للحسابات", "تجميع المحتوى التعليمي في منصة واحدة"],
-    technologies: [],
-  },
-  "mahmoud-elgendy": {
-    features: ["التعريف بالمدرس والمراحل التعليمية", "إبراز التعليم البريطاني والأمريكي", "عرض النتائج والمعلومات التعليمية", "بوابة للمعلم وروابط قنوات التواصل"],
-    technologies: [],
-  },
-};
-
 function hostOf(url: string) {
   try {
     return new URL(url).host;
@@ -45,8 +24,7 @@ function ProjectPage() {
   const project = PROJECTS.find((item) => item.id === projectId);
   if (!project) return <NotFoundPage />;
   const related = PROJECTS.filter((item) => item.id !== project.id).slice(0, 2);
-  const details = PROJECT_DETAILS[project.id];
-  const [cover, ...shots] = project.gallery;
+  const [cover, ...shots] = project.screens;
   const address = hostOf(project.liveUrl);
   const kindLabel = KIND_LABELS[project.kind];
 
@@ -82,8 +60,8 @@ function ProjectPage() {
               زيارة المشروع
               <ArrowUpLeft aria-hidden className="size-5" />
             </a>
-            {details?.sourceUrl && (
-              <a href={details.sourceUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "w-full")}>
+            {project.sourceUrl && (
+              <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "w-full")}>
                 الكود على GitHub
               </a>
             )}
@@ -107,7 +85,10 @@ function ProjectPage() {
 
         {cover && (
           <FadeIn className="mt-10 md:mt-14" y={20}>
-            <BrowserFrame src={cover} alt={`لقطة من ${project.title}`} address={address} priority width={1520} height={900} />
+            <BrowserFrame src={cover.src} alt={`${cover.title} — ${project.title}`} address={address} priority width={1520} height={900} />
+            <figcaption className="mt-4 max-w-3xl text-sm leading-7 text-muted">
+              <span className="font-heading font-semibold text-foreground">{cover.title}.</span> {cover.caption}
+            </figcaption>
           </FadeIn>
         )}
 
@@ -122,11 +103,11 @@ function ProjectPage() {
           </div>
         </div>
 
-        {details && details.features.length > 0 && (
+        {project.features.length > 0 && (
           <div className="mt-16 border-t border-border-strong pt-10 md:mt-20">
             <h2 className="font-heading text-2xl font-bold text-foreground md:text-3xl">اللي فيه</h2>
             <ul className="mt-6 grid gap-x-12 gap-y-1 md:grid-cols-2">
-              {details.features.map((feature, index) => (
+              {project.features.map((feature, index) => (
                 <li key={feature} className="flex gap-4 border-b border-border py-4 text-base leading-8 text-foreground">
                   <span className="font-mono text-sm text-brand-ink" dir="ltr">
                     {String(index + 1).padStart(2, "0")}
@@ -135,9 +116,9 @@ function ProjectPage() {
                 </li>
               ))}
             </ul>
-            {details.technologies.length > 0 && (
+            {project.technologies.length > 0 && (
               <p className="mt-6 text-base text-muted">
-                التقنيات: <span dir="ltr">{details.technologies.join(" · ")}</span>
+                التقنيات: <span dir="ltr">{project.technologies.join(" · ")}</span>
               </p>
             )}
           </div>
@@ -150,9 +131,12 @@ function ProjectPage() {
         <Section tone="navy" containerClassName="py-16 md:py-24">
           <h2 className="font-heading text-2xl font-bold text-navy-foreground md:text-3xl">لقطات من المشروع</h2>
           <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
-            {shots.map((src, index) => (
-              <FadeIn key={src} y={16} delay={Math.min(index, 3) * 0.05}>
-                <BrowserFrame src={src} alt={`لقطة ${index + 2} من ${project.title}`} address={address} width={1200} height={750} />
+            {shots.map((shot, index) => (
+              <FadeIn key={shot.src} y={16} delay={Math.min(index, 3) * 0.05} className="min-w-0">
+                <BrowserFrame src={shot.src} alt={`${shot.title} — ${project.title}`} address={address} width={1200} height={750} />
+                <p className="mt-4 text-sm leading-7 text-navy-muted">
+                  <span className="font-heading font-semibold text-navy-foreground">{shot.title}.</span> {shot.caption}
+                </p>
               </FadeIn>
             ))}
           </div>
