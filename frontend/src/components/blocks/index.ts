@@ -2,6 +2,7 @@ export * from "./back-link";
 export * from "./collapsible";
 export * from "./contact-cards";
 export * from "./course-card";
+export * from "./course-rows";
 export * from "./cta-band";
 export * from "./doc-layout";
 export * from "./filter";
