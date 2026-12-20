@@ -9,3 +9,4 @@ export * from "./section";
 export * from "./service-rows";
 export * from "./stagger";
 export * from "./project-card";
+export * from "./testimonial-card";

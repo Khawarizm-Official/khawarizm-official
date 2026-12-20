@@ -39,3 +39,20 @@ export type ServiceDetail = {
 };
 
 /** Hero collage cut-out images (transparent PNGs); an empty/missing path keeps the ghosted placeholder. */
+
+/** Where an opinion came from — shown on every card so nothing is unattributed. */
+export type TestimonialSource =
+  | { kind: "youtube"; url: string }
+  | { kind: "screenshot"; image: string; label: string };
+
+export type Testimonial = {
+  id: string;
+  quote: string;
+  /** Person's name when it is known. */
+  name: string;
+  /** What we know about them (role, what they took), when the source says it. */
+  role?: string;
+  /** Profile picture URL when one exists; otherwise the card shows an initial. */
+  avatar?: string;
+  source: TestimonialSource;
+};

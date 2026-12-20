@@ -5,12 +5,12 @@ import { buttonVariants, SectionHeading } from "@/components/ui";
 import { HUB, hubUrl } from "@/constants/site";
 import { cn } from "@/lib/utils";
 
-/** 05 — Khawarizm Hub: our second site, last on purpose. Real categories and steps, no counts (they change daily). */
+/** 06 — Khawarizm Hub: our second site, last on purpose. Real categories and steps, no counts (they change daily). */
 function Hub() {
   return (
     <Section id="hub" tone="navy" className="scroll-mt-24" containerClassName="py-20 md:py-28">
       <div className="grid gap-10 md:grid-cols-12 md:items-end">
-        <SectionHeading className="md:col-span-7" tone="dark" index="05" eyebrow={HUB.name} title="وكمان عندنا خوارزم هاب" />
+        <SectionHeading className="md:col-span-7" tone="dark" index="06" eyebrow={HUB.name} title="وكمان عندنا خوارزم هاب" />
         <p className="text-lg leading-9 text-navy-muted md:col-span-5">{HUB.description}</p>
       </div>
 
