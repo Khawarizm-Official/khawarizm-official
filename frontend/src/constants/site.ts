@@ -1,32 +1,39 @@
 import type { NavItem } from "@/types";
-import { HOME_ANCHORS, ROUTES } from "@/router/routes";
+import { ROUTES } from "@/router/routes";
 
 export const SITE = {
   name: "خوارزم",
-  tagline: "مجتمع تقني · استوديو رقمي",
+  tagline: "استوديو تقني · مواقع وتطبيقات وحلول AI",
+  /** One sentence used in the footer and as the default pitch. */
+  pitch: "استوديو تقني بنصمّم ونبني مواقع وتطبيقات وحلول ذكاء اصطناعي، بهوية خاصة لكل مشروع.",
 } as const;
 
+/**
+ * خوارزم هاب — our second site (opportunities, grants and free services).
+ * Leave `url` empty until the link is confirmed: the UI then shows «قريبًا»
+ * and never links anywhere (STRATEGY.md §3).
+ */
+export const HUB = {
+  name: "خوارزم هاب",
+  url: "",
+  description:
+    "المساحة اللي بنشارك فيها الفرص، والمنح، والخدمات المجانية، وبنوضّح فيها توجّهنا في دعم اللي بيبدأوا.",
+} as const;
+
+/** Main navigation: the logo goes home and the call-to-action button goes to contact, so neither is repeated here. */
 export const NAV_ITEMS: NavItem[] = [
-  { label: "الرئيسية", href: ROUTES.home },
-  { label: "الخدمات", href: ROUTES.services },
   { label: "الأعمال", href: ROUTES.works },
-  { label: "الدورات", href: ROUTES.courses },
+  { label: "الخدمات", href: ROUTES.services },
+  { label: "الكورسات", href: ROUTES.courses },
   { label: "من نحن", href: ROUTES.about },
-  { label: "تواصل معنا", href: ROUTES.contact },
 ];
 
 export const FOOTER_MENU: NavItem[] = [
+  { label: "الأعمال", href: ROUTES.works },
+  { label: "الخدمات", href: ROUTES.services },
+  { label: "الكورسات", href: ROUTES.courses },
   { label: "من نحن", href: ROUTES.about },
-  { label: "الخدمات", href: HOME_ANCHORS.services },
-  { label: "الأعمال", href: HOME_ANCHORS.works },
-  { label: "تواصل معنا", href: ROUTES.contact },
-];
-
-export const FOOTER_SERVICES: NavItem[] = [
-  { label: "الدورات التعليمية", href: ROUTES.courses },
-  { label: "تصميم المواقع", href: HOME_ANCHORS.services },
-  { label: "تطوير التطبيقات", href: HOME_ANCHORS.services },
-  { label: "خدمات أخرى", href: HOME_ANCHORS.services },
+  { label: "ابدأ مشروعك", href: ROUTES.contact },
 ];
 
 export const FOOTER_LEGAL: NavItem[] = [

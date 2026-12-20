@@ -7,7 +7,7 @@ type SectionHeadingProps = {
   index?: string;
   /** Omit to render the eyebrow alone. */
   title?: string;
-  /** `dark` = on an ink band. */
+  /** `dark` = on a navy band. */
   tone?: "light" | "dark";
   align?: "start" | "center";
   /** `lg` = display-scale section title; `md` = a step smaller for dense pages. */

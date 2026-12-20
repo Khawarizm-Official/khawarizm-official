@@ -1,125 +1,73 @@
-import { Link } from "react-router";
-import {
-  CONTACT_CHANNELS,
-  SOCIAL_LINKS,
-  WHATSAPP_LINKS,
-} from "@/constants/contact";
-import {
-  FOOTER_LEGAL,
-  FOOTER_MENU,
-  FOOTER_SERVICES,
-  SITE,
-} from "@/constants/site";
-import { ROUTES } from "@/router/routes";
-import type { NavItem } from "@/types";
-import { cn } from "@/lib/utils";
-import { BrandIcon, RouteLink, type BrandIconName } from "@/components/ui";
+import { ArrowUpLeft } from "lucide-react";
+import { CONTACT_CHANNELS, SOCIAL_LINKS } from "@/constants/contact";
+import { FOOTER_LEGAL, FOOTER_MENU, HUB, SITE } from "@/constants/site";
+import { RouteLink } from "@/components/ui";
 import { Container } from "./container";
+import { Logo } from "./logo";
 
-const SOCIAL_ICONS: Record<(typeof SOCIAL_LINKS)[number]["label"], BrandIconName> = {
-  Instagram: "instagram",
-  TikTok: "tiktok",
-  Facebook: "facebook",
-  LinkedIn: "linkedin",
-  YouTube: "youtube",
-  Linktree: "linktree",
-};
+const linkClass =
+  "inline-flex min-h-11 items-center text-base text-navy-foreground/80 transition-colors hover:text-brand md:min-h-9";
 
-function FooterColumn({ title, items }: { title: string; items: NavItem[] }) {
-  return (
-    <nav
-      aria-label={title}
-      className="flex flex-col items-center gap-4 md:items-start"
-    >
-      <h2 className="font-heading text-base font-medium leading-7 text-brand-ink">
-        {title}
-      </h2>
-      <ul className="flex flex-col items-center gap-0 md:items-start md:gap-2.5">
-        {items.map((item) => (
-          <li key={item.label}>
-            <RouteLink
-              href={item.href}
-              className="inline-flex min-h-11 items-center font-sans text-base leading-7.5 text-foreground transition-colors hover:text-brand-ink md:min-h-0"
-            >
-              {item.label}
-            </RouteLink>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
+function FooterHeading({ children }: { children: string }) {
+  return <h2 className="mb-3 font-mono text-xs font-medium tracking-[0.18em] text-brand uppercase" dir="ltr">{children}</h2>;
 }
 
 function Footer() {
   return (
-    <footer className="bg-background pt-16 md:pt-24">
-      <Container className="grid grid-cols-1 justify-items-center gap-10 sm:grid-cols-2 md:grid-cols-3 md:justify-items-start min-[1280px]:grid-cols-[1.1fr_1fr_1fr_1fr_1.5fr]">
-        <div className="flex flex-col items-center gap-3 text-center md:items-start md:text-right">
-          <Link
-            to={ROUTES.home}
-            aria-label={`${SITE.name} — الرئيسية`}
-            className="inline-flex min-h-11 items-center font-heading text-xl font-bold text-foreground md:min-h-0 md:text-2xl"
-          >
-            {SITE.name}
-          </Link>
-          <p className="max-w-56 text-sm leading-7 text-muted">
-            مجتمع تقني نتعلّم فيه بالتطبيق، ونحوّل الأفكار إلى منتجات وحلول رقمية.
-          </p>
+    <footer className="bg-footer text-navy-foreground">
+      <Container className="grid gap-12 py-16 md:grid-cols-12 md:py-20">
+        <div className="md:col-span-5">
+          <Logo tone="dark" />
+          <p className="mt-6 max-w-sm text-base leading-8 text-navy-muted">{SITE.pitch}</p>
         </div>
 
-        <FooterColumn title="القائمة" items={FOOTER_MENU} />
-        <FooterColumn title="خدماتنا" items={FOOTER_SERVICES} />
-
-        <div className="flex flex-col items-center gap-4 md:items-start">
-          <h2 className="font-heading text-base font-medium leading-7 text-brand-ink">
-            تابعنا
-          </h2>
-          <ul className="flex max-w-56 flex-wrap justify-center gap-3 md:justify-start" aria-label="حسابات خوارزم">
-            {SOCIAL_LINKS.map((social) => {
-              return (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    title={social.label}
-                    className="flex size-11 items-center justify-center rounded-full bg-brand text-navy transition-colors hover:bg-brand-hover"
-                  >
-                    <BrandIcon name={SOCIAL_ICONS[social.label]} className="size-5" />
-                  </a>
-                </li>
-              );
-            })}
+        <nav aria-label="روابط الموقع" className="md:col-span-2">
+          <FooterHeading>Pages</FooterHeading>
+          <ul>
+            {FOOTER_MENU.map((item) => (
+              <li key={item.label}>
+                <RouteLink href={item.href} className={linkClass}>{item.label}</RouteLink>
+              </li>
+            ))}
+            <li>
+              {HUB.url ? (
+                <a href={HUB.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  {HUB.name}
+                  <ArrowUpLeft aria-hidden className="ms-1 size-3.5" />
+                </a>
+              ) : (
+                <span className="inline-flex min-h-11 items-center gap-2 text-base text-navy-foreground/50 md:min-h-9">
+                  {HUB.name} <span className="text-xs">(قريبًا)</span>
+                </span>
+              )}
+            </li>
           </ul>
-        </div>
+        </nav>
 
-        <div className="flex flex-col items-center gap-4 md:items-start">
-          <h2 className="font-heading text-base font-medium leading-7 text-brand-ink">
-            تواصل معنا
-          </h2>
-          <ul className="flex flex-col items-center gap-0 md:items-start md:gap-2.5">
-            {WHATSAPP_LINKS.map((item) => (
+        <div className="md:col-span-3">
+          <FooterHeading>Contact</FooterHeading>
+          <ul>
+            {CONTACT_CHANNELS.map((item) => (
               <li key={item.label}>
                 <a
                   href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-sm leading-7 text-foreground transition-colors [overflow-wrap:anywhere] hover:text-brand-ink md:min-h-0"
+                  {...(item.label === "واتساب" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className={`${linkClass} [overflow-wrap:anywhere]`}
                 >
-                  {item.label}
+                  {item.label === "واتساب" ? "واتساب" : item.value}
                 </a>
               </li>
             ))}
-            {CONTACT_CHANNELS.filter((item) => item.label !== "واتساب").map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-sm leading-7 text-foreground transition-colors [overflow-wrap:anywhere] hover:text-brand-ink md:min-h-0"
-                >
-                  {item.value}
+          </ul>
+        </div>
+
+        <div className="md:col-span-2">
+          <FooterHeading>Follow</FooterHeading>
+          <ul>
+            {SOCIAL_LINKS.map((social) => (
+              <li key={social.label}>
+                <a href={social.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  {social.label}
                 </a>
               </li>
             ))}
@@ -127,28 +75,18 @@ function Footer() {
         </div>
       </Container>
 
-      <Container className="mt-14 pb-10 md:mt-20">
-        <div className="border-t border-border pt-8">
-          <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-            <p className="font-sans text-sm leading-7.5 text-muted">
-              © {new Date().getFullYear()} {SITE.name}. جميع الحقوق محفوظة.
-            </p>
-            <ul className="flex items-center gap-8 md:gap-12">
-              {FOOTER_LEGAL.map((item) => (
-                <li key={item.label}>
-                  <RouteLink
-                    href={item.href}
-                    className={cn(
-                      "inline-flex min-h-11 items-center font-sans text-sm leading-7.5 text-foreground md:min-h-0",
-                      "transition-colors hover:text-brand-ink",
-                    )}
-                  >
-                    {item.label}
-                  </RouteLink>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <Container>
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-navy-border py-6 text-sm text-navy-muted md:flex-row md:items-center">
+          <p>© {new Date().getFullYear()} {SITE.name}. جميع الحقوق محفوظة.</p>
+          <ul className="flex flex-wrap gap-x-6">
+            {FOOTER_LEGAL.map((item) => (
+              <li key={item.label}>
+                <RouteLink href={item.href} className="inline-flex min-h-11 items-center transition-colors hover:text-brand md:min-h-9">
+                  {item.label}
+                </RouteLink>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </footer>

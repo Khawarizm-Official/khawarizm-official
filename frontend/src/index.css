@@ -1,9 +1,10 @@
 /* ============================================
    Global styles — Tailwind CSS v4
-   Khawarizm visual system (see STRATEGY.md §5):
-   ink + warm paper + one vermilion accent,
-   hairline rules, flat surfaces, sharp corners.
-   Light + ink bands; no dark-mode variant.
+   Colours are EXACTLY the official Khawarizm
+   palette (Light + Dark "Semantic" tables):
+   cream canvas, navy inverse bands, gold CTA,
+   blue links/actions. Do not introduce other
+   colours — see STRATEGY.md §5.
    Fonts are self-hosted (no Google Fonts).
    ============================================ */
 @import "tailwindcss";
@@ -11,49 +12,51 @@
 @import "@fontsource/ibm-plex-mono/latin-400.css";
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 
-/* Legacy token names (navy / brand / sand …) are kept so every page and
-   component keeps working; their VALUES are the new system. New code should
-   prefer the semantic aliases `ink`, `paper`, `vermilion`. */
+/* Token names map to the palette's semantic names:
+   --app-bg = bg/canvas · --app-sand = bg/section-alt · --app-surface = bg/surface
+   --app-navy = bg/inverse · --app-navy-surface = bg/inverse-surface · --app-footer = bg/footer
+   --app-brand = brand/primary (bg/cta) · --app-brand-ink = text/accent */
 :root {
-  /* Warm paper canvas + ink */
-  --app-bg: #f2efe8; /* paper */
-  --app-foreground: #0b1020; /* ink */
-  --app-muted: #0b1020b8; /* ink 72% — ≥7:1 on paper */
-  --app-border: #d3cec1; /* hairline on paper */
-  --app-border-strong: #0b1020; /* ink rule */
-  --app-surface: #fbfaf6; /* raised paper */
-  --app-sand: #e8e4da; /* alternate paper band */
+  /* Surfaces */
+  --app-bg: #fbf3e3; /* bg/canvas */
+  --app-sand: #f5e6c8; /* bg/section-alt */
+  --app-surface: #ffffff; /* bg/surface */
+  --app-navy: #0f1f45; /* bg/inverse */
+  --app-navy-surface: #172b5a; /* bg/inverse-surface */
+  --app-footer: #0a1633; /* bg/footer */
+  --app-overlay: #070f2699; /* bg/overlay 60% */
 
-  /* Vermilion accent (the only loud colour) */
-  --app-brand: #f2542d; /* vermilion — fills, with ink text on top (≥5:1) */
-  --app-brand-hover: #ff6a45;
-  --app-brand-foreground: #0b1020;
-  --app-brand-ink: #b23418; /* vermilion for text on paper (≥5:1) */
-  --app-gold: #e5b65c; /* the logo's gold — tiny details only */
-  --app-gold-100: #f3e1b6;
+  /* Text */
+  --app-foreground: #0f1f45; /* text/primary */
+  --app-muted: #0f1f45a3; /* text/secondary 64% (≥4.6:1 on cream/sand) */
+  --app-brand-ink: #8a5c14; /* text/accent */
+  --app-link: #1568d1; /* text/link */
+  --app-navy-foreground: #ffffff; /* text/on-inverse */
+  --app-navy-muted: #ffffffa3; /* text/on-inverse-secondary 64% */
+  --app-brand-foreground: #0f1f45; /* text/on-gold */
 
-  /* Ink bands */
-  --app-navy: #0b1020; /* ink */
-  --app-navy-foreground: #f2efe8;
-  --app-navy-muted: #f2efe8b8; /* paper 72% on ink */
-  --app-navy-surface: #141b30;
-  --app-navy-border: #2b3452;
+  /* Borders */
+  --app-border: #ebd9b0; /* border/default */
+  --app-border-strong: #dcc593; /* border/strong */
+  --app-navy-border: #223a74; /* border/inverse */
+  --app-accent: #1e86f0; /* border/focus */
 
-  /* Focus + supporting blues (kept for forms/links) */
-  --app-accent: #2f5bff;
-  --app-navy-500: #3a4568;
-  --app-navy-400: #6b7699;
-  --app-navy-300: #a0a8c2;
-  --app-blue-300: #8fa6ff;
+  /* Brand + actions */
+  --app-brand: #e5b65c; /* brand/primary */
+  --app-brand-hover: #d49b33; /* brand/primary-hover */
+  --app-brand-pressed: #b27a1c; /* brand/primary-pressed */
+  --app-action-blue: #1568d1; /* action/blue */
+  --app-action-blue-hover: #1052a6; /* action/blue-hover */
 
-  /* Semantic controls and status colours. */
-  --app-action-blue: #1d4ed8;
-  --app-action-blue-hover: #1740b3;
-  --app-overlay: #0b102099;
-  --app-field-bg: #fbfaf6;
-  --app-field-border: #8a8575;
-  --app-field-text: #0b1020;
-  --app-field-placeholder: #0b1020a3; /* ≥4.5:1 on field bg */
+  /* Fields */
+  --app-field-bg: #ffffff;
+  --app-field-border: #ebd9b0;
+  --app-field-text: #0f1f45;
+  --app-field-placeholder: #0f1f45a3; /* 64% */
+
+  /* Soft accents + status */
+  --app-gold-100: #fbedc4; /* accent/gold-soft */
+  --app-blue-soft: #d2e8ff; /* accent/blue-soft */
   --app-success: #1f8a55;
   --app-success-bg: #ddf3e7;
   --app-warning: #b7791f;
@@ -61,17 +64,24 @@
   --app-danger: #c93c37;
   --app-danger-bg: #fbe0de;
 
+  /* Illustration shapes */
+  --app-gold: #f0cb6a; /* shape/gold */
+  --app-navy-500: #35508f;
+  --app-navy-400: #6d82b5;
+  --app-navy-300: #9aabd0;
+  --app-blue-300: #6eb6ff;
+
   /* Layout, shape and elevation foundations. */
   --layout-container: 1240px;
   --layout-mobile-gutter: 24px;
   --layout-section-rhythm: 128px;
-  --radius-control: 4px;
-  --radius-thumbnail: 6px;
-  --radius-large: 10px;
+  --radius-control: 6px;
+  --radius-thumbnail: 12px;
+  --radius-large: 24px;
   --radius-pill: 999px;
-  --shadow-elevation-1: 0 1px 0 rgba(11, 16, 32, 0.06);
-  --shadow-elevation-2: 0 28px 48px -28px rgba(11, 16, 32, 0.45);
-  --shadow-elevation-3: 0 40px 80px -40px rgba(11, 16, 32, 0.5);
+  --shadow-elevation-1: 0 3px 9px rgba(15, 31, 69, 0.08);
+  --shadow-elevation-2: 0 24px 48px rgba(15, 31, 69, 0.08);
+  --shadow-elevation-3: 0 32px 64px rgba(15, 31, 69, 0.04);
 
   color-scheme: light;
 }
@@ -114,9 +124,10 @@
   --color-danger: var(--app-danger);
   --color-danger-bg: var(--app-danger-bg);
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --color-ink: var(--app-navy);
-  --color-paper: var(--app-bg);
-  --color-vermilion: var(--app-brand);
+  --color-footer: var(--app-footer);
+  --color-link: var(--app-link);
+  --color-brand-pressed: var(--app-brand-pressed);
+  --color-blue-soft: var(--app-blue-soft);
   --color-navy-500: var(--app-navy-500);
   --color-navy-400: var(--app-navy-400);
   --color-navy-300: var(--app-navy-300);
@@ -168,13 +179,13 @@
    "reduce motion" setting get a static page.
    ============================================ */
 @theme {
-  --radius-control: 4px;
-  --radius-thumbnail: 6px;
-  --radius-large: 10px;
+  --radius-control: 6px;
+  --radius-thumbnail: 12px;
+  --radius-large: 24px;
   --radius-pill: 999px;
-  --shadow-elevation-1: 0 1px 0 rgba(11, 16, 32, 0.06);
-  --shadow-elevation-2: 0 28px 48px -28px rgba(11, 16, 32, 0.45);
-  --shadow-elevation-3: 0 40px 80px -40px rgba(11, 16, 32, 0.5);
+  --shadow-elevation-1: 0 3px 9px rgba(15, 31, 69, 0.08);
+  --shadow-elevation-2: 0 24px 48px rgba(15, 31, 69, 0.08);
+  --shadow-elevation-3: 0 32px 64px rgba(15, 31, 69, 0.04);
   --spacing-section: 128px;
 
   /* Display type: huge, tight, one family. */
