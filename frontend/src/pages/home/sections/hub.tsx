@@ -1,13 +1,11 @@
 import { ArrowUpLeft } from "lucide-react";
-import { FadeIn } from "@/components/motion";
 import { Section } from "@/components/blocks";
+import { FadeIn } from "@/components/motion";
 import { buttonVariants, SectionHeading } from "@/components/ui";
-import { HUB } from "@/constants/site";
+import { HUB, hubUrl } from "@/constants/site";
 import { cn } from "@/lib/utils";
 
-const PILLARS = ["فرص", "منح", "خدمات مجانية"] as const;
-
-/** 05 — Khawarizm Hub: our second site, last on purpose. Links out only when the URL is known. */
+/** 05 — Khawarizm Hub: our second site, last on purpose. Real categories and steps, no counts (they change daily). */
 function Hub() {
   return (
     <Section id="hub" tone="navy" className="scroll-mt-24" containerClassName="py-20 md:py-28">
@@ -17,28 +15,45 @@ function Hub() {
       </div>
 
       <FadeIn y={20}>
-        <ul className="mt-12 grid border-t border-navy-border md:mt-16 md:grid-cols-3">
-          {PILLARS.map((pillar, index) => (
-            <li key={pillar} className="flex items-baseline justify-between gap-4 border-b border-navy-border py-8 md:border-b-0 md:px-8 md:first:ps-0 md:[&:not(:first-child)]:border-s">
-              <span className="font-heading text-3xl font-bold text-navy-foreground md:text-4xl">{pillar}</span>
-              <span dir="ltr" className="font-mono text-sm text-brand">{String(index + 1).padStart(2, "0")}</span>
+        <ul className="mt-12 flex flex-wrap gap-x-10 gap-y-4 border-t border-navy-border pt-8 md:mt-16" aria-label="أنواع الفرص">
+          {HUB.categories.map((category) => (
+            <li key={category.path}>
+              <a
+                href={hubUrl(category.path)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-heading text-2xl font-bold text-navy-foreground underline decoration-navy-border decoration-2 underline-offset-8 transition-colors hover:text-brand hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus md:text-3xl"
+              >
+                {category.label}
+              </a>
             </li>
           ))}
         </ul>
       </FadeIn>
 
-      <div className="mt-10 flex flex-wrap items-center gap-4">
-        {HUB.url ? (
-          <a href={HUB.url} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}>
-            زور {HUB.name}
+      <FadeIn y={20} delay={0.06}>
+        <ol className="mt-12 grid border-t border-navy-border md:mt-16 md:grid-cols-3">
+          {HUB.steps.map((step, index) => (
+            <li key={step.title} className="border-b border-navy-border py-7 md:border-b-0 md:px-8 md:first:ps-0 md:[&:not(:first-child)]:border-s">
+              <p dir="ltr" className="font-mono text-sm text-brand">{String(index + 1).padStart(2, "0")}</p>
+              <h3 className="mt-3 font-heading text-xl font-bold text-navy-foreground">{step.title}</h3>
+              <p className="mt-2 text-base leading-8 text-navy-muted">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </FadeIn>
+
+      <div className="mt-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <p className="font-heading text-base font-semibold text-navy-muted">{HUB.promises.join(" · ")}</p>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <a href={hubUrl("/opportunities")} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}>
+            تصفّح الفرص
             <ArrowUpLeft aria-hidden className="size-5" />
           </a>
-        ) : (
-          <p className="inline-flex items-center gap-3 rounded-pill border border-navy-border px-5 py-3 text-base text-navy-foreground">
-            <span aria-hidden className="size-2 rounded-full bg-brand" />
-            الرابط قريبًا
-          </p>
-        )}
+          <a href={HUB.url} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "light", size: "lg" }), "w-full sm:w-auto")}>
+            زور {HUB.name}
+          </a>
+        </div>
       </div>
     </Section>
   );
