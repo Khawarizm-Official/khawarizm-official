@@ -20,7 +20,7 @@ function WhatsAppFab() {
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 1, duration: 0.3, ease: "easeOut" }}
-      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-40 grid size-14 place-items-center rounded-full bg-[#25D366] text-navy shadow-lg shadow-black/30 outline-none transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-95 md:hidden"
+      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-40 grid size-14 place-items-center rounded-full bg-brand text-brand-foreground shadow-lg shadow-black/30 outline-none transition hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-95 md:hidden"
     >
       <svg viewBox="0 0 24 24" className="size-7" fill="currentColor" aria-hidden="true">
         <path d={WHATSAPP_PATH} />

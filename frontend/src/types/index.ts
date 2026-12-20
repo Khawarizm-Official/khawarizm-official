@@ -46,11 +46,12 @@ export type Testimonial = {
 export type Stat = { value: string; label: string };
 
 export type ServiceDetail = {
+  /** Anchor id, e.g. `/services#web`. */
+  id: string;
   title: string;
+  /** One-line promise shown as the section heading. */
   heading: string;
   body: string;
-  icon: LucideIcon;
-  /** Bullets behind the expand toggle (`الدورات التعليمية` page rows). */
   points: string[];
 };
 

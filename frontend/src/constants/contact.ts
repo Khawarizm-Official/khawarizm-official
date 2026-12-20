@@ -46,6 +46,6 @@ export const WHATSAPP_LINKS = [
   },
 ] as const;
 
-export const CONTACT_SERVICE_OPTIONS = ["الدورات التعليمية", "تصميم المواقع", "تطوير التطبيقات"] as const;
+export const CONTACT_SERVICE_OPTIONS = ["موقع إلكتروني", "تطبيق", "AI Integrations", "AI Automations", "مش متأكد، عايز أستشير"] as const;
 
 export type ContactService = (typeof CONTACT_SERVICE_OPTIONS)[number];

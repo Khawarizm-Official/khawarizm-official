@@ -1,46 +1,27 @@
-import { Section, SectionAction, IconCard, StaggerGrid, StaggerItem } from "@/components/blocks";
-import { SectionHeading } from "@/components/ui";
-import { SERVICES } from "@/constants/home";
+import { ArrowUpLeft } from "lucide-react";
+import { Section, ServiceRows } from "@/components/blocks";
+import { buttonVariants, RouteLink, SectionHeading } from "@/components/ui";
+import { SERVICES_MORE } from "@/constants/services";
+import { cn } from "@/lib/utils";
 import { ROUTES } from "@/router/routes";
 
-/** Homepage services preview with aligned cards and direct links to each service detail. */
+/** 04 — Services in detail: exactly what we offer, one row each. */
 function Services() {
   return (
-    <Section
-      id="services"
-      tone="background"
-      containerClassName="pt-16 pb-16 md:pt-24 md:pb-24"
-    >
-      <SectionHeading
-        size="md"
-        align="center"
-        eyebrow="ما نقدمه"
-        title="كل ما تحتاجه لرحلتك التقنية"
-      />
+    <Section id="services" tone="sand" className="scroll-mt-24" containerClassName="py-20 md:py-28">
+      <SectionHeading index="04" eyebrow="الخدمات" title="بنقدّم إيه بالظبط" />
 
-      <StaggerGrid className="mt-10 gap-5 md:mt-14 md:grid-cols-3 md:gap-6">
-        {SERVICES.map(({ icon, title, description }, i) => (
-          <StaggerItem key={title} className="h-full">
-            <IconCard
-              icon={icon}
-              title={title}
-              body={description}
-              href={`${ROUTES.services}#service-${i + 1}`}
-              linkLabel="اكتشف تفاصيل الخدمة"
-              featured={i === 1}
-              className="h-full"
-            />
-          </StaggerItem>
-        ))}
-      </StaggerGrid>
+      <div className="mt-12 md:mt-16">
+        <ServiceRows />
+      </div>
 
-      <SectionAction
-        href={ROUTES.services}
-        variant="surface"
-        rowClassName="mt-10 md:mt-12"
-      >
-        استكشف كل الخدمات
-      </SectionAction>
+      <div className="mt-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+        <p className="max-w-xl text-lg leading-8 text-foreground">{SERVICES_MORE}</p>
+        <RouteLink href={ROUTES.contact} className={cn(buttonVariants({ size: "lg" }), "w-full md:w-auto")}>
+          ابدأ مشروعك
+          <ArrowUpLeft aria-hidden className="size-5" />
+        </RouteLink>
+      </div>
     </Section>
   );
 }

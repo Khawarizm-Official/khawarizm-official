@@ -54,7 +54,7 @@ function Footer() {
                   {...(item.label === "واتساب" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className={`${linkClass} [overflow-wrap:anywhere]`}
                 >
-                  {item.label === "واتساب" ? "واتساب" : item.value}
+                  {item.label === "واتساب" ? "واتساب" : item.label === "الهاتف" ? <span dir="ltr">{item.value}</span> : item.value}
                 </a>
               </li>
             ))}
