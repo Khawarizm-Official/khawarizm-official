@@ -15,7 +15,7 @@ const secondary = PROJECTS.find((project) => project.id === "modar-erp");
 function Hero() {
   return (
     <section className="bg-background">
-      <Container className="grid items-center gap-14 pb-20 pt-10 md:pt-14 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-20">
+      <Container className="grid grid-cols-1 items-center gap-14 pb-20 pt-10 md:pt-14 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-20">
         <FadeIn className="lg:col-span-6" y={20}>
           <p className="flex items-center gap-3 font-heading text-sm font-semibold text-brand-ink">
             <span dir="ltr" className="font-mono text-sm font-medium tracking-wider">KHAWARIZM STUDIO</span>
@@ -75,8 +75,8 @@ function Hero() {
                   <span dir="ltr" className="font-mono text-xs font-medium tracking-wider text-brand-ink">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="flex items-center justify-between gap-2 font-heading text-lg font-bold text-foreground md:text-xl">
-                    {service.title}
+                  <span className="flex items-center justify-between gap-2 font-heading text-base font-bold text-foreground sm:text-lg md:text-xl">
+                    <span className="min-w-0">{service.title}</span>
                     <ArrowUpLeft aria-hidden className="size-5 shrink-0 opacity-40 transition group-hover:opacity-100" />
                   </span>
                 </RouteLink>

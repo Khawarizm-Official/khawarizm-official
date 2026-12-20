@@ -28,7 +28,7 @@ function ProjectCard({ project, tone = "dark", className }: ProjectCardProps) {
   return (
     <RouteLink
       href={`${ROUTES.works}/${project.id}`}
-      className={cn("group block outline-none", className)}
+      className={cn("group block min-w-0 outline-none", className)}
     >
       <article>
         {cover && (

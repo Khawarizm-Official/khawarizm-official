@@ -15,7 +15,7 @@ type BrowserFrameProps = {
 /** A real screenshot inside a minimal browser frame — the "proof" visual used for studio work. */
 function BrowserFrame({ src, alt, address, width = 1520, height = 700, priority, className, imageClassName }: BrowserFrameProps) {
   return (
-    <figure className={cn("overflow-hidden rounded-thumbnail border border-navy-border bg-navy shadow-elevation-2", className)}>
+    <figure className={cn("min-w-0 overflow-hidden rounded-thumbnail border border-navy-border bg-navy shadow-elevation-2", className)}>
       <div className="flex items-center gap-3 border-b border-navy-border bg-navy-surface px-4 py-2.5" aria-hidden>
         <span className="flex gap-1.5">
           <span className="size-2.5 rounded-full bg-navy-border" />

@@ -111,7 +111,7 @@ function ProjectPage() {
           </FadeIn>
         )}
 
-        <div className="mt-16 grid gap-10 md:mt-24 md:grid-cols-2 md:gap-16">
+        <div className="mt-16 grid grid-cols-1 gap-10 md:mt-24 md:grid-cols-2 md:gap-16">
           <div>
             <p className="font-heading text-sm font-semibold text-brand-ink">التحدي</p>
             <p className="mt-4 text-lg leading-9 text-foreground">{project.challenge}</p>
@@ -149,7 +149,7 @@ function ProjectPage() {
       {shots.length > 0 && (
         <Section tone="navy" containerClassName="py-16 md:py-24">
           <h2 className="font-heading text-2xl font-bold text-navy-foreground md:text-3xl">لقطات من المشروع</h2>
-          <div className="mt-10 grid gap-8 md:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
             {shots.map((src, index) => (
               <FadeIn key={src} y={16} delay={Math.min(index, 3) * 0.05}>
                 <BrowserFrame src={src} alt={`لقطة ${index + 2} من ${project.title}`} address={address} width={1200} height={750} />
@@ -161,7 +161,7 @@ function ProjectPage() {
 
       <Section tone="background" containerClassName="py-16 md:py-24">
         <h2 className="font-heading text-2xl font-bold text-foreground md:text-3xl">من أعمالنا كمان</h2>
-        <div className="mt-10 grid gap-x-10 gap-y-12 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2">
           {related.map((item) => (
             <ProjectCard key={item.id} project={item} tone="light" />
           ))}

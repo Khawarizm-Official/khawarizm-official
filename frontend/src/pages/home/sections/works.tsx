@@ -9,7 +9,7 @@ function Works() {
   return (
     <Section id="works" tone="navy" containerClassName="py-20 md:py-28">
       <SectionHeading tone="dark" index="02" eyebrow="الأعمال" title="من شغلنا" />
-      <ul className="mt-12 grid gap-x-8 gap-y-14 md:mt-16 md:grid-cols-2">
+      <ul className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 md:mt-16 md:grid-cols-2">
         {PROJECTS.map((project, index) => (
           <li key={project.id} className={index % 2 === 1 ? "md:mt-16" : undefined}>
             <FadeIn y={24}>
