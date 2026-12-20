@@ -31,6 +31,7 @@
   --app-muted: #0f1f45a3; /* text/secondary 64% (≥4.6:1 on cream/sand) */
   --app-brand-ink: #8a5c14; /* text/accent */
   --app-link: #1568d1; /* text/link */
+  --app-link-hover: #1052a6; /* action/blue-hover */
   --app-navy-foreground: #ffffff; /* text/on-inverse */
   --app-navy-muted: #ffffffa3; /* text/on-inverse-secondary 64% */
   --app-brand-foreground: #0f1f45; /* text/on-gold */
@@ -126,6 +127,7 @@
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --color-footer: var(--app-footer);
   --color-link: var(--app-link);
+  --color-link-hover: var(--app-link-hover);
   --color-brand-pressed: var(--app-brand-pressed);
   --color-blue-soft: var(--app-blue-soft);
   --color-navy-500: var(--app-navy-500);
