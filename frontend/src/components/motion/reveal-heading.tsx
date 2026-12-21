@@ -9,6 +9,7 @@ gsap.registerPlugin(useGSAP, SplitText);
 type RevealHeadingProps = {
   as?: ElementType;
   className?: string;
+  dir?: "auto" | "rtl" | "ltr";
   children: string;
 };
 
@@ -17,7 +18,7 @@ type RevealHeadingProps = {
  * Split by lines only: Arabic letters connect, so splitting into characters would break them.
  * Under reduced motion the title is simply there.
  */
-function RevealHeading({ as: Tag = "h1", className, children }: RevealHeadingProps) {
+function RevealHeading({ as: Tag = "h1", className, dir, children }: RevealHeadingProps) {
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -48,7 +49,7 @@ function RevealHeading({ as: Tag = "h1", className, children }: RevealHeadingPro
   );
 
   return (
-    <Tag ref={ref} className={className}>
+    <Tag ref={ref} className={className} dir={dir}>
       {children}
     </Tag>
   );

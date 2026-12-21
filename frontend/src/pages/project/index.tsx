@@ -1,7 +1,7 @@
 import { ArrowUpLeft } from "lucide-react";
 import { useParams } from "react-router";
 import { BackLink, CtaBand, ProjectCard, Section } from "@/components/blocks";
-import { FadeIn } from "@/components/motion";
+import { FadeIn, RevealHeading, ScrollScale } from "@/components/motion";
 import { BrowserFrame, buttonVariants } from "@/components/ui";
 import { WHATSAPP_LINKS } from "@/constants/contact";
 import { KIND_LABELS, PROJECTS } from "@/constants/home";
@@ -50,9 +50,9 @@ function ProjectPage() {
             <p className="font-mono text-sm font-medium text-brand-ink">
               <span dir="ltr">{project.kind === "app" ? "App" : "Website"} · {project.date}</span>
             </p>
-            <h1 className="mt-4 text-[length:var(--text-title)] leading-[1.2] font-bold text-balance text-foreground" dir="auto">
+            <RevealHeading className="mt-4 text-[length:var(--text-title)] leading-[1.2] font-bold text-balance text-foreground" dir="auto">
               {project.title}
-            </h1>
+            </RevealHeading>
             <p className="mt-5 max-w-2xl text-lg leading-9 text-muted">{project.description}</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row md:col-span-4 md:flex-col md:items-stretch">
@@ -84,12 +84,14 @@ function ProjectPage() {
         </dl>
 
         {cover && (
-          <FadeIn className="mt-10 md:mt-14" y={20}>
-            <BrowserFrame src={cover.src} alt={`${cover.title} — ${project.title}`} address={address} priority width={1520} height={900} />
+          <figure className="mt-10 md:mt-14">
+            <ScrollScale>
+              <BrowserFrame src={cover.src} alt={`${cover.title} — ${project.title}`} address={address} priority width={1520} height={900} />
+            </ScrollScale>
             <figcaption className="mt-4 max-w-3xl text-sm leading-7 text-muted">
               <span className="font-heading font-semibold text-foreground">{cover.title}.</span> {cover.caption}
             </figcaption>
-          </FadeIn>
+          </figure>
         )}
 
         <div className="mt-16 grid grid-cols-1 gap-10 md:mt-24 md:grid-cols-2 md:gap-16">
