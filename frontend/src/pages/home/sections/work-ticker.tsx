@@ -14,6 +14,7 @@ function TickerGroup({ hidden }: { hidden?: boolean }) {
           <RouteLink
             href={`${ROUTES.works}/${project.id}`}
             tabIndex={hidden ? -1 : undefined}
+            data-cursor="شاهد"
             className="group flex items-baseline gap-3 px-8 py-5 transition-colors hover:text-brand-ink"
           >
             <span className="font-heading text-2xl font-bold text-foreground group-hover:text-inherit md:text-3xl">{project.title}</span>

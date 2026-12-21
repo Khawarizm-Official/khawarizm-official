@@ -1,3 +1,4 @@
+export * from "./cursor-chip";
 export * from "./fade-in";
 export * from "./magnetic";
 export * from "./page-transition";
