@@ -1,34 +1,23 @@
 import { ArrowUpLeft } from "lucide-react";
 import { FadeIn } from "@/components/motion";
 import { Container } from "@/components/layout";
-import { BrowserFrame, buttonVariants, RouteLink } from "@/components/ui";
-import { PROJECTS } from "@/constants/home";
+import { buttonVariants, RouteLink } from "@/components/ui";
 import { SERVICES_DETAIL } from "@/constants/services";
-import { SITE } from "@/constants/site";
 import { ROUTES } from "@/router/routes";
 import { cn } from "@/lib/utils";
+import { BuildStage } from "./build-stage";
 
-const primary = PROJECTS.find((project) => project.id === "coffee-wizard");
-const secondary = PROJECTS.find((project) => project.id === "modar-erp");
-
-/** Studio hero: the promise, one CTA, real work as the visual, and the four services at a glance. */
+/** Studio hero: says what we build in one line, then shows it being built (STORY.md §4). */
 function Hero() {
   return (
     <section className="bg-background">
-      <Container className="grid grid-cols-1 items-center gap-14 pb-20 pt-10 md:pt-14 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-20">
-        <FadeIn className="lg:col-span-6" y={20}>
-          <p className="flex items-center gap-3 font-heading text-sm font-semibold text-brand-ink">
-            <span dir="ltr" className="font-mono text-sm font-medium tracking-wider">KHAWARIZM STUDIO</span>
-            <span aria-hidden className="h-px w-10 bg-current opacity-60" />
-            <span>استوديو تقني</span>
-          </p>
-          <h1 className="mt-6 text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.2] font-bold text-balance text-foreground">
-            مواقع وتطبيقات{" "}
-            <span className="underline decoration-brand decoration-[6px] underline-offset-[14px]">بشخصية</span>{" "}
-            تخص مشروعك
+      <Container className="grid grid-cols-1 items-center gap-12 pb-16 pt-10 md:pt-14 lg:grid-cols-12 lg:gap-12 lg:pb-20 lg:pt-16">
+        <FadeIn className="min-w-0 lg:col-span-5" y={20}>
+          <h1 className="text-[clamp(2.25rem,3.8vw,3.5rem)] leading-[1.2] font-bold text-balance text-foreground">
+            بنبني مواقع وتطبيقات وحلول ذكاء اصطناعي
           </h1>
-          <p className="mt-7 max-w-xl text-lg leading-9 text-muted md:text-xl md:leading-10">
-            {SITE.pitch}
+          <p className="mt-7 max-w-lg text-lg leading-9 text-muted md:text-xl md:leading-10">
+            من الفكرة لحد الإطلاق: بنصمّم ونبرمج ونضيف الذكاء الاصطناعي لمشروعك، وكل مشروع بهوية تخصّه.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <RouteLink href={ROUTES.contact} className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}>
@@ -41,25 +30,8 @@ function Hero() {
           </div>
         </FadeIn>
 
-        <FadeIn className="relative mb-12 lg:col-span-6 lg:mb-10" y={24} delay={0.1}>
-          <span aria-hidden className="absolute -right-4 -top-4 hidden size-28 rounded-control bg-brand md:block" />
-          {primary?.gallery[0] && (
-            <BrowserFrame
-              priority
-              src={primary.gallery[0]}
-              alt={`لقطة من موقع ${primary.title}`}
-              address="coffee-wizard-one.vercel.app"
-              className="relative"
-            />
-          )}
-          {secondary?.gallery[0] && (
-            <BrowserFrame
-              src={secondary.gallery[0]}
-              alt={`لقطة من نظام ${secondary.title}`}
-              address="modar-erp.vercel.app"
-              className="absolute -bottom-10 right-4 w-[56%] md:-bottom-12"
-            />
-          )}
+        <FadeIn className="min-w-0 lg:col-span-7" y={24} delay={0.1}>
+          <BuildStage />
         </FadeIn>
       </Container>
 
