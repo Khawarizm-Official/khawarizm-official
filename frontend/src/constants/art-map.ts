@@ -23,6 +23,20 @@ export const SERVICE_POINT_ART: Record<string, ArtName[]> = {
 /** The three steps of "what happens after you contact us", in order. */
 export const STEP_ART: ArtName[] = ["idea", "plan", "deliver"];
 
+/** Khawarizm Hub: one drawing and one explaining line per opportunity type (keyed by the last segment of its path). */
+export const HUB_ART: Record<string, { art: ArtName; hint: string }> = {
+  grant: { art: "grant", hint: "تمويل أو دعم مالي من جهة مانحة" },
+  competition: { art: "trophy", hint: "مسابقات تنافس فيها بمشروعك أو مهارتك" },
+  course: { art: "learn", hint: "كورسات مجانية تتعلّم منها" },
+  workshop: { art: "workshop", hint: "ورش تدريب عملية قصيرة" },
+  internship: { art: "sprout", hint: "تدريبات تبدأ بيها خبرتك" },
+  job: { art: "briefcase", hint: "وظائف من جهات مختلفة" },
+  volunteering: { art: "heart", hint: "فرص تطوع وخدمة مجتمعية" },
+};
+
+/** The three Hub steps: discover, verify, apply. */
+export const HUB_STEP_ART: ArtName[] = ["eye", "shield", "form"];
+
 export const SOCIAL_ART: Record<string, ArtName> = {
   Instagram: "camera",
   TikTok: "note",

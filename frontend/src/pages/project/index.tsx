@@ -76,16 +76,16 @@ function ProjectPage() {
             ["العميل", project.client, "community", "صاحب المشروع"],
             ["السنة", project.date, "calendar", "سنة التنفيذ"],
           ] as const).map(([label, value, art, hint]) => (
-            <div key={label} className="flex items-center gap-4 rounded-thumbnail border border-border-strong bg-surface/70 p-4">
-              <Hint text={hint} focusable>
-                <Art name={art} size={48} label={label} />
-              </Hint>
-              <div className="min-w-0">
-                <dt className="text-muted">{label}</dt>
-                <dd className="mt-0.5 font-heading text-base font-semibold text-foreground md:text-lg" dir="auto">
-                  {value}
-                </dd>
-              </div>
+            <div key={label} className="rounded-thumbnail border border-border-strong bg-surface p-4 shadow-elevation-1">
+              <dt className="flex items-center gap-3 text-muted">
+                <Hint text={hint} focusable>
+                  <Art name={art} size={44} label={label} />
+                </Hint>
+                {label}
+              </dt>
+              <dd className="mt-3 font-heading text-base font-semibold text-foreground md:text-lg" dir="auto">
+                {value}
+              </dd>
             </div>
           ))}
         </dl>

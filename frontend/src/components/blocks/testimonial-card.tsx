@@ -12,7 +12,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
   const initial = Array.from(item.name.trim())[0] ?? "؟";
 
   return (
-    <figure className="break-inside-avoid rounded-lg border border-border-strong bg-surface p-6">
+    <figure className="break-inside-avoid rounded-lg border border-border-strong bg-surface p-6 shadow-elevation-1 transition-[box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:shadow-elevation-2 motion-reduce:transition-none">
       <Art name="quote" size={40} className="mb-4" />
       <figcaption className="flex items-center gap-3">
         {item.avatar && !imageFailed ? (

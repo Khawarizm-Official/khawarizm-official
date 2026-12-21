@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Ground, Shine } from "./parts";
-import { BLUE_SOFT, CREAM, GOLD, GOLD_LIGHT, INK, NAVY_400, SUCCESS, WHITE } from "./palette";
+import { BLUE, BLUE_SOFT, CREAM, GOLD, GOLD_LIGHT, INK, NAVY_400, SUCCESS, WHITE } from "./palette";
 
 /*
  * Hand-drawn icon set, 64×64 box. House rules (CRAFT.md §1): 1.75px ink line with round joins, two-layer fills
@@ -388,6 +388,68 @@ const ICONS = {
       <Ground rx="14" />
       <path d="M32 6l7 4.500 8.500-.5 3.500 7.800 7 5-2.500 8 2.500 8-7 5-3.500 7.800-8.500-.5L32 58l-7-4.500-8.500.5-3.500-7.800-7-5 2.500-8-2.500-8 7-5 3.500-7.800 8.500.5Z" fill={green} transform="translate(0 -1) scale(.95) translate(1.700 1.700)" />
       <path d="M21 32l8 8 15-17" stroke={WHITE} strokeWidth="4.200" />
+    </>
+  ),
+  trophy: (
+    <>
+      <Ground rx="15" />
+      <path d="M18 8h28v14a14 14 0 0 1-28 0Z" fill={goldH} />
+      <path d="M18 12H8c0 9 4 14 11 15M46 12h10c0 9-4 14-11 15" fill="none" strokeWidth="2.600" />
+      <path d="M32 36v10" strokeWidth="3" />
+      <path d="M22 54h20l-2-8H24Z" fill={navy} />
+      <path d="M24 12v8c0 5 2 8 5 10" stroke={WHITE} strokeOpacity=".8" strokeWidth="2" />
+      <path d="M32 14l2 4 4.500.6-3.300 3.100.8 4.500L32 24l-4 2.200.8-4.500-3.300-3.100 4.500-.6Z" fill={WHITE} stroke="none" />
+    </>
+  ),
+  grant: (
+    <>
+      <Ground rx="18" />
+      <ellipse cx="32" cy="46" rx="20" ry="7.500" fill={gold} />
+      <path d="M12 46v-7c0 4 9 7.500 20 7.500S52 43 52 39v7" fill="none" />
+      <ellipse cx="32" cy="38" rx="20" ry="7.500" fill={goldH} />
+      <path d="M12 38v-7c0 4 9 7.500 20 7.500S52 35 52 31v7" fill="none" />
+      <ellipse cx="32" cy="30" rx="20" ry="7.500" fill={goldH} />
+      <path d="M12 30v-7c0 4 9 7.500 20 7.500S52 27 52 23v7" fill="none" />
+      <ellipse cx="32" cy="22" rx="20" ry="7.500" fill={GOLD_LIGHT} />
+      <path d="M32 17v10M28.500 19.500c0-2 7-2 7 0s-7 2-7 4.500 7 2 7 0" strokeWidth="1.500" />
+    </>
+  ),
+  workshop: (
+    <>
+      <Ground rx="19" />
+      <rect x="6" y="9" width="52" height="34" rx="5" fill={paper} />
+      <path d="M12 36l9-10 7 6 8-12 10 14" stroke={BLUE} strokeWidth="2.200" />
+      <circle cx="46" cy="19" r="3.500" fill={gold} />
+      <path d="M20 43l-5 15M44 43l5 15M32 43v15" strokeWidth="2.400" />
+      <rect x="3" y="6" width="58" height="5" rx="2.500" fill={navy} />
+    </>
+  ),
+  sprout: (
+    <>
+      <Ground rx="14" />
+      <path d="M32 50V30" strokeWidth="2.600" />
+      <path d="M32 34c-1-9-8-14-18-13 0 9 6 15 18 13Z" fill={green} />
+      <path d="M32 28c1-9 8-14 18-13 0 9-6 15-18 13Z" fill={goldH} />
+      <path d="M19 48h26l-3 10H22Z" fill={gold} />
+      <rect x="17" y="44" width="30" height="6" rx="3" fill={goldH} />
+      <path d="M20 26c3 0 6 2 8 5" stroke={WHITE} strokeOpacity=".8" strokeWidth="1.500" />
+    </>
+  ),
+  briefcase: (
+    <>
+      <Ground rx="19" />
+      <path d="M24 17v-4a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v4" fill="none" strokeWidth="2.400" />
+      <rect x="5" y="17" width="54" height="36" rx="7" fill={navy} />
+      <path d="M5 33h54" stroke={NAVY_400} strokeWidth="1.600" />
+      <rect x="26" y="29" width="12" height="10" rx="3" fill={goldH} />
+      <Shine d="M10 22h40" />
+    </>
+  ),
+  heart: (
+    <>
+      <Ground rx="17" />
+      <path d="M32 54C14 41 7 31 7 21c0-7 5-12 12-12 5 0 10 3 13 8 3-5 8-8 13-8 7 0 12 5 12 12 0 10-7 20-25 33Z" fill={goldH} />
+      <path d="M14 20c0-3 2-6 6-6" stroke={WHITE} strokeOpacity=".85" strokeWidth="2.400" />
     </>
   ),
 } satisfies Record<string, ReactNode>;
