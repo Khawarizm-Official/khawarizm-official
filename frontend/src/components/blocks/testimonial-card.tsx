@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Art } from "@/components/art";
 import type { Testimonial } from "@/types";
 
 const MAX_QUOTE = 260;
@@ -12,6 +13,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
 
   return (
     <figure className="break-inside-avoid rounded-lg border border-border-strong bg-surface p-6">
+      <Art name="quote" size={40} className="mb-4" />
       <figcaption className="flex items-center gap-3">
         {item.avatar && !imageFailed ? (
           <img
@@ -44,7 +46,10 @@ function TestimonialCard({ item }: { item: Testimonial }) {
       <div className="mt-5 border-t border-border pt-4 text-sm">
         {item.source.kind === "youtube" ? (
           <p className="flex flex-wrap items-center justify-between gap-2 text-muted">
-            <span>الأصل: تعليق على يوتيوب</span>
+            <span className="flex items-center gap-2.5">
+              <Art name="play" size={30} />
+              الأصل: تعليق على يوتيوب
+            </span>
             <a href={item.source.url} target="_blank" rel="noopener noreferrer" className="font-heading font-semibold text-link underline underline-offset-4 hover:text-link-hover">
               شوف التعليق
             </a>
@@ -52,7 +57,10 @@ function TestimonialCard({ item }: { item: Testimonial }) {
         ) : (
           <>
             <p className="flex flex-wrap items-center justify-between gap-2 text-muted">
-              <span>الأصل: {item.source.label}</span>
+              <span className="flex items-center gap-2.5">
+                <Art name="form" size={30} />
+                الأصل: {item.source.label}
+              </span>
               <button
                 type="button"
                 aria-expanded={proofOpen}

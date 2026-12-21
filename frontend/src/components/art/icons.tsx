@@ -363,6 +363,33 @@ const ICONS = {
       <Shine d="M14 20L32 12" />
     </>
   ),
+  quote: (
+    <>
+      <Ground rx="19" />
+      <rect x="5" y="7" width="54" height="44" rx="11" fill={navy} />
+      <path d="M22 51l-2 9 11-9Z" fill={INK} />
+      <path d="M13 38c0-9 4-14 11-16.500l2 3.200C22 26 20.500 28.500 20.300 31.500H27V41H13ZM33 38c0-9 4-14 11-16.500l2 3.200C42 26 40.500 28.500 40.300 31.500H47V41H33Z" fill={goldH} stroke="none" />
+    </>
+  ),
+  form: (
+    <>
+      <Ground rx="17" />
+      <path d="M14 5h26l12 12v37a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5Z" fill={paper} />
+      <path d="M40 5v12h12" fill={BLUE_SOFT} />
+      <rect x="16" y="24" width="20" height="3" rx="1.500" fill={INK} stroke="none" />
+      <rect x="16" y="31" width="26" height="2.600" rx="1.300" fill={NAVY_400} stroke="none" />
+      <rect x="16" y="37" width="16" height="2.600" rx="1.300" fill={NAVY_400} stroke="none" />
+      <circle cx="43" cy="48" r="9" fill={green} />
+      <path d="M38.500 48l3.200 3.200 6-7" stroke={WHITE} strokeWidth="2.400" />
+    </>
+  ),
+  check: (
+    <>
+      <Ground rx="14" />
+      <path d="M32 6l7 4.500 8.500-.5 3.500 7.800 7 5-2.500 8 2.500 8-7 5-3.500 7.800-8.500-.5L32 58l-7-4.500-8.500.5-3.500-7.800-7-5 2.500-8-2.500-8 7-5 3.500-7.800 8.500.5Z" fill={green} transform="translate(0 -1) scale(.95) translate(1.700 1.700)" />
+      <path d="M21 32l8 8 15-17" stroke={WHITE} strokeWidth="4.200" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type ArtName = keyof typeof ICONS;
