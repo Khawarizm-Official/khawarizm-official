@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { Container } from "@/components/layout";
-import { fadeUpItem, staggerContainer } from "@/components/motion";
+import { fadeUpItem, RevealHeading, staggerContainer } from "@/components/motion";
 
 type PageHeroProps = {
   title: string;
@@ -23,9 +23,9 @@ function PageHero({ title, lead, eyebrow }: PageHeroProps) {
                 {eyebrow}
               </motion.p>
             )}
-            <motion.h1 variants={fadeUpItem} className="text-[length:var(--text-title)] leading-[1.2] font-bold text-balance text-foreground">
+            <RevealHeading className="text-[length:var(--text-title)] leading-[1.2] font-bold text-balance text-foreground">
               {title}
-            </motion.h1>
+            </RevealHeading>
           </div>
           {lead && (
             <motion.p variants={fadeUpItem} className="text-lg leading-9 text-muted md:col-span-4">

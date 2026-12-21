@@ -1,5 +1,5 @@
 import { ArrowUpLeft } from "lucide-react";
-import { FadeIn } from "@/components/motion";
+import { FadeIn, Magnetic } from "@/components/motion";
 import { Container } from "@/components/layout";
 import { buttonVariants, RouteLink } from "@/components/ui";
 import { SERVICES_DETAIL } from "@/constants/services";
@@ -20,10 +20,12 @@ function Hero() {
             من الفكرة لحد الإطلاق: بنصمّم ونبرمج ونضيف الذكاء الاصطناعي لمشروعك، وكل مشروع بهوية تخصّه.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <RouteLink href={ROUTES.contact} className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}>
-              ابدأ مشروعك
-              <ArrowUpLeft aria-hidden className="size-5" />
-            </RouteLink>
+            <Magnetic className="w-full sm:w-auto">
+              <RouteLink href={ROUTES.contact} className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}>
+                ابدأ مشروعك
+                <ArrowUpLeft aria-hidden className="size-5" />
+              </RouteLink>
+            </Magnetic>
             <RouteLink href={ROUTES.works} className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "w-full sm:w-auto")}>
               شاهد أعمالنا
             </RouteLink>
