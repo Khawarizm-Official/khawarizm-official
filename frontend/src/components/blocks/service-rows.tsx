@@ -1,5 +1,6 @@
 import { FadeIn } from "@/components/motion";
 import { SERVICES_DETAIL } from "@/constants/services";
+import { ServiceVignette } from "./service-vignette";
 
 /** The services as numbered rows (title left, promise + scope right). Shared by Home and /services; each row is an anchor (`#web`, `#apps` …). */
 function ServiceRows() {
@@ -14,6 +15,7 @@ function ServiceRows() {
             <h3 className="mt-3 font-heading text-3xl font-bold text-foreground" dir="auto">
               {service.title}
             </h3>
+            <ServiceVignette id={service.id} className="mt-6 max-w-sm" />
           </div>
           <FadeIn className="md:col-span-8" y={16}>
             <p className="font-heading text-xl leading-9 font-semibold text-foreground md:text-2xl">{service.heading}</p>
