@@ -1,5 +1,6 @@
 import type { PropsWithChildren } from "react";
 import { motion } from "motion/react";
+import { DURATION, EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 type FadeInProps = PropsWithChildren<{
@@ -16,7 +17,7 @@ export function FadeIn({
   className,
   y = 0,
   delay = 0,
-  duration = 0.5,
+  duration = DURATION.slow + 0.12,
 }: FadeInProps) {
   return (
     <motion.div
@@ -24,7 +25,7 @@ export function FadeIn({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-64px" }}
-      transition={{ duration, delay, ease: "easeOut" }}
+      transition={{ duration, delay, ease: EASE_OUT }}
     >
       {children}
     </motion.div>
