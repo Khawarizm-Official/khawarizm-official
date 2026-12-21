@@ -29,7 +29,7 @@ function Process() {
         const q = gsap.utils.selector(root);
         const line = q('[data-p="line"]');
         const nodes = q('[data-p="node"]');
-        const steps = q('[data-p="step"]');
+        const steps = q('[data-p="step"] h3');
         const wide = window.matchMedia("(min-width: 768px)").matches;
 
         gsap.set(nodes, { backgroundColor: "#172B5A", color: "#FFFFFF" });

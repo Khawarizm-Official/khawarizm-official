@@ -1,7 +1,11 @@
+import { lazy, Suspense } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useLocation, useOutlet } from "react-router";
 import { Footer, Header, WhatsAppFab } from "@/components/layout";
-import { CursorChip, pageTransitionProps } from "@/components/motion";
+import { pageTransitionProps } from "@/components/motion/variants";
+
+/** Pointer-only polish: loaded after the page, so GSAP stays out of the entry bundle. */
+const CursorChip = lazy(() => import("@/components/motion/cursor-chip").then((m) => ({ default: m.CursorChip })));
 
 /** App-wide wrapper every route renders into. Hosts the shared shell (header/footer) and animates between routes. */
 function RootLayout() {
@@ -33,7 +37,9 @@ function RootLayout() {
         </main>
         <Footer />
         <WhatsAppFab />
-        <CursorChip />
+        <Suspense fallback={null}>
+          <CursorChip />
+        </Suspense>
       </div>
     </MotionConfig>
   );
