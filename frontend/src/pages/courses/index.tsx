@@ -19,6 +19,7 @@ function CoursesPage() {
       />
 
       <PageHero
+        art={["learn", "play", "arabic"]}
         eyebrow="الكورسات"
         title="بنعلّم البرمجة بالعربي"
         lead="دروس مجانية على يوتيوب، خطوة بخطوة، ومعاها مجتمع بيسندك وإنت بتتعلّم."

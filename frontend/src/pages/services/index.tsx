@@ -20,6 +20,7 @@ function ServicesPage() {
         ]}
       />
       <PageHero
+        art={["automation", "ai-chat", "code"]}
         eyebrow="الخدمات"
         title="بنبني اللي مشروعك محتاجه"
         lead="مواقع وتطبيقات وحلول ذكاء اصطناعي وأتمتة، بخطوات واضحة من الفكرة للإطلاق."
