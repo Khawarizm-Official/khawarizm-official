@@ -2,6 +2,8 @@ import { ArrowUpLeft } from "lucide-react";
 import { FadeIn, Magnetic } from "@/components/motion";
 import { Container } from "@/components/layout";
 import { buttonVariants, RouteLink } from "@/components/ui";
+import { Art, Hint } from "@/components/art";
+import { SERVICE_ART } from "@/constants/art-map";
 import { SERVICES_DETAIL } from "@/constants/services";
 import { ROUTES } from "@/router/routes";
 import { cn } from "@/lib/utils";
@@ -40,15 +42,15 @@ function Hero() {
       <Container>
         <nav aria-label="خدماتنا" className="border-t border-border-strong">
           <ul className="grid grid-cols-2 lg:grid-cols-4">
-            {SERVICES_DETAIL.map((service, index) => (
+            {SERVICES_DETAIL.map((service) => (
               <li key={service.id} className="border-b border-border md:border-b-0 [&:nth-child(odd)]:border-e lg:border-e lg:[&:nth-child(4n)]:border-e-0">
                 <RouteLink
                   href={`${ROUTES.services}#${service.id}`}
                   className="group flex min-h-24 flex-col justify-between gap-6 p-5 transition-colors hover:bg-sand md:p-6"
                 >
-                  <span dir="ltr" className="font-mono text-xs font-medium tracking-wider text-brand-ink">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                  <Hint text={SERVICE_ART[service.id].hint} decorative className="self-start">
+                    <Art name={SERVICE_ART[service.id].art} size={60} className="transition-transform duration-200 group-hover:-translate-y-1 group-hover:scale-105 motion-reduce:transform-none" />
+                  </Hint>
                   <span className="flex items-center justify-between gap-2 font-heading text-base font-bold text-foreground sm:text-lg md:text-xl">
                     <span className="min-w-0">{service.title}</span>
                     <ArrowUpLeft aria-hidden className="size-5 shrink-0 opacity-40 transition group-hover:opacity-100" />
