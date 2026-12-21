@@ -244,6 +244,7 @@ export const COURSES: Course[] = [
       "كورس مجاني باللغة العربية تبدأ فيه التعرّف على لغة Go وأساسياتها، من المقدمة وأنواع البيانات والمتغيرات إلى عرض البيانات وإسناد القيم. الدروس بتتنشر تدريجيًا، والقائمة بتتحدّث مع كل درس جديد.",
     youtubeUrl: "https://youtube.com/playlist?list=PLbSL3giyvFyc",
     communityUrl: "https://chat.whatsapp.com/IwVUD18l7wTKwBPh6sZ0LG?s=cl&p=a&iam=2",
+    facts: ["free", "arabic", "youtube"],
   },
 ];
 

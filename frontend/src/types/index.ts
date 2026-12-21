@@ -36,7 +36,11 @@ export type Course = {
   description: string;
   youtubeUrl?: string;
   communityUrl?: string;
+  /** Facts the description already states, shown as badges. Only list what is true for this course. */
+  facts?: CourseFact[];
 };
+
+export type CourseFact = "free" | "arabic" | "youtube";
 
 export type ServiceDetail = {
   /** Anchor id, e.g. `/services#web`. */
