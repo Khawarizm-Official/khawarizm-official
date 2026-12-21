@@ -10,7 +10,7 @@ function Hub() {
   return (
     <Section id="hub" tone="navy" className="scroll-mt-24" containerClassName="py-20 md:py-28">
       <div className="grid gap-10 md:grid-cols-12 md:items-end">
-        <SectionHeading className="md:col-span-7" tone="dark" index="06" eyebrow={HUB.name} title="وكمان عندنا خوارزم هاب" />
+        <SectionHeading className="md:col-span-7" tone="dark" index="07" eyebrow={HUB.name} title="وكمان عندنا خوارزم هاب" />
         <p className="text-lg leading-9 text-navy-muted md:col-span-5">{HUB.description}</p>
       </div>
 
