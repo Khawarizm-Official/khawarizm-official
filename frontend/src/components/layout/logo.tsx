@@ -3,14 +3,15 @@ import { cn } from "@/lib/utils";
 import { ROUTES } from "@/router/routes";
 import { SITE } from "@/constants/site";
 
-/** Brand emblem from the final Khawarizm logo asset (square, 1300×1300). */
-export function Logo({ className }: { className?: string }) {
+/** Brand emblem (square SVG) + wordmark. Navy on cream by default; pass `tone="dark"` on navy bands. */
+export function Logo({ className, tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
   return (
     <Link
       to={ROUTES.home}
       aria-label={`${SITE.name} — الرئيسية`}
       className={cn(
-        "inline-flex items-center gap-3 font-heading text-xl font-bold md:text-2xl",
+        "inline-flex min-h-11 items-center gap-3 font-heading text-2xl font-bold",
+        tone === "dark" ? "text-navy-foreground" : "text-foreground",
         className,
       )}
     >
@@ -18,11 +19,9 @@ export function Logo({ className }: { className?: string }) {
         src="/assets/brand/logo.svg"
         alt=""
         aria-hidden="true"
-        className="size-10 rounded-control object-contain md:size-12"
+        className="size-10 rounded-control object-contain md:size-11"
       />
-      <span className="font-heading text-xl font-bold text-brand md:text-2xl">
-        {SITE.name}
-      </span>
+      <span>{SITE.name}</span>
     </Link>
   );
 }

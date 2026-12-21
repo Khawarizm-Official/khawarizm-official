@@ -5,11 +5,12 @@ import { TEAM } from "@/constants/about";
 export function AboutTeam() {
   return (
     <Section tone="navy" containerClassName="py-16 md:py-24">
-      <div className="mx-auto max-w-5xl">
+      <div>
         <SectionHeading
           tone="dark"
+          index="04"
           eyebrow="فريقنا"
-          title="الأشخاص وراء خوارزم"
+          title="الناس اللي بتبني"
         />
         <StaggerGrid className="mt-10 gap-6 md:grid-cols-3">
           {TEAM.map((member) => (

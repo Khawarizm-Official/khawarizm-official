@@ -1,28 +1,24 @@
 import { SEO } from "@/seo";
 import { ROUTES } from "@/router/routes";
-import { About } from "./sections/about";
-import { CommunityReviews } from "./sections/community-reviews";
 import { Courses } from "./sections/courses";
 import { Cta } from "./sections/cta";
 import { Hero } from "./sections/hero";
+import { Hub } from "./sections/hub";
 import { Services } from "./sections/services";
-import { Stats } from "./sections/stats";
 import { Testimonials } from "./sections/testimonials";
 import { Works } from "./sections/works";
 
-/** Home: hero → about → stats → services/works/courses → course testimonials → community reviews → CTA. */
+/** Home, in the order set in STRATEGY.md §2: studio → works → courses → services in detail → opinions → Khawarizm Hub → CTA. */
 function HomePage() {
   return (
     <>
       <SEO canonical={ROUTES.home} />
       <Hero />
-      <About />
-      <Stats />
-      <Services />
       <Works />
       <Courses />
+      <Services />
       <Testimonials />
-      <CommunityReviews />
+      <Hub />
       <Cta />
     </>
   );

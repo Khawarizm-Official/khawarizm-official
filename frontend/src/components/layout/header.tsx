@@ -1,28 +1,22 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, X, ArrowUpLeft } from "lucide-react";
+import { ArrowUpLeft, Menu, X } from "lucide-react";
 import { buttonVariants, RouteLink } from "@/components/ui";
-import { NAV_ITEMS } from "@/constants/site";
+import { HUB, NAV_ITEMS } from "@/constants/site";
 import { ROUTES } from "@/router/routes";
 import { cn } from "@/lib/utils";
 import { Container } from "./container";
 import { Logo } from "./logo";
 
 const linkClass =
-  "relative whitespace-nowrap rounded-lg px-2.5 py-2 font-heading text-sm font-semibold text-white/75 transition-colors after:absolute after:bottom-1 after:right-2.5 after:h-0.5 after:w-0 after:rounded-full after:bg-brand after:transition-all after:duration-300 hover:bg-white/8 hover:text-brand hover:after:w-[calc(100%-1.25rem)]";
+  "relative whitespace-nowrap px-3 py-2 font-heading text-[15px] font-semibold text-foreground/70 transition-colors hover:text-foreground after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:origin-right after:scale-x-0 after:bg-brand after:transition-transform after:duration-200 hover:after:scale-x-100";
 
 function Header() {
   const [open, setOpen] = useState(false);
   const { pathname, hash } = useLocation();
 
-  const isActive = (href: string) => {
-    if (href.startsWith("/#")) {
-      const sectionRoute = "/" + href.slice(2);
-      return (pathname === "/" && hash === href.slice(1)) || pathname === sectionRoute;
-    }
-    return pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
-  };
+  const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
 
   // Close the mobile menu on navigation (adjusting state during render, not in an effect).
   const locationKey = pathname + hash;
@@ -37,31 +31,26 @@ function Header() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
-    window.addEventListener("keydown", onKey);
-
-    /** Lock page scroll behind the open menu, and release it if the window grows past the menu breakpoint. */
+    const closeOnDesktop = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => closeOnDesktop.matches && setOpen(false);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const wide = window.matchMedia("(min-width: 1024px)");
-    const onWide = (event: MediaQueryListEvent) => {
-      if (event.matches) setOpen(false);
-    };
-    wide.addEventListener("change", onWide);
-
+    window.addEventListener("keydown", onKey);
+    closeOnDesktop.addEventListener("change", onChange);
     return () => {
-      window.removeEventListener("keydown", onKey);
-      wide.removeEventListener("change", onWide);
       document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKey);
+      closeOnDesktop.removeEventListener("change", onChange);
     };
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-navy/95 text-navy-foreground shadow-lg shadow-navy/10 backdrop-blur-xl">
-      <Container className="flex h-[72px] items-center justify-between gap-3 md:h-20 md:gap-5">
-        <Logo className="shrink-0 text-white" />
+    <header className="sticky top-0 z-50 border-b border-border bg-background/92 text-foreground backdrop-blur-md">
+      <Container className="flex h-[68px] items-center justify-between gap-4 md:h-20">
+        <Logo className="shrink-0" />
 
         <nav aria-label="التنقل الرئيسي" className="hidden min-w-0 flex-1 justify-center lg:flex">
-          <ul className="flex items-center gap-0.5 xl:gap-1">
+          <ul className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
               const active = isActive(item.href);
               return (
@@ -69,28 +58,35 @@ function Header() {
                   <RouteLink
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={cn(
-                      linkClass,
-                      active && "bg-brand/12 text-brand after:w-[calc(100%-1.25rem)]",
-                    )}
+                    className={cn(linkClass, active && "text-foreground after:scale-x-100")}
                   >
                     {item.label}
                   </RouteLink>
                 </li>
               );
             })}
+            <li>
+              {HUB.url ? (
+                <a href={HUB.url} target="_blank" rel="noopener noreferrer" className={cn(linkClass, "inline-flex items-center gap-1")}>
+                  {HUB.name}
+                  <ArrowUpLeft aria-hidden className="size-3.5" />
+                </a>
+              ) : (
+                <span className="inline-flex items-center gap-2 px-3 py-2 font-heading text-[15px] font-semibold text-foreground/45">
+                  {HUB.name}
+                  <span className="rounded-pill border border-border px-2 text-xs font-medium">قريبًا</span>
+                </span>
+              )}
+            </li>
           </ul>
         </nav>
 
         <RouteLink
           href={ROUTES.contact}
-          className={cn(
-            buttonVariants({ variant: "light", size: "lg" }),
-            "hidden shrink-0 items-center gap-2 lg:inline-flex",
-          )}
+          className={cn(buttonVariants({ variant: "primary", size: "md" }), "hidden shrink-0 lg:inline-flex")}
         >
           ابدأ مشروعك
-          <ArrowUpLeft className="size-4" />
+          <ArrowUpLeft aria-hidden className="size-4" />
         </RouteLink>
 
         <button
@@ -99,7 +95,7 @@ function Header() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((value) => !value)}
-          className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-brand/60 hover:text-brand lg:hidden"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-control border border-foreground/30 text-foreground transition hover:bg-foreground hover:text-background lg:hidden"
         >
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
@@ -113,11 +109,11 @@ function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="overflow-hidden border-t border-white/10 bg-navy lg:hidden"
+            className="overflow-hidden border-t border-border bg-background lg:hidden"
           >
-            <Container className="py-3">
+            <Container className="pb-6 pt-2">
               <nav aria-label="التنقل على الهاتف">
-                <ul className="grid grid-cols-2 gap-2">
+                <ul className="divide-y divide-border">
                   {NAV_ITEMS.map((item) => {
                     const active = isActive(item.href);
                     return (
@@ -127,29 +123,38 @@ function Header() {
                           onClick={() => setOpen(false)}
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "block rounded-control border px-4 py-2.5 font-heading text-sm font-semibold transition",
-                            active
-                              ? "border-brand/55 bg-brand/12 text-brand"
-                              : "border-white/10 bg-white/[0.035] text-white/85 hover:border-brand/50 hover:text-brand",
+                            "flex min-h-14 items-center justify-between font-heading text-2xl font-bold",
+                            active ? "text-brand-ink" : "text-foreground",
                           )}
                         >
                           {item.label}
+                          <ArrowUpLeft aria-hidden className="size-5 opacity-50" />
                         </RouteLink>
                       </li>
                     );
                   })}
+                  <li>
+                    {HUB.url ? (
+                      <a href={HUB.url} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-between font-heading text-2xl font-bold text-foreground">
+                        {HUB.name}
+                        <ArrowUpLeft aria-hidden className="size-5 opacity-50" />
+                      </a>
+                    ) : (
+                      <span className="flex min-h-14 items-center gap-3 font-heading text-2xl font-bold text-foreground/45">
+                        {HUB.name}
+                        <span className="rounded-pill border border-border px-2.5 text-sm font-medium">قريبًا</span>
+                      </span>
+                    )}
+                  </li>
                 </ul>
               </nav>
               <RouteLink
                 href={ROUTES.contact}
                 onClick={() => setOpen(false)}
-                className={cn(
-                  buttonVariants({ variant: "primary", size: "lg" }),
-                  "mt-3 flex w-full items-center justify-center gap-2",
-                )}
+                className={cn(buttonVariants({ variant: "primary", size: "lg" }), "mt-4 flex w-full")}
               >
                 ابدأ مشروعك
-                <ArrowUpLeft className="size-4" />
+                <ArrowUpLeft aria-hidden className="size-4" />
               </RouteLink>
             </Container>
           </motion.div>
@@ -163,7 +168,7 @@ function Header() {
           tabIndex={-1}
           aria-hidden="true"
           onClick={() => setOpen(false)}
-          className="absolute inset-x-0 top-full -z-10 h-screen cursor-default bg-navy/60 lg:hidden"
+          className="absolute inset-x-0 top-full -z-10 h-screen cursor-default bg-navy/50 lg:hidden"
         />
       )}
     </header>

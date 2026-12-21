@@ -1,54 +1,43 @@
-import { CourseCard, Section, SectionAction, StaggerGrid, StaggerItem } from "@/components/blocks";
-import { SectionHeading } from "@/components/ui";
-import { COURSES } from "@/constants/home";
+import { CourseRows, Section } from "@/components/blocks";
+import { buttonVariants, SectionHeading } from "@/components/ui";
+import { WHATSAPP_LINKS } from "@/constants/contact";
+import { cn } from "@/lib/utils";
 import { ROUTES } from "@/router/routes";
-import { useYoutubePlaylistCount } from "@/hooks/use-youtube-playlist-count";
+import { RouteLink } from "@/components/ui";
 
+/** 03 — Courses: every course, in full. The count comes live from YouTube. */
 function Courses() {
-  const { count, error } = useYoutubePlaylistCount();
+  const channel = WHATSAPP_LINKS[0];
 
   return (
-    <Section
-      id="courses"
-      tone="navy"
-      className="scroll-mt-24"
-      containerClassName="pt-16 pb-16 md:pt-24 md:pb-24"
-    >
-      <SectionHeading
-        tone="dark"
-        align="center"
-        eyebrow="الدورات"
-        title="ابدأ رحلتك في البرمجة"
-      />
+    <Section id="courses" tone="background" className="scroll-mt-24" containerClassName="py-20 md:py-28">
+      <div className="grid gap-8 md:grid-cols-12 md:items-end">
+        <SectionHeading
+          className="md:col-span-7"
+          index="03"
+          eyebrow="الكورسات"
+          title="بنعلّم البرمجة بالعربي، خطوة بخطوة"
+        />
+        <p className="text-lg leading-9 text-muted md:col-span-5">
+          كورسات مجانية على يوتيوب، ومعاها مجتمع بيسندك وإنت بتتعلّم.
+        </p>
+      </div>
 
-      <StaggerGrid
-        tag="ol"
-        className="mt-10 grid-cols-1 gap-7 md:mt-14"
-      >
-        {COURSES.map((course, i) => (
-          <StaggerItem key={course.title} className="w-full min-w-0">
-            <CourseCard
-              className="w-full"
-              index={i + 1}
-              level={course.level}
-              duration={count !== null ? `${count} فيديو منشور` : error ? "تعذّر تحديث العدد حاليًا" : "جارٍ تحديث عدد الفيديوهات"}
-              title={course.title}
-              body={course.description}
-              href={course.youtubeUrl ?? "/"}
-              youtubeUrl={course.youtubeUrl}
-              communityUrl={course.communityUrl}
-            />
-          </StaggerItem>
-        ))}
-      </StaggerGrid>
+      <div className="mt-12 md:mt-16">
+        <CourseRows />
+      </div>
 
-      <SectionAction
-        href={ROUTES.courses}
-        variant="light"
-        rowClassName="mt-10 md:mt-12"
-      >
-        اضغط لرؤية باقي الدورات
-      </SectionAction>
+      <div className="mt-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <p className="text-lg leading-8 text-foreground">كورسات جديدة بتتجهّز، وبنعلن عنها أول بأول في قناة خوارزم.</p>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <a href={channel.href} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "secondary" }), "w-full sm:w-auto")}>
+            تابع القناة على واتساب
+          </a>
+          <RouteLink href={ROUTES.courses} className={cn(buttonVariants({ variant: "ghost" }), "w-full sm:w-auto")}>
+            صفحة الكورسات
+          </RouteLink>
+        </div>
+      </div>
     </Section>
   );
 }

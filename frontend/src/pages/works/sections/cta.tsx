@@ -1,17 +1,16 @@
 import { CtaBand, Section } from "@/components/blocks";
+import { WHATSAPP_LINKS } from "@/constants/contact";
 import { ROUTES } from "@/router/routes";
 
-/** Gold CTA band closing the works page — the shared `CtaBand` recipe
- * on a cream tail section (same tail as services/about). */
+/** Gold CTA closing the works page. */
 function WorksCta() {
   return (
-    <Section tone="background" containerClassName="pb-16 md:pb-24">
+    <Section tone="background" containerClassName="py-16 md:py-24">
       <CtaBand
-        title="جاهز تبدأ مشروعك؟"
-        description="تواصل معنا اليوم، وسنساعدك في تحويل فكرتك إلى مشروع حقيقي."
-        cta={{ href: ROUTES.contact, label: "تواصل معنا" }}
-        media={<img src="/assets/shared/cta-illustration.svg" alt="" className="mx-auto w-full max-w-110 object-contain" />}
-        className="md:gap-16 md:py-20"
+        title="مشروعك الجاي ممكن يبقى هنا"
+        description="احكيلنا الفكرة، وهنرد عليك بالخطوة الأنسب."
+        cta={{ href: ROUTES.contact, label: "ابدأ مشروعك" }}
+        secondary={{ href: WHATSAPP_LINKS[2].href, label: "كلمنا على واتساب", external: true }}
       />
     </Section>
   );

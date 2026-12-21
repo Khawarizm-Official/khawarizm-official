@@ -1,14 +1,9 @@
-import type { LucideIcon } from "lucide-react";
-
 export type NavItem = { label: string; href: string };
 
-export type Service = {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-};
-
 export type ProjectKind = "website" | "app" | "other";
+
+/** One real screen of a project: what it shows, in plain words. */
+export type ProjectScreen = { src: string; title: string; caption: string };
 
 export type Project = {
   id: string;
@@ -22,7 +17,14 @@ export type Project = {
   note: string;
   liveUrl: string;
   image?: string;
+  /** Real screens with a caption each; the first one is the cover. */
+  screens: ProjectScreen[];
+  /** Derived from `screens`: image paths only (cover = first). */
   gallery: string[];
+  /** What the product does, taken from its screens. */
+  features: string[];
+  technologies: string[];
+  sourceUrl?: string;
   /** Tailwind gradient classes provide a branded mat behind each real project image. */
   gradient: string;
 };
@@ -36,23 +38,31 @@ export type Course = {
   communityUrl?: string;
 };
 
-export type Testimonial = {
-  quote: string;
-  name: string;
-  role: string;
-  avatar?: string;
-};
-
-export type Stat = { value: string; label: string };
-
 export type ServiceDetail = {
+  /** Anchor id, e.g. `/services#web`. */
+  id: string;
   title: string;
+  /** One-line promise shown as the section heading. */
   heading: string;
   body: string;
-  icon: LucideIcon;
-  /** Bullets behind the expand toggle (`الدورات التعليمية` page rows). */
   points: string[];
 };
 
 /** Hero collage cut-out images (transparent PNGs); an empty/missing path keeps the ghosted placeholder. */
-export type HeroImages = { laptop?: string; portrait?: string };
+
+/** Where an opinion came from — shown on every card so nothing is unattributed. */
+export type TestimonialSource =
+  | { kind: "youtube"; url: string }
+  | { kind: "screenshot"; image: string; label: string };
+
+export type Testimonial = {
+  id: string;
+  quote: string;
+  /** Person's name when it is known. */
+  name: string;
+  /** What we know about them (role, what they took), when the source says it. */
+  role?: string;
+  /** Profile picture URL when one exists; otherwise the card shows an initial. */
+  avatar?: string;
+  source: TestimonialSource;
+};

@@ -20,12 +20,12 @@ function RootLayout() {
           تخطّي إلى المحتوى
         </a>
         <Header />
-        <main id="main-content" tabIndex={-1} className="flex-1 bg-navy outline-none">
+        <main id="main-content" tabIndex={-1} className="flex-1 bg-background outline-none">
           <AnimatePresence mode="wait" initial>
             <motion.div
               key={location.pathname}
               {...pageTransitionProps}
-              className="min-h-full bg-navy"
+              className="min-h-full"
             >
               {outlet}
             </motion.div>
