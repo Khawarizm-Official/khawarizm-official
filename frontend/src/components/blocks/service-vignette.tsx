@@ -48,7 +48,7 @@ function Scene({ label, build, children }: { label: string; build: (s: Selector)
       ref={ref}
       role="img"
       aria-label={label}
-      className="relative aspect-[4/3] w-full overflow-hidden rounded-thumbnail border border-navy-border bg-navy"
+      className="relative aspect-[4/3] w-full overflow-hidden rounded-thumbnail border border-navy-border bg-navy grain shadow-elevation-2"
       style={{ containerType: "inline-size" }}
     >
       {children}

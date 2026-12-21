@@ -1,14 +1,15 @@
+import type { ArtName } from "@/components/art";
 import type {
   Course,
   Project,
   ProjectKind,
 } from "@/types";
 
-const ALL_PROJECT_FILTERS: { id: "all" | ProjectKind; label: string }[] = [
-  { id: "all", label: "الكل" },
-  { id: "website", label: "مواقع" },
-  { id: "app", label: "تطبيقات" },
-  { id: "other", label: "أخرى" },
+const ALL_PROJECT_FILTERS: { id: "all" | ProjectKind; label: string; art: ArtName }[] = [
+  { id: "all", label: "الكل", art: "layers" },
+  { id: "website", label: "مواقع", art: "web" },
+  { id: "app", label: "تطبيقات", art: "app" },
+  { id: "other", label: "أخرى", art: "star" },
 ];
 
 export const KIND_LABELS: Record<ProjectKind, string> = {
