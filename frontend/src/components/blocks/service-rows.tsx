@@ -3,7 +3,7 @@ import { SERVICES_DETAIL } from "@/constants/services";
 import { ServiceVignette } from "./service-vignette";
 
 /** The services as numbered rows (title left, promise + scope right). Shared by Home and /services; each row is an anchor (`#web`, `#apps` …). */
-function ServiceRows() {
+function ServiceRows({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
   return (
     <ol className="border-t border-border-strong">
       {SERVICES_DETAIL.map((service, index) => (
@@ -12,9 +12,9 @@ function ServiceRows() {
             <p className="font-mono text-sm font-medium text-brand-ink" dir="ltr">
               {String(index + 1).padStart(2, "0")}
             </p>
-            <h3 className="mt-3 font-heading text-3xl font-bold text-foreground" dir="auto">
+            <Heading className="mt-3 font-heading text-3xl font-bold text-foreground" dir="auto">
               {service.title}
-            </h3>
+            </Heading>
             <ServiceVignette id={service.id} className="mt-6 max-w-sm" />
           </div>
           <FadeIn className="md:col-span-8" y={16}>

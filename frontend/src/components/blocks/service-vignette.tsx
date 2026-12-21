@@ -210,7 +210,7 @@ function FlowScene() {
             </span>
           ))}
         </div>
-        <span data-v="done" className="absolute bottom-[12%] right-1/2 translate-x-1/2 rounded-full bg-success-bg px-[3cqw] py-[1.2cqw] font-heading text-[length:2.6cqw] font-bold text-success">
+        <span data-v="done" className="absolute bottom-[12%] right-1/2 translate-x-1/2 rounded-full bg-success-bg px-[3cqw] py-[1.2cqw] font-heading text-[length:2.6cqw] font-bold text-foreground">
           اتعمل لوحده
         </span>
       </div>

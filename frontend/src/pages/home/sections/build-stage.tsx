@@ -284,7 +284,7 @@ function BuildStage() {
           {/* shipped badge stays visible when the scene is static */}
           <span
             data-b="badge"
-            className="absolute left-[4%] top-[14%] flex items-center gap-[0.8cqw] rounded-full bg-success-bg px-[1.8cqw] py-[0.7cqw] font-heading text-[length:1.6cqw] font-bold text-success"
+            className="absolute left-[4%] top-[14%] flex items-center gap-[0.8cqw] rounded-full bg-success-bg px-[1.8cqw] py-[0.7cqw] font-heading text-[length:1.6cqw] font-bold text-foreground"
           >
             <i className="size-[1cqw] rounded-full bg-success" />
             تم الإطلاق

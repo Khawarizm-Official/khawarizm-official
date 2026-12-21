@@ -9,7 +9,7 @@ import { ROUTES } from "@/router/routes";
 function ServicesList() {
   return (
     <Section tone="sand" containerClassName="py-16 md:py-24">
-      <ServiceRows />
+      <ServiceRows heading="h2" />
       <div className="mt-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <p className="max-w-xl text-lg leading-8 text-foreground">{SERVICES_MORE}</p>
         <RouteLink href={ROUTES.contact} className={cn(buttonVariants({ size: "lg" }), "w-full md:w-auto")}>

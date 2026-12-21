@@ -19,10 +19,12 @@ type ProjectCardProps = {
   /** `dark` for navy bands, `light` for cream. */
   tone?: "light" | "dark";
   className?: string;
+  /** Heading level; `h2` on pages where the card list directly follows the page title. */
+  heading?: "h2" | "h3";
 };
 
 /** Studio work tile: a real screenshot in a browser frame, then title, type and a one-line description. The whole card links to the case page. */
-function ProjectCard({ project, tone = "dark", className }: ProjectCardProps) {
+function ProjectCard({ project, tone = "dark", className, heading: Heading = "h3" }: ProjectCardProps) {
   const dark = tone === "dark";
   const cover = project.gallery[0] ?? project.image;
   return (
@@ -45,9 +47,9 @@ function ProjectCard({ project, tone = "dark", className }: ProjectCardProps) {
             <p className={cn("font-mono text-xs tracking-wider uppercase", dark ? "text-brand" : "text-brand-ink")} dir="ltr">
               {KIND_LABELS[project.kind] === "موقع" ? "Website" : KIND_LABELS[project.kind] === "تطبيق" ? "App" : "Other"} · {project.date}
             </p>
-            <h3 className={cn("mt-1 font-heading text-2xl font-bold md:text-3xl", dark ? "text-navy-foreground" : "text-foreground")}>
+            <Heading className={cn("mt-1 font-heading text-2xl font-bold md:text-3xl", dark ? "text-navy-foreground" : "text-foreground")}>
               {project.title}
-            </h3>
+            </Heading>
             <p className={cn("mt-2 line-clamp-2 text-base leading-7", dark ? "text-navy-muted" : "text-muted")}>
               {project.description}
             </p>
