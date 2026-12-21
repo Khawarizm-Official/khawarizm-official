@@ -1,5 +1,5 @@
 import { Art } from "@/components/art";
-import { PageTransition } from "@/components/motion";
+import { PageTransition } from "@/components/motion/page-transition";
 import { Container } from "@/components/layout";
 import { buttonVariants, RouteLink } from "@/components/ui";
 import { cn } from "@/lib/utils";

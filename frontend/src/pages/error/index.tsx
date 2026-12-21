@@ -1,6 +1,6 @@
 import { Link, isRouteErrorResponse, useRouteError } from "react-router";
 import { Art, ArtDefs } from "@/components/art";
-import { PageTransition } from "@/components/motion";
+import { PageTransition } from "@/components/motion/page-transition";
 import { Container } from "@/components/layout";
 import { buttonVariants } from "@/components/ui";
 import { isChunkLoadError } from "@/lib/chunk-recovery";
