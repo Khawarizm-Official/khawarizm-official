@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 /* Palette buttons: gold primary (navy label), navy/blue secondary, white surface. */
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-control border border-transparent font-heading text-base leading-6 font-semibold whitespace-nowrap transition-[background-color,color,border-color,transform] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-px disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-control border border-transparent font-heading text-base leading-6 font-semibold whitespace-nowrap transition-[background-color,color,border-color,transform] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {

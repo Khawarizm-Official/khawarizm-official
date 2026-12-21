@@ -25,7 +25,7 @@ function CoursesPage() {
       />
 
       <Section tone="background" containerClassName="py-16 md:py-24">
-        <CourseRows />
+        <CourseRows heading="h2" />
         <p className="mt-10 max-w-2xl text-lg leading-8 text-foreground">
           كورسات جديدة بتتجهّز، وبنعلن عنها أول بأول في قناة خوارزم على واتساب.
         </p>

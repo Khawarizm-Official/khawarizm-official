@@ -6,7 +6,7 @@ import { useYoutubePlaylistCount } from "@/hooks/use-youtube-playlist-count";
 import { cn } from "@/lib/utils";
 
 /** Every course as a numbered row. The video count comes live from YouTube. Shared by Home and /courses. */
-function CourseRows() {
+function CourseRows({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
   const { count, error } = useYoutubePlaylistCount();
   const countLabel = count !== null ? `${count} فيديو منشور` : error ? "الدروس بتتنشر تدريجيًا" : "جارٍ تحديث العدد";
 
@@ -20,7 +20,7 @@ function CourseRows() {
               <span aria-hidden className="h-px w-8 bg-current opacity-60" />
               <span className="font-sans text-sm">{countLabel}</span>
             </p>
-            <h3 className="mt-5 font-heading text-3xl leading-snug font-bold text-balance text-foreground md:text-4xl">{course.title}</h3>
+            <Heading className="mt-5 font-heading text-3xl leading-snug font-bold text-balance text-foreground md:text-4xl">{course.title}</Heading>
             <p className="mt-4 text-base text-muted">{course.level}</p>
           </FadeIn>
           <FadeIn className="md:col-span-7" y={16} delay={0.08}>

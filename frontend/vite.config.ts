@@ -93,6 +93,8 @@ export default defineConfig(async () => ({
           /(http:\/\/)?(localhost|127\.0\.0\.1):\d*/g,
           SITE_URL,
         )
+        // Bundles and styles must stay same-origin, so preview deploys load their own hashed files, not production's.
+        renderedRoute.html = renderedRoute.html.split(`${SITE_URL}/assets/`).join('/assets/')
       },
     }),
   ],

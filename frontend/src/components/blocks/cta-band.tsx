@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { FadeIn } from "@/components/motion";
+import { FadeIn, Magnetic } from "@/components/motion";
 import { buttonVariants, RouteLink } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
@@ -25,9 +25,11 @@ function CtaBand({ title, description, cta, secondary, className }: CtaBandProps
           {description && <p className="mt-4 max-w-xl text-lg leading-9 text-brand-foreground">{description}</p>}
         </div>
         <div className="flex flex-col gap-3 md:col-span-4 md:items-end">
-          <RouteLink href={cta.href} className={cn(buttonVariants({ variant: "dark", size: "lg" }), "w-full md:w-auto")}>
-            {cta.label}
-          </RouteLink>
+          <Magnetic className="w-full md:w-auto">
+            <RouteLink href={cta.href} className={cn(buttonVariants({ variant: "dark", size: "lg" }), "w-full md:w-auto")}>
+              {cta.label}
+            </RouteLink>
+          </Magnetic>
           {secondary && (
             <a
               href={secondary.href}

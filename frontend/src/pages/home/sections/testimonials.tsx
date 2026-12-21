@@ -11,7 +11,7 @@ function Testimonials() {
 
   return (
     <Section id="testimonials" tone="background" className="scroll-mt-24" containerClassName="py-20 md:py-28">
-      <SectionHeading index="05" eyebrow="آراء" title="اللي الناس كتبته عننا" />
+      <SectionHeading index="06" eyebrow="آراء" title="اللي الناس كتبته عننا" />
       <FadeIn y={16}>
         <div className="mt-12 gap-6 md:mt-16 md:columns-2 lg:columns-3 [&>*]:mb-6">
           {items.map((item) => (
