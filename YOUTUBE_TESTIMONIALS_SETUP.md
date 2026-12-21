@@ -19,4 +19,4 @@ Redeploy the production project after adding the environment variable.
 
 Both endpoints use Vercel response caching to reduce YouTube Data API requests.
 
-The homepage testimonials section currently displays a maximum of two YouTube comments. The homepage About section follows the testimonials.
+The homepage opinions section (05) merges up to three live YouTube comments with the transcribed screenshots in `frontend/src/constants/testimonials.ts` (images in `frontend/public/assets/reviews/`). Each card shows its source: a link to the YouTube comment, or the original screenshot on demand. If the API key is missing the section still shows the screenshot opinions.

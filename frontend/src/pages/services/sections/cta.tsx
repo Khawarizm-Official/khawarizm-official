@@ -1,16 +1,16 @@
 import { CtaBand, Section } from "@/components/blocks";
+import { WHATSAPP_LINKS } from "@/constants/contact";
 import { ROUTES } from "@/router/routes";
 
-/** Closing invitation to discuss a learning or digital project. */
+/** Closing invitation to start a project. */
 function ServicesCta() {
   return (
     <Section tone="background" containerClassName="py-16 md:py-24">
       <CtaBand
         title="عندك فكرة نبدأ منها؟"
-        description="احكيلنا عن هدفك أو احتياجك، وخلّينا نحدّد معًا الخطوة المناسبة."
-        cta={{ href: ROUTES.contact, label: "ابدأ التواصل" }}
-        media={<img src="/assets/shared/cta-illustration.svg" alt="" className="mx-auto w-full max-w-110 object-contain" />}
-        className="md:gap-16 md:py-20"
+        description="احكيلنا عن مشروعك، وهنرد عليك بالخطوة الأنسب."
+        cta={{ href: ROUTES.contact, label: "ابدأ مشروعك" }}
+        secondary={{ href: WHATSAPP_LINKS[2].href, label: "كلمنا على واتساب", external: true }}
       />
     </Section>
   );
