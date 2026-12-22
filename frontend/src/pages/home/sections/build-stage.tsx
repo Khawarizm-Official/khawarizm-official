@@ -18,6 +18,19 @@ const STEPS = [
   { label: "نضيف ذكاء", note: "مساعد وأتمتة" },
 ] as const;
 
+/** The code that "writes itself", tokenised by hand so keywords, calls and arguments read in different palette colours. */
+const CODE = [
+  <>
+    <span className="text-brand">const</span> site = <span className="text-navy-muted">design</span>(<span className="text-gold-100">idea</span>)
+  </>,
+  <>
+    site.<span className="text-navy-muted">add</span>(<span className="text-brand">&lt;Button /&gt;</span>)
+  </>,
+  <>
+    <span className="text-brand">ship</span>(site)
+  </>,
+];
+
 /** A role cursor: arrow + name tag. Starts hidden; the timeline moves it. */
 function Cursor({ id, label, fill, tagClass }: { id: string; label: string; fill: string; tagClass: string }) {
   return (
@@ -163,7 +176,7 @@ function BuildStage() {
       className="w-full"
     >
       {/* Window: the navy frame is the studio's stage */}
-      <div aria-hidden className="overflow-hidden rounded-thumbnail border border-navy-border bg-navy shadow-elevation-2">
+      <div aria-hidden className="grain overflow-hidden rounded-thumbnail border border-navy-border bg-navy shadow-elevation-2 ring-1 ring-inset ring-white/5">
         <div className="flex items-center gap-3 px-4 py-3">
           <span className="flex gap-1.5">
             <i className="size-2.5 rounded-full bg-navy-border" />
@@ -181,6 +194,18 @@ function BuildStage() {
           className="relative aspect-[16/10.5] w-full overflow-hidden bg-background"
           style={{ containerType: "inline-size" }}
         >
+          {/* drafting grid: the surface a designer works on */}
+          <div
+            aria-hidden
+            className="absolute inset-0 opacity-70"
+            style={{
+              backgroundImage: "radial-gradient(circle, var(--color-border-strong) 0.9px, transparent 1.3px)",
+              backgroundSize: "3.4cqw 3.4cqw",
+              backgroundPosition: "1.7cqw 1.7cqw",
+              maskImage: "radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 100%)",
+              WebkitMaskImage: "radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 100%)",
+            }}
+          />
           <div data-b="group" className="absolute inset-0">
             {/* header */}
             <div data-b="hd" className="absolute inset-x-0 top-0 h-[11%] border-b border-border bg-surface" style={{ transformOrigin: "100% 50%" }}>
@@ -210,7 +235,7 @@ function BuildStage() {
             <span data-b="ring" className="absolute right-[5%] top-[58%] h-[9%] w-[22%] rounded-control border-2 border-action-blue opacity-0" />
             <div
               data-b="btn"
-              className="absolute right-[5%] top-[58%] flex h-[9%] w-[22%] items-center justify-center rounded-control bg-brand font-heading text-[length:1.9cqw] font-bold text-brand-foreground"
+              className="absolute right-[5%] top-[58%] flex h-[9%] w-[22%] items-center justify-center rounded-control bg-brand font-heading text-[length:1.9cqw] font-bold text-brand-foreground shadow-[inset_0_0.15cqw_0_rgba(255,255,255,0.5),0_0.6cqw_1.2cqw_-0.4cqw_rgba(15,31,69,0.35)]"
             >
               ابدأ دلوقتي
             </div>
@@ -218,9 +243,23 @@ function BuildStage() {
             {/* image card with selection handles */}
             <div data-b="card" className="absolute left-[6%] top-[22%] h-[46%] w-[38%]" style={{ transformOrigin: "100% 0" }}>
               <div className="absolute inset-0 overflow-hidden rounded-[1.4cqw] border border-border bg-gold-100">
-                <span className="absolute right-[14%] top-[16%] size-[7cqw] rounded-full bg-brand" />
+                <span className="absolute right-[10%] top-[10%] size-[11cqw] rounded-full border border-brand/50" />
+                <span className="absolute right-[12%] top-[13%] size-[8.6cqw] rounded-full border border-brand/70" />
+                <span className="absolute right-[14%] top-[16%] size-[7cqw] rounded-full bg-brand shadow-[inset_-0.6cqw_-0.6cqw_0_rgba(15,31,69,0.12),inset_0.5cqw_0.5cqw_0_rgba(255,255,255,0.45)]" />
+                <span className="absolute left-[12%] top-[14%] size-[0.7cqw] rotate-45 bg-brand" />
+                <span className="absolute left-[24%] top-[26%] size-[0.5cqw] rotate-45 bg-navy-400" />
+                <span className="absolute left-[8%] top-[34%] size-[0.5cqw] rotate-45 bg-brand" />
                 <span className="absolute -bottom-[14%] -left-[6%] h-[50%] w-[64%] rounded-[50%] bg-navy-400" />
                 <span className="absolute -bottom-[22%] -right-[8%] h-[56%] w-[70%] rounded-[50%] bg-navy-500" />
+                <span className="absolute inset-0 bg-gradient-to-br from-white/35 via-transparent to-transparent" />
+              </div>
+              <div aria-hidden className="absolute inset-x-0 top-full mt-[1.4cqw] flex items-center gap-[0.8cqw]">
+                {["bg-brand", "bg-navy", "bg-action-blue", "bg-gold-100", "bg-navy-400"].map((swatch) => (
+                  <i key={swatch} className={`block size-[2cqw] rounded-full border border-surface shadow-elevation-1 ${swatch}`} />
+                ))}
+                <span dir="ltr" className="ms-auto font-mono text-[length:1.3cqw] text-muted">
+                  Aa · 24
+                </span>
               </div>
               <div data-b="sel" className="absolute -inset-px border-2 border-action-blue opacity-0">
                 {["-left-[0.9cqw] -top-[0.9cqw]", "-right-[0.9cqw] -top-[0.9cqw]", "-bottom-[0.9cqw] -left-[0.9cqw]", "-bottom-[0.9cqw] -right-[0.9cqw]"].map((pos) => (
@@ -240,9 +279,10 @@ function BuildStage() {
                 <i className="size-[1cqw] rounded-full bg-navy-400" />
                 <i className="size-[1cqw] rounded-full bg-navy-400" />
               </span>
-              {["const site = design(idea)", "site.add(<Button />)", "ship(site)"].map((line) => (
-                <div key={line} data-b="cl" className="whitespace-nowrap font-mono text-[length:1.7cqw] leading-[1.9] text-navy-foreground">
-                  <span className="text-brand">›</span> {line}
+              {CODE.map((line, index) => (
+                <div key={index} data-b="cl" className="whitespace-nowrap font-mono text-[length:1.7cqw] leading-[1.9] text-navy-foreground">
+                  <span className="me-[1.4cqw] inline-block w-[1.4cqw] text-end text-navy-muted">{index + 1}</span>
+                  {line}
                 </div>
               ))}
             </div>
@@ -252,9 +292,11 @@ function BuildStage() {
               data-b="launch"
               className="absolute bottom-[5%] left-[4%] flex size-[8cqw] items-center justify-center rounded-full bg-navy shadow-elevation-1"
             >
-              <span className="flex flex-col gap-[0.6cqw]">
-                <i className="block h-[0.7cqw] w-[3.4cqw] rounded-full bg-brand" />
-                <i className="block h-[0.7cqw] w-[2.2cqw] rounded-full bg-navy-foreground" />
+              <span className="relative flex h-[3.8cqw] w-[4.6cqw] items-center justify-center gap-[0.8cqw] rounded-[1.2cqw] border border-navy-400 bg-navy-surface">
+                <i className="block size-[0.8cqw] rounded-full bg-brand" />
+                <i className="block size-[0.8cqw] rounded-full bg-brand" />
+                <i className="absolute -top-[1cqw] left-1/2 block h-[1cqw] w-px bg-navy-400" />
+                <i className="absolute -top-[1.5cqw] left-1/2 block size-[0.7cqw] -translate-x-1/2 rounded-full bg-brand" />
               </span>
             </div>
             <div
@@ -262,8 +304,16 @@ function BuildStage() {
               className="absolute bottom-[4%] left-[4%] h-[54%] w-[36%] overflow-hidden rounded-[1.6cqw] border border-border bg-surface opacity-0 shadow-elevation-2"
               style={{ transformOrigin: "0 100%" }}
             >
-              <div className="flex h-[14%] items-center bg-navy px-[2cqw] font-heading text-[length:1.7cqw] font-bold text-navy-foreground">
+              <div className="flex h-[14%] items-center gap-[1cqw] bg-navy px-[2cqw] font-heading text-[length:1.7cqw] font-bold text-navy-foreground">
+                <span className="relative grid size-[3cqw] place-items-center rounded-full bg-brand">
+                  <i className="block size-[1cqw] rounded-full bg-navy" />
+                  <i className="absolute -bottom-px -left-px block size-[0.9cqw] rounded-full border border-navy bg-success" />
+                </span>
                 مساعد مشروعك
+              </div>
+              <div aria-hidden className="absolute inset-x-[4%] bottom-[4%] z-10 flex h-[11%] items-center justify-between rounded-full border border-border bg-background px-[1.4cqw]">
+                <i className="block h-[0.6cqw] w-[40%] rounded-full bg-border-strong" />
+                <i className="block size-[2.2cqw] rounded-full bg-brand" />
               </div>
               <div className="relative h-[86%]">
                 <div data-b="ub" className="absolute right-[5%] top-[8%] rounded-[1.2cqw] bg-gold-100 px-[1.8cqw] py-[1cqw] font-heading text-[length:1.7cqw] text-foreground opacity-0" style={{ transformOrigin: "100% 0" }}>
@@ -286,7 +336,10 @@ function BuildStage() {
             data-b="badge"
             className="absolute left-[4%] top-[14%] flex items-center gap-[0.8cqw] rounded-full bg-success-bg px-[1.8cqw] py-[0.7cqw] font-heading text-[length:1.6cqw] font-bold text-foreground"
           >
-            <i className="size-[1cqw] rounded-full bg-success" />
+            <svg viewBox="0 0 12 12" className="size-[1.8cqw]" aria-hidden>
+              <circle cx="6" cy="6" r="6" className="fill-success" />
+              <path d="M3.2 6.2l1.9 1.9 3.7-4" fill="none" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
             تم الإطلاق
           </span>
 

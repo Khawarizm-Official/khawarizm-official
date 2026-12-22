@@ -23,7 +23,7 @@ export function Art({ name, size = 56, label, className }: ArtProps) {
       focusable="false"
       fill="none"
       stroke={INK}
-      strokeWidth="1.75"
+      strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
