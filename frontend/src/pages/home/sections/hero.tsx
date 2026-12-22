@@ -7,7 +7,8 @@ import { SERVICE_ART } from "@/constants/art-map";
 import { SERVICES_DETAIL } from "@/constants/services";
 import { ROUTES } from "@/router/routes";
 import { cn } from "@/lib/utils";
-import { BuildStage } from "./build-stage";
+import { BuildStage } from "@/components/build";
+import { ERP, SITE } from "@/components/build/scenes";
 
 /** Studio hero: says what we build in one line, then shows it being built (STORY.md §4). */
 function Hero() {
@@ -35,7 +36,7 @@ function Hero() {
         </FadeIn>
 
         <FadeIn className="min-w-0 lg:col-span-7" y={24} delay={0.1}>
-          <BuildStage />
+          <BuildStage scenes={HERO_SCENES} label="رسم متحرّك: فريق خوارزم بيبني موقع كامل، ويصمّم ويبرمج ويضيف ذكاء اصطناعي ويطلق" />
         </FadeIn>
       </Container>
 
@@ -64,5 +65,7 @@ function Hero() {
     </section>
   );
 }
+
+const HERO_SCENES = [SITE, ERP];
 
 export { Hero };
