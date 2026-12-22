@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 /** Background canvases shared by every Figma section band. */
 const SECTION_TONES = {
   background: "bg-background",
-  navy: "grain bg-navy text-navy-foreground",
+  navy: "bg-navy text-navy-foreground",
   brand: "bg-brand",
   sand: "bg-sand",
 } as const;

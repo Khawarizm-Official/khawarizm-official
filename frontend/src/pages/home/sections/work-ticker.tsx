@@ -31,7 +31,7 @@ function TickerGroup({ hidden }: { hidden?: boolean }) {
             >
               <span
                 aria-hidden
-                className="grid size-11 shrink-0 place-items-center rounded-full bg-background shadow-elevation-1 transition-transform duration-300 group-hover:-translate-y-0.5"
+                className="grid size-11 shrink-0 place-items-center rounded-full bg-background transition-transform duration-300 group-hover:-translate-y-0.5"
               >
                 <Art name={project.kind === "app" ? "app" : "web"} size={30} />
               </span>

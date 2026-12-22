@@ -46,7 +46,7 @@ function ProjectCard({ project, tone = "dark", className, heading: Heading = "h3
         <div className="mt-5 flex items-start justify-between gap-4">
           <div className="min-w-0">
             <p className={cn("flex items-center gap-2.5 font-heading text-sm font-semibold", dark ? "text-brand" : "text-brand-ink")}>
-              <span aria-hidden className="grid size-9 place-items-center rounded-pill bg-sand shadow-[inset_0_-3px_6px_rgba(15,31,69,0.08)]">
+              <span aria-hidden className="grid size-9 place-items-center rounded-pill bg-sand">
                 <Art name={project.kind === "app" ? "app" : "web"} size={24} />
               </span>
               {KIND_LABELS[project.kind]} · <span dir="ltr">{project.date}</span>

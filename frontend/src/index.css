@@ -80,8 +80,8 @@
   --radius-thumbnail: 12px;
   --radius-large: 24px;
   --radius-pill: 999px;
-  --shadow-elevation-1: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 2px rgba(15, 31, 69, 0.06), 0 8px 16px -4px rgba(15, 31, 69, 0.09);
-  --shadow-elevation-2: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 4px rgba(15, 31, 69, 0.05), 0 14px 28px -6px rgba(15, 31, 69, 0.11), 0 36px 60px -16px rgba(15, 31, 69, 0.16);
+  --shadow-elevation-1: 0 3px 9px rgba(15, 31, 69, 0.08);
+  --shadow-elevation-2: 0 24px 48px rgba(15, 31, 69, 0.08);
   --shadow-elevation-3: 0 32px 64px rgba(15, 31, 69, 0.04);
 
   color-scheme: light;
@@ -185,8 +185,8 @@
   --radius-thumbnail: 12px;
   --radius-large: 24px;
   --radius-pill: 999px;
-  --shadow-elevation-1: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 2px rgba(15, 31, 69, 0.06), 0 8px 16px -4px rgba(15, 31, 69, 0.09);
-  --shadow-elevation-2: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 4px rgba(15, 31, 69, 0.05), 0 14px 28px -6px rgba(15, 31, 69, 0.11), 0 36px 60px -16px rgba(15, 31, 69, 0.16);
+  --shadow-elevation-1: 0 3px 9px rgba(15, 31, 69, 0.08);
+  --shadow-elevation-2: 0 24px 48px rgba(15, 31, 69, 0.08);
   --shadow-elevation-3: 0 32px 64px rgba(15, 31, 69, 0.04);
   --spacing-section: 128px;
 
@@ -251,12 +251,6 @@
   .marquee {
     overflow-x: auto;
   }
-}
-
-/* Fine grain so large navy fields don't read as flat fills (CRAFT.md §1). Very low alpha: felt, not seen. */
-@utility grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .07 0 0 0 -.012'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
 }
 
 @keyframes hint-in {

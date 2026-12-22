@@ -29,7 +29,7 @@ function Hub() {
                     rel="noopener noreferrer"
                     className="group flex w-full flex-col items-center gap-4 rounded-thumbnail border border-navy-border bg-navy-surface px-3 pt-6 pb-5 text-center transition-[border-color,background-color,translate] duration-200 hover:-translate-y-1 hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none"
                   >
-                    <span className="grid size-[84px] place-items-center rounded-pill bg-sand shadow-[inset_0_-6px_10px_rgba(15,31,69,0.08)] transition-transform duration-200 group-hover:scale-105 motion-reduce:transform-none">
+                    <span className="grid size-[84px] place-items-center rounded-pill bg-sand transition-transform duration-200 group-hover:scale-105 motion-reduce:transform-none">
                       <Art name={art} size={56} />
                     </span>
                     <span className="font-heading text-lg font-bold text-navy-foreground">{category.label}</span>
