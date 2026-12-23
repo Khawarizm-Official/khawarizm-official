@@ -35,6 +35,28 @@ export function BuildStage({ scenes, label, aspect = "wide", legend = true, clas
   const inView = useInView(rootRef, "80px");
   const inViewRef = useRef(false);
   const [box, setBox] = useState({ w: 0, h: 0 });
+  // the timeline is only built once the stage has been near the screen: stages far down a page cost nothing at load
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    let idle = 0;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        // build after first paint so the timeline never competes with the page's first load
+        idle = window.requestIdleCallback ? window.requestIdleCallback(() => setArmed(true), { timeout: 1500 }) : window.setTimeout(() => setArmed(true), 300);
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(root);
+    return () => {
+      observer.disconnect();
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+    };
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -56,7 +78,7 @@ export function BuildStage({ scenes, label, aspect = "wide", legend = true, clas
     () => {
       const root = rootRef.current;
       const canvas = canvasRef.current;
-      if (!root || !canvas || box.w === 0) return;
+      if (!root || !canvas || box.w === 0 || !armed) return;
 
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -75,7 +97,7 @@ export function BuildStage({ scenes, label, aspect = "wide", legend = true, clas
       });
       return () => mm.revert();
     },
-    { scope: rootRef, dependencies: [box.w, box.h, scenes] },
+    { scope: rootRef, dependencies: [box.w, box.h, scenes, armed] },
   );
 
   return (

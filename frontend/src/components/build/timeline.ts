@@ -51,9 +51,15 @@ export function buildScene(tl: gsap.core.Timeline, root: HTMLElement, scene: Sce
 
   /* — blocks — */
   const events: Record<Role, Ev[]> = { design: [], code: [], ai: [], ship: [] };
-  scene.blocks.forEach((block, i) => {
+  // read every size first, then write: mixing them forces a layout per block
+  const sizes = scene.blocks.map((_, i) => {
     const el = root.querySelector<HTMLElement>(`[data-bid="${scene.id}:${i}"]`);
-    if (!el) return;
+    return el ? { el, ow: el.offsetWidth, oh: el.offsetHeight } : null;
+  });
+  scene.blocks.forEach((block, i) => {
+    const found = sizes[i];
+    if (!found) return;
+    const { el } = found;
     const anim = block.anim ?? DEFAULT_ANIM[block.k];
     const dur = blockDuration(block);
     const at = T(block.at);
@@ -95,7 +101,7 @@ export function buildScene(tl: gsap.core.Timeline, root: HTMLElement, scene: Sce
     }
 
     const sweep = (anim === "type" || anim === "wipe") && block.k !== "box" && block.k !== "pic";
-    events[block.role].push({ block, el, ow: el.offsetWidth, oh: el.offsetHeight, dur, sweep });
+    events[block.role].push({ block, el, ow: found.ow, oh: found.oh, dur, sweep });
   });
 
   /* — cursors — */
