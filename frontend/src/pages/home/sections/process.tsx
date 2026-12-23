@@ -5,6 +5,8 @@ import { useGSAP } from "@gsap/react";
 import { ArrowUpLeft } from "lucide-react";
 import { Section } from "@/components/blocks";
 import { buttonVariants, RouteLink, SectionHeading } from "@/components/ui";
+import { Art } from "@/components/art";
+import { STEP_ART } from "@/constants/art-map";
 import { SERVICE_STEPS } from "@/constants/services";
 import { GSAP_EASE as E } from "@/lib/motion";
 import { ROUTES } from "@/router/routes";
@@ -33,7 +35,9 @@ function Process() {
         const wide = window.matchMedia("(min-width: 768px)").matches;
 
         gsap.set(nodes, { backgroundColor: "#172B5A", color: "#FFFFFF" });
+        const plates = q('[data-p="plate"]');
         gsap.set(steps, { opacity: 0.45 });
+        gsap.set(plates, { opacity: 0.62, scale: 0.94 });
 
         const tl = gsap.timeline({
           defaults: { ease: E.linear },
@@ -43,7 +47,8 @@ function Process() {
         nodes.forEach((node, i) => {
           const at = i / (nodes.length - 1 || 1) - 0.001;
           tl.to(node, { backgroundColor: "#E5B65C", color: "#0F1F45", duration: 0.05, ease: E.out }, Math.max(at, 0))
-            .to(steps[i], { opacity: 1, duration: 0.08, ease: E.out }, Math.max(at, 0));
+            .to(steps[i], { opacity: 1, duration: 0.08, ease: E.out }, Math.max(at, 0))
+            .to(plates[i], { opacity: 1, scale: 1, duration: 0.1, ease: E.pop }, Math.max(at, 0));
         });
       });
       return () => mm.revert();
@@ -72,6 +77,9 @@ function Process() {
             >
               {index + 1}
             </span>
+            <div data-p="plate" aria-hidden className="mb-5 grid size-[76px] place-items-center rounded-pill bg-sand ring-4 ring-navy-surface">
+              <Art name={STEP_ART[index]} size={50} />
+            </div>
             <h3 className="font-heading text-2xl font-bold text-navy-foreground">{step.title}</h3>
             <p className="mt-3 max-w-sm text-lg leading-8 text-navy-muted">{step.description}</p>
           </li>

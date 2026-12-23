@@ -1,5 +1,7 @@
 import { ArrowUpLeft } from "lucide-react";
+import { Art, Hint } from "@/components/art";
 import { Section } from "@/components/blocks";
+import { HUB_ART, HUB_STEP_ART } from "@/constants/art-map";
 import { FadeIn } from "@/components/motion";
 import { buttonVariants, SectionHeading } from "@/components/ui";
 import { HUB, hubUrl } from "@/constants/site";
@@ -15,19 +17,27 @@ function Hub() {
       </div>
 
       <FadeIn y={20}>
-        <ul className="mt-12 flex flex-wrap gap-x-10 gap-y-4 border-t border-navy-border pt-8 md:mt-16" aria-label="أنواع الفرص">
-          {HUB.categories.map((category) => (
-            <li key={category.path}>
-              <a
-                href={hubUrl(category.path)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-heading text-2xl font-bold text-navy-foreground underline decoration-navy-border decoration-2 underline-offset-8 transition-colors hover:text-brand hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus md:text-3xl"
-              >
-                {category.label}
-              </a>
-            </li>
-          ))}
+        <ul className="mt-12 grid grid-cols-2 gap-3 border-t border-navy-border pt-8 sm:grid-cols-4 md:mt-16 lg:grid-cols-7" aria-label="أنواع الفرص">
+          {HUB.categories.map((category) => {
+            const { art, hint } = HUB_ART[category.path.split("/").pop() ?? ""];
+            return (
+              <li key={category.path}>
+                <Hint text={hint} decorative className="w-full">
+                  <a
+                    href={hubUrl(category.path)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex w-full flex-col items-center gap-4 rounded-thumbnail border border-navy-border bg-navy-surface px-3 pt-6 pb-5 text-center transition-[border-color,background-color,translate] duration-200 hover:-translate-y-1 hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none"
+                  >
+                    <span className="grid size-[84px] place-items-center rounded-pill bg-sand transition-transform duration-200 group-hover:scale-105 motion-reduce:transform-none">
+                      <Art name={art} size={56} />
+                    </span>
+                    <span className="font-heading text-lg font-bold text-navy-foreground">{category.label}</span>
+                  </a>
+                </Hint>
+              </li>
+            );
+          })}
         </ul>
       </FadeIn>
 
@@ -35,7 +45,9 @@ function Hub() {
         <ol className="mt-12 grid border-t border-navy-border md:mt-16 md:grid-cols-3">
           {HUB.steps.map((step, index) => (
             <li key={step.title} className="border-b border-navy-border py-7 md:border-b-0 md:px-8 md:first:ps-0 md:[&:not(:first-child)]:border-s">
-              <p dir="ltr" className="font-mono text-sm text-brand">{String(index + 1).padStart(2, "0")}</p>
+              <span aria-hidden className="grid size-16 place-items-center rounded-pill bg-sand">
+                <Art name={HUB_STEP_ART[index]} size={42} />
+              </span>
               <h3 className="mt-3 font-heading text-xl font-bold text-navy-foreground">{step.title}</h3>
               <p className="mt-2 text-base leading-8 text-navy-muted">{step.text}</p>
             </li>

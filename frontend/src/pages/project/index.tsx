@@ -1,5 +1,6 @@
 import { ArrowUpLeft } from "lucide-react";
 import { useParams } from "react-router";
+import { Art, Hint } from "@/components/art";
 import { BackLink, CtaBand, ProjectCard, Section } from "@/components/blocks";
 import { FadeIn, RevealHeading, ScrollScale } from "@/components/motion";
 import { BrowserFrame, buttonVariants } from "@/components/ui";
@@ -62,21 +63,27 @@ function ProjectPage() {
             </a>
             {project.sourceUrl && (
               <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "w-full")}>
+                <Art name="branch" size={26} />
                 الكود على GitHub
               </a>
             )}
           </div>
         </FadeIn>
 
-        <dl className="mt-10 grid grid-cols-3 border-y border-border-strong py-5 text-sm md:mt-14">
-          {[
-            ["النوع", kindLabel],
-            ["العميل", project.client],
-            ["السنة", project.date],
-          ].map(([label, value]) => (
-            <div key={label}>
-              <dt className="text-muted">{label}</dt>
-              <dd className="mt-1 font-heading text-base font-semibold text-foreground md:text-lg" dir="auto">
+        <dl className="mt-10 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3 md:mt-14">
+          {([
+            ["النوع", kindLabel, project.kind === "app" ? "app" : "web", "نوع المشروع"],
+            ["العميل", project.client, "community", "صاحب المشروع"],
+            ["السنة", project.date, "calendar", "سنة التنفيذ"],
+          ] as const).map(([label, value, art, hint]) => (
+            <div key={label} className="rounded-thumbnail border border-border-strong bg-surface p-4 shadow-elevation-1">
+              <dt className="flex items-center gap-3 text-muted">
+                <Hint text={hint} focusable>
+                  <Art name={art} size={44} label={label} />
+                </Hint>
+                {label}
+              </dt>
+              <dd className="mt-3 font-heading text-base font-semibold text-foreground md:text-lg" dir="auto">
                 {value}
               </dd>
             </div>
@@ -96,11 +103,17 @@ function ProjectPage() {
 
         <div className="mt-16 grid grid-cols-1 gap-10 md:mt-24 md:grid-cols-2 md:gap-16">
           <div>
-            <p className="font-heading text-sm font-semibold text-brand-ink">التحدي</p>
+            <p className="flex items-center gap-3 font-heading text-base font-bold text-brand-ink">
+              <Art name="puzzle" size={44} />
+              التحدي
+            </p>
             <p className="mt-4 text-lg leading-9 text-foreground">{project.challenge}</p>
           </div>
           <div>
-            <p className="font-heading text-sm font-semibold text-brand-ink">الحل</p>
+            <p className="flex items-center gap-3 font-heading text-base font-bold text-brand-ink">
+              <Art name="idea" size={44} />
+              الحل
+            </p>
             <p className="mt-4 text-lg leading-9 text-foreground">{project.solution}</p>
           </div>
         </div>
@@ -109,19 +122,25 @@ function ProjectPage() {
           <div className="mt-16 border-t border-border-strong pt-10 md:mt-20">
             <h2 className="font-heading text-2xl font-bold text-foreground md:text-3xl">اللي فيه</h2>
             <ul className="mt-6 grid gap-x-12 gap-y-1 md:grid-cols-2">
-              {project.features.map((feature, index) => (
-                <li key={feature} className="flex gap-4 border-b border-border py-4 text-base leading-8 text-foreground">
-                  <span className="font-mono text-sm text-brand-ink" dir="ltr">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+              {project.features.map((feature) => (
+                <li key={feature} className="flex items-start gap-4 border-b border-border py-4 text-base leading-8 text-foreground">
+                  <Art name="check" size={30} className="mt-0.5 shrink-0" />
                   {feature}
                 </li>
               ))}
             </ul>
             {project.technologies.length > 0 && (
-              <p className="mt-6 text-base text-muted">
-                التقنيات: <span dir="ltr">{project.technologies.join(" · ")}</span>
-              </p>
+              <div className="mt-8">
+                <p className="font-heading text-sm font-semibold text-muted">التقنيات المستخدمة</p>
+                <ul dir="ltr" className="mt-3 flex flex-wrap justify-end gap-2.5">
+                  {project.technologies.map((tech) => (
+                    <li key={tech} className="inline-flex items-center gap-2 rounded-pill border border-navy/25 bg-surface px-3.5 py-1.5 font-mono text-sm text-foreground shadow-elevation-1">
+                      <span aria-hidden className="size-2 rotate-45 bg-brand" />
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
         )}

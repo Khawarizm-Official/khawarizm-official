@@ -1,4 +1,5 @@
 import { ArrowUpLeft } from "lucide-react";
+import { Art } from "@/components/art";
 import { BrowserFrame, RouteLink } from "@/components/ui";
 import { KIND_LABELS } from "@/constants/home";
 import { ROUTES } from "@/router/routes";
@@ -44,8 +45,11 @@ function ProjectCard({ project, tone = "dark", className, heading: Heading = "h3
         )}
         <div className="mt-5 flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className={cn("font-mono text-xs tracking-wider uppercase", dark ? "text-brand" : "text-brand-ink")} dir="ltr">
-              {KIND_LABELS[project.kind] === "موقع" ? "Website" : KIND_LABELS[project.kind] === "تطبيق" ? "App" : "Other"} · {project.date}
+            <p className={cn("flex items-center gap-2.5 font-heading text-sm font-semibold", dark ? "text-brand" : "text-brand-ink")}>
+              <span aria-hidden className="grid size-9 place-items-center rounded-pill bg-sand">
+                <Art name={project.kind === "app" ? "app" : "web"} size={24} />
+              </span>
+              {KIND_LABELS[project.kind]} · <span dir="ltr">{project.date}</span>
             </p>
             <Heading className={cn("mt-1 font-heading text-2xl font-bold md:text-3xl", dark ? "text-navy-foreground" : "text-foreground")}>
               {project.title}

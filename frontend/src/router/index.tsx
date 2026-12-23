@@ -16,6 +16,11 @@ const ContactPage = lazyWithRetry(() => import("@/pages/contact").then(({ Contac
 const PrivacyPage = lazyWithRetry(() => import("@/pages/privacy").then(({ PrivacyPage }) => ({ default: PrivacyPage })));
 const TermsPage = lazyWithRetry(() => import("@/pages/terms").then(({ TermsPage }) => ({ default: TermsPage })));
 
+/** Dev-only: contact sheet of the illustration set. `import.meta.env.DEV` is false in production, so the branch and the chunk are dropped. */
+const ArtSheetPage = import.meta.env.DEV
+  ? lazyWithRetry(() => import("@/dev/art-sheet").then(({ ArtSheet }) => ({ default: ArtSheet })))
+  : null;
+
 const router = createBrowserRouter([
   {
     element: <RootLayout />,
@@ -36,6 +41,7 @@ const router = createBrowserRouter([
           { path: ROUTES.contact, element: <ContactPage /> },
           { path: ROUTES.privacy, element: <PrivacyPage /> },
           { path: ROUTES.terms, element: <TermsPage /> },
+          ...(ArtSheetPage ? [{ path: "/__art", element: <ArtSheetPage /> }] : []),
           { path: ROUTES.notFound, element: <NotFoundPage /> },
         ],
       },

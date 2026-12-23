@@ -6,7 +6,6 @@ export * from "./filter";
 export * from "./member-card";
 export * from "./page-hero";
 export * from "./section";
-export * from "./service-vignette";
 export * from "./service-rows";
 export * from "./stagger";
 export * from "./project-card";

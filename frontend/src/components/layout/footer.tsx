@@ -1,4 +1,6 @@
 import { ArrowUpLeft } from "lucide-react";
+import { Art, Hint } from "@/components/art";
+import { CHANNEL_ART, SOCIAL_ART } from "@/constants/art-map";
 import { CONTACT_CHANNELS, SOCIAL_LINKS } from "@/constants/contact";
 import { FOOTER_LEGAL, FOOTER_MENU, HUB, SITE } from "@/constants/site";
 import { RouteLink } from "@/components/ui";
@@ -54,6 +56,7 @@ function Footer() {
                   {...(item.label === "واتساب" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className={`${linkClass} [overflow-wrap:anywhere]`}
                 >
+                  <Art name={CHANNEL_ART[item.label]} size={30} className="me-3 shrink-0" />
                   {item.label === "واتساب" ? "واتساب" : item.label === "الهاتف" ? <span dir="ltr">{item.value}</span> : item.value}
                 </a>
               </li>
@@ -63,12 +66,20 @@ function Footer() {
 
         <div className="md:col-span-2">
           <FooterHeading>Follow</FooterHeading>
-          <ul>
+          <ul className="grid grid-cols-3 gap-x-3 gap-y-4 pt-1">
             {SOCIAL_LINKS.map((social) => (
               <li key={social.label}>
-                <a href={social.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  {social.label}
-                </a>
+                <Hint text={social.label} side="top" decorative>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="block rounded-[14px] transition-transform duration-200 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-brand motion-reduce:transform-none"
+                  >
+                    <Art name={SOCIAL_ART[social.label]} size={48} />
+                  </a>
+                </Hint>
               </li>
             ))}
           </ul>

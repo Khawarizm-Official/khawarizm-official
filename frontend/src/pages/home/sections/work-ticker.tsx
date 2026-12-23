@@ -1,3 +1,4 @@
+import { Art } from "@/components/art";
 import { Container } from "@/components/layout";
 import { RouteLink } from "@/components/ui";
 import { KIND_LABELS, PROJECTS } from "@/constants/home";
@@ -26,12 +27,18 @@ function TickerGroup({ hidden }: { hidden?: boolean }) {
               href={`${ROUTES.works}/${project.id}`}
               tabIndex={repeat ? -1 : undefined}
               data-cursor="شاهد"
-              className="group flex items-baseline gap-3 px-8 py-5 transition-colors hover:text-brand-ink"
+              className="group flex items-center gap-3 px-8 py-4 transition-colors hover:text-brand-ink"
             >
+              <span
+                aria-hidden
+                className="grid size-11 shrink-0 place-items-center rounded-full bg-background transition-transform duration-300 group-hover:-translate-y-0.5"
+              >
+                <Art name={project.kind === "app" ? "app" : "web"} size={30} />
+              </span>
               <span className="font-heading text-2xl font-bold text-foreground group-hover:text-inherit md:text-3xl">
                 {project.title}
               </span>
-              <span className="text-sm text-muted">
+              <span className="self-end pb-1 text-sm text-muted">
                 {KIND_LABELS[project.kind]}
               </span>
             </RouteLink>

@@ -1,14 +1,15 @@
+import type { ArtName } from "@/components/art";
 import type {
   Course,
   Project,
   ProjectKind,
 } from "@/types";
 
-const ALL_PROJECT_FILTERS: { id: "all" | ProjectKind; label: string }[] = [
-  { id: "all", label: "الكل" },
-  { id: "website", label: "مواقع" },
-  { id: "app", label: "تطبيقات" },
-  { id: "other", label: "أخرى" },
+const ALL_PROJECT_FILTERS: { id: "all" | ProjectKind; label: string; art: ArtName }[] = [
+  { id: "all", label: "الكل", art: "layers" },
+  { id: "website", label: "مواقع", art: "web" },
+  { id: "app", label: "تطبيقات", art: "app" },
+  { id: "other", label: "أخرى", art: "star" },
 ];
 
 export const KIND_LABELS: Record<ProjectKind, string> = {
@@ -244,6 +245,7 @@ export const COURSES: Course[] = [
       "كورس مجاني باللغة العربية تبدأ فيه التعرّف على لغة Go وأساسياتها، من المقدمة وأنواع البيانات والمتغيرات إلى عرض البيانات وإسناد القيم. الدروس بتتنشر تدريجيًا، والقائمة بتتحدّث مع كل درس جديد.",
     youtubeUrl: "https://youtube.com/playlist?list=PLbSL3giyvFyc",
     communityUrl: "https://chat.whatsapp.com/IwVUD18l7wTKwBPh6sZ0LG?s=cl&p=a&iam=2",
+    facts: ["free", "arabic", "youtube"],
   },
 ];
 

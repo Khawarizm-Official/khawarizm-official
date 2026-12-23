@@ -1,7 +1,8 @@
 import { Fragment } from "react";
+import { Art, type ArtName } from "@/components/art";
 import { cn } from "@/lib/utils";
 
-export type FilterOption = { id: string; label: string };
+export type FilterOption = { id: string; label: string; /** Drawing shown on the desktop tab. */ art?: ArtName };
 
 type FilterProps = {
   options: FilterOption[];
@@ -60,7 +61,7 @@ function FilterTabs({ value, onChange, options, ariaLabel, tone = "light", class
     >
       {options.map((option, i) => (
         <Fragment key={option.id}>
-          {i > 0 && (
+          {i > 0 && !option.art && (
             <span aria-hidden className="mx-6 text-sm leading-6 text-navy-muted">
               ٠
             </span>
@@ -69,8 +70,18 @@ function FilterTabs({ value, onChange, options, ariaLabel, tone = "light", class
             type="button"
             aria-pressed={value === option.id}
             onClick={() => onChange(option.id)}
-            className={cn("cursor-pointer px-1 py-2 font-sans text-base leading-7.5 transition-colors", value === option.id ? tokens.active : tokens.idle)}
+            className={cn(
+              "cursor-pointer font-sans text-base leading-7.5 transition-colors",
+              option.art
+                ? cn("me-3 flex items-center gap-2.5 rounded-pill border py-1.5 ps-1.5 pe-5 font-heading font-semibold", value === option.id ? "border-brand bg-brand text-brand-foreground" : tone === "dark" ? "border-navy-border text-navy-muted hover:border-navy-300 hover:text-white" : "border-border-strong text-muted hover:text-foreground")
+                : cn("px-1 py-2", value === option.id ? tokens.active : tokens.idle),
+            )}
           >
+            {option.art && (
+              <span aria-hidden className="grid size-9 place-items-center rounded-pill bg-sand">
+                <Art name={option.art} size={26} />
+              </span>
+            )}
             {option.label}
           </button>
         </Fragment>

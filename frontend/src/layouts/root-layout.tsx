@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useLocation, useOutlet } from "react-router";
 import { Footer, Header, WhatsAppFab } from "@/components/layout";
+import { ArtDefs } from "@/components/art";
 import { pageTransitionProps } from "@/components/motion/variants";
 
 /** Pointer-only polish: loaded after the page, so GSAP stays out of the entry bundle. */
@@ -17,6 +18,7 @@ function RootLayout() {
     /** `reducedMotion="user"` makes every motion animation respect the OS "reduce motion" setting. */
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-svh flex-col bg-background text-foreground">
+        <ArtDefs />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[60] focus:rounded-control focus:bg-brand focus:px-5 focus:py-3 focus:font-heading focus:text-sm focus:font-bold focus:text-navy focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"

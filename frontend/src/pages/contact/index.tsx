@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpLeft, CheckCircle2, XCircle } from "lucide-react";
+import { Art } from "@/components/art";
 import { PageHero, Section } from "@/components/blocks";
+import { CHANNEL_ART } from "@/constants/art-map";
 import { Field, FieldInput, FieldSelect, FieldTextarea, buttonVariants } from "@/components/ui";
 import { CONTACT_CHANNELS, CONTACT_SERVICE_OPTIONS } from "@/constants/contact";
 import { SEO } from "@/seo";
@@ -145,6 +147,7 @@ function ContactPage() {
       />
 
       <PageHero
+        art={["chat", "mail", "phone"]}
         eyebrow="تواصل"
         title="ابدأ مشروعك"
         lead="احكيلنا عن فكرتك أو احتياجك، وهنرد عليك بالخطوة الأنسب."
@@ -163,7 +166,8 @@ function ContactPage() {
                 return (
                   <li key={channel.label}>
                     <a href={channel.href} {...external} className="group flex items-center justify-between gap-4 py-5 outline-none focus-visible:ring-2 focus-visible:ring-brand">
-                      <span className="min-w-0">
+                      <Art name={CHANNEL_ART[channel.label]} size={52} className="shrink-0" />
+                      <span className="min-w-0 flex-1">
                         <span className="block text-sm text-navy-muted">{channel.label}</span>
                         <span dir="ltr" className="mt-1 block break-all text-start font-heading text-lg font-semibold">
                           {channel.value}

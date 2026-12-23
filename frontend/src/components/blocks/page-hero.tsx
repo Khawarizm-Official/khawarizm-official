@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { ArtCluster, type ArtName } from "@/components/art";
 import { Container } from "@/components/layout";
 import { fadeUpItem, RevealHeading, staggerContainer } from "@/components/motion";
 
@@ -8,10 +9,12 @@ type PageHeroProps = {
   lead?: string;
   /** Small label above the title, e.g. «الخدمات». */
   eyebrow?: string;
+  /** Three drawings that stand for the page (centre, then two satellites). */
+  art?: readonly [ArtName, ArtName, ArtName];
 };
 
 /** Intro for routed pages: cream canvas, indexed eyebrow, display title and a lead — closed by a strong rule. */
-function PageHero({ title, lead, eyebrow }: PageHeroProps) {
+function PageHero({ title, lead, eyebrow, art }: PageHeroProps) {
   return (
     <section className="border-b border-border-strong bg-background">
       <Container className="py-14 md:py-20">
@@ -27,10 +30,19 @@ function PageHero({ title, lead, eyebrow }: PageHeroProps) {
               {title}
             </RevealHeading>
           </div>
-          {lead && (
-            <motion.p variants={fadeUpItem} className="text-lg leading-9 text-muted md:col-span-4">
-              {lead}
-            </motion.p>
+          {(lead || art) && (
+            <div className="flex flex-col gap-6 md:col-span-4">
+              {art && (
+                <motion.div variants={fadeUpItem} className="hidden md:block">
+                  <ArtCluster items={art} />
+                </motion.div>
+              )}
+              {lead && (
+                <motion.p variants={fadeUpItem} className="text-lg leading-9 text-muted">
+                  {lead}
+                </motion.p>
+              )}
+            </div>
           )}
         </motion.div>
       </Container>

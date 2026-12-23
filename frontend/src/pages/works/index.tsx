@@ -3,6 +3,7 @@ import { SEO } from "@/seo";
 import { ROUTES } from "@/router/routes";
 import { WorksCta } from "./sections/cta";
 import { WorksGallery } from "./sections/gallery";
+import { WorksWorkshop } from "./sections/workshop";
 
 /** Works: filterable gallery → CTA. Code in `./sections`; project content in `@/constants/home`. */
 function WorksPage() {
@@ -17,7 +18,8 @@ function WorksPage() {
           { name: "أعمالنا" },
         ]}
       />
-      <PageHero eyebrow="الأعمال" title="مشاريع بنيناها فعلًا" lead="مواقع وتطبيقات بتجربة وهوية خاصة بكل مشروع، افتح أي مشروع وشوف التفاصيل." />
+      <PageHero art={["layers", "web", "app"]} eyebrow="الأعمال" title="مشاريع بنيناها فعلًا" lead="مواقع وتطبيقات بتجربة وهوية خاصة بكل مشروع، افتح أي مشروع وشوف التفاصيل." />
+      <WorksWorkshop />
       <WorksGallery />
       <WorksCta />
     </>

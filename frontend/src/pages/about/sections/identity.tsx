@@ -1,3 +1,4 @@
+import { Art, type ArtName } from "@/components/art";
 import { Section } from "@/components/blocks";
 import { FadeIn } from "@/components/motion";
 import { RouteLink, SectionHeading } from "@/components/ui";
@@ -6,6 +7,7 @@ import { ROUTES } from "@/router/routes";
 const PILLARS = [
   {
     number: "01",
+    art: "code",
     title: "بنبني",
     text: "استوديو بيصمّم وينفّذ مواقع وتطبيقات وحلول ذكاء اصطناعي وأتمتة، بهوية خاصة لكل مشروع.",
     href: ROUTES.services,
@@ -13,6 +15,7 @@ const PILLARS = [
   },
   {
     number: "02",
+    art: "learn",
     title: "بنعلّم",
     text: "كورسات برمجة بالعربي، مجانية على يوتيوب، ومعاها مجتمع بيسندك وإنت بتتعلّم.",
     href: ROUTES.courses,
@@ -20,12 +23,13 @@ const PILLARS = [
   },
   {
     number: "03",
+    art: "community",
     title: "بنشارك",
     text: "في خوارزم هاب بنشارك الفرص والمنح والخدمات المجانية، وبنوضّح توجّهنا في دعم اللي بيبدأوا.",
     href: `${ROUTES.home}#hub`,
     label: "خوارزم هاب",
   },
-] as const;
+] as const satisfies readonly { number: string; art: ArtName; title: string; text: string; href: string; label: string }[];
 
 /** What the team does, in the same order as the site: studio, courses, hub. */
 export function AboutIdentity() {
@@ -36,9 +40,7 @@ export function AboutIdentity() {
         {PILLARS.map((pillar) => (
           <li key={pillar.number} className="grid gap-4 border-b border-border-strong py-9 md:grid-cols-12 md:gap-10 md:py-11">
             <div className="md:col-span-4">
-              <p className="font-mono text-sm font-medium text-brand-ink" dir="ltr">
-                {pillar.number}
-              </p>
+              <Art name={pillar.art} size={72} />
               <h3 className="mt-3 font-heading text-3xl font-bold text-foreground">{pillar.title}</h3>
             </div>
             <FadeIn className="md:col-span-8" y={16}>
