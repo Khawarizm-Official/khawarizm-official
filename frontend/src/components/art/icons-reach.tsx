@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { sparkPath } from "./geometry";
-import { BLUE, BLUE_SOFT, GOLD, GOLD_SOFT, INK, NAVY_300, NAVY_400, NAVY_500, SUCCESS, WHITE } from "./palette";
+import { BLUE, BLUE_SOFT, GOLD, GOLD_DEEP, GOLD_SOFT, NAVY_300, NAVY_400, NAVY_500, SUCCESS, WHITE } from "./palette";
 
 /** Ways to reach us and the social channels: same flat rules as icons-build.tsx. */
 export const REACH_ICONS = {
@@ -33,13 +33,10 @@ export const REACH_ICONS = {
   ),
   play: (
     <>
-      <rect x="4" y="8" width="56" height="38" rx="7" fill={INK} />
-      <circle cx="32" cy="27" r="11" fill="none" stroke={NAVY_500} strokeWidth="1.300" />
-      <path d="M28.500 20.500l11 6.500-11 6.500Z" fill={GOLD} strokeWidth="1.300" />
-      <path d="M9 41h8M47 41h8" stroke={NAVY_400} strokeWidth="1.300" />
-      <path d="M8 54h48" stroke={NAVY_300} strokeWidth="2.400" />
-      <path d="M8 54h27" stroke={GOLD} strokeWidth="2.400" />
-      <circle cx="35" cy="54" r="2.800" fill={WHITE} />
+      <rect x="6" y="6" width="52" height="52" rx="14" fill={NAVY_500} />
+      <rect x="10.500" y="10.500" width="43" height="43" rx="10" fill="none" stroke={WHITE} strokeWidth="1" strokeDasharray="1.500 3" />
+      <rect x="14" y="19" width="36" height="26" rx="8" fill={WHITE} stroke="none" />
+      <path d="M28 25.500l10 6.500-10 6.500Z" fill={NAVY_500} stroke="none" />
     </>
   ),
   facebook: (
@@ -52,22 +49,19 @@ export const REACH_ICONS = {
   camera: (
     <>
       <rect x="6" y="6" width="52" height="52" rx="14" fill={GOLD} />
-      <rect x="10.500" y="10.500" width="43" height="43" rx="10" fill="none" strokeWidth="1" strokeDasharray="1.500 3" />
-      <rect x="16" y="16" width="32" height="32" rx="9.500" fill="none" strokeWidth="2" />
-      <circle cx="32" cy="32" r="8.500" fill={WHITE} />
-      <circle cx="32" cy="32" r="4" fill={BLUE} strokeWidth="1.200" />
-      <circle cx="31" cy="31" r="1" fill={WHITE} stroke="none" />
-      <circle cx="42.500" cy="21.500" r="2.200" fill={INK} stroke="none" />
+      <rect x="10.500" y="10.500" width="43" height="43" rx="10" fill="none" stroke={WHITE} strokeWidth="1" strokeDasharray="1.500 3" />
+      <rect x="16" y="16" width="32" height="32" rx="9.500" fill="none" stroke={WHITE} strokeWidth="3.600" />
+      <circle cx="32" cy="32" r="7.500" fill="none" stroke={WHITE} strokeWidth="3.600" />
+      <circle cx="42.500" cy="21.500" r="2.400" fill={WHITE} stroke="none" />
     </>
   ),
   note: (
     <>
-      <rect x="6" y="6" width="52" height="52" rx="14" fill={INK} />
-      <rect x="10.500" y="10.500" width="43" height="43" rx="10" fill="none" stroke={NAVY_400} strokeWidth="1" strokeDasharray="1.500 3" />
-      <circle cx="25" cy="43" r="7" fill={GOLD} />
-      <path d="M32 43V16c1 7 6.500 10 13 10" stroke={GOLD} strokeWidth="3.600" />
-      <path d={sparkPath(46, 42, 5, 0.2)} fill={BLUE_SOFT} stroke="none" />
-      <circle cx="49" cy="50" r="1.100" fill={NAVY_300} stroke="none" />
+      <rect x="6" y="6" width="52" height="52" rx="14" fill={SUCCESS} />
+      <rect x="10.500" y="10.500" width="43" height="43" rx="10" fill="none" stroke={WHITE} strokeWidth="1" strokeDasharray="1.500 3" />
+      <circle cx="25" cy="42" r="7" fill={WHITE} stroke="none" />
+      <path d="M32 42V16c1 7 6.500 10 13 10" fill="none" stroke={WHITE} strokeWidth="4.600" strokeLinecap="round" />
+      <path d={sparkPath(46, 43, 4.600, 0.2)} fill={WHITE} stroke="none" />
     </>
   ),
   linkedin: (
@@ -81,12 +75,13 @@ export const REACH_ICONS = {
   ),
   link: (
     <>
-      <rect x="3" y="24" width="32" height="17" rx="8.500" fill={BLUE_SOFT} transform="rotate(-35 19 32.500)" />
-      <rect x="9" y="28.500" width="20" height="8" rx="4" fill="none" strokeWidth="1.200" transform="rotate(-35 19 32.500)" />
-      <rect x="29" y="24" width="32" height="17" rx="8.500" fill={GOLD} transform="rotate(-35 45 32.500)" />
-      <rect x="35" y="28.500" width="20" height="8" rx="4" fill="none" strokeWidth="1.200" transform="rotate(-35 45 32.500)" />
-      <path d="M26.500 36l11-8" stroke={INK} strokeWidth="2.600" />
-      <path d="M8 12v4M6 14h4M55 50v4M53 52h4" stroke={GOLD} strokeWidth="1.500" />
+      <rect x="6" y="6" width="52" height="52" rx="14" fill={GOLD_DEEP} />
+      <rect x="10.500" y="10.500" width="43" height="43" rx="10" fill="none" stroke={WHITE} strokeWidth="1" strokeDasharray="1.500 3" />
+      <g transform="rotate(-45 32 32)" fill="none" stroke={WHITE} strokeWidth="4.200">
+        <rect x="9" y="26" width="25" height="12" rx="6" />
+        <rect x="30" y="26" width="25" height="12" rx="6" />
+        <path d="M25 32h14" />
+      </g>
     </>
   ),
 } satisfies Record<string, ReactNode>;
