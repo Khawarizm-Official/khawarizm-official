@@ -38,8 +38,9 @@ export const HUB = {
 /** Absolute URL of a page on the Hub. */
 export const hubUrl = (path = "") => `${HUB.url}${path}`;
 
-/** Main navigation: the logo goes home and the call-to-action button goes to contact, so neither is repeated here. */
+/** Main navigation (the call-to-action button goes to contact, so it is not repeated here). */
 export const NAV_ITEMS: NavItem[] = [
+  { label: "الرئيسية", href: ROUTES.home },
   { label: "الأعمال", href: ROUTES.works },
   { label: "الخدمات", href: ROUTES.services },
   { label: "الكورسات", href: ROUTES.courses },
@@ -47,6 +48,7 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const FOOTER_MENU: NavItem[] = [
+  { label: "الرئيسية", href: ROUTES.home },
   { label: "الأعمال", href: ROUTES.works },
   { label: "الخدمات", href: ROUTES.services },
   { label: "الكورسات", href: ROUTES.courses },
