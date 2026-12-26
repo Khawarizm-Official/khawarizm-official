@@ -45,7 +45,7 @@ function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/92 text-foreground backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/97 text-foreground backdrop-blur-md">
       <Container className="flex h-[68px] items-center justify-between gap-4 md:h-20">
         <Logo className="shrink-0" />
 
