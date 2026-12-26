@@ -43,11 +43,16 @@ function CourseRows({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
           </FadeIn>
           <FadeIn className="md:col-span-7" y={16} delay={0.08}>
             <p className="text-lg leading-9 text-foreground">{course.description}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              {course.youtubeUrl && (
-                <a href={course.youtubeUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}>
-                  شاهد على يوتيوب
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              {course.hubUrl && (
+                <a href={course.hubUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}>
+                  صفحة الكورس في خوارزم هاب
                   <ArrowUpLeft aria-hidden className="size-5" />
+                </a>
+              )}
+              {course.youtubeUrl && (
+                <a href={course.youtubeUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "w-full sm:w-auto")}>
+                  شاهد على يوتيوب
                 </a>
               )}
               {course.communityUrl && (

@@ -34,6 +34,8 @@ export type Course = {
   level: string;
   duration: string;
   description: string;
+  /** The course page on Khawarizm Hub (all lessons in order). */
+  hubUrl?: string;
   youtubeUrl?: string;
   communityUrl?: string;
   /** Facts the description already states, shown as badges. Only list what is true for this course. */

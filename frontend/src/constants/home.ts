@@ -1,4 +1,5 @@
 import type { ArtName } from "@/components/art";
+import { hubUrl } from "@/constants/site";
 import type {
   Course,
   Project,
@@ -239,10 +240,11 @@ export const PROJECTS: Project[] = PROJECT_DATA.map((project) => ({
 export const COURSES: Course[] = [
   {
     title: "تعلم Go (Golang) بالعربي",
-    level: "لمن لديه أساسيات البرمجة",
+    level: "للمبتدئين، من تثبيت اللغة",
     duration: "عدد الفيديوهات بيتحدّث تلقائيًا من يوتيوب",
     description:
-      "كورس مجاني باللغة العربية تبدأ فيه التعرّف على لغة Go وأساسياتها، من المقدمة وأنواع البيانات والمتغيرات إلى عرض البيانات وإسناد القيم. الدروس بتتنشر تدريجيًا، والقائمة بتتحدّث مع كل درس جديد.",
+      "كورس مجاني بالعربي تتعلم فيه لغة Go خطوة بخطوة، من التثبيت لحد الـ Generics والـ Pointers. خطة الكورس 19 درس، ومدة كل درس من 8 لـ 16 دقيقة، والدروس بتتنشر تدريجيًا.",
+    hubUrl: hubUrl("/courses/crs-mxnp4snxtjf"),
     youtubeUrl: "https://youtube.com/playlist?list=PLbSL3giyvFyc",
     communityUrl: "https://chat.whatsapp.com/IwVUD18l7wTKwBPh6sZ0LG?s=cl&p=a&iam=2",
     facts: ["free", "arabic", "youtube"],
