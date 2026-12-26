@@ -12,7 +12,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
   const initial = Array.from(item.name.trim())[0] ?? "؟";
 
   return (
-    <figure className="break-inside-avoid rounded-lg border border-border-strong bg-surface p-6 shadow-elevation-1 transition-[box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:shadow-elevation-2 motion-reduce:transition-none">
+    <figure className="flex h-full flex-col rounded-lg border border-border-strong bg-surface p-6 shadow-elevation-1 transition-[box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:shadow-elevation-2 motion-reduce:transition-none">
       <Art name="quote" size={40} className="mb-4" />
       <figcaption className="flex items-center gap-3">
         {item.avatar && !imageFailed ? (
@@ -39,11 +39,11 @@ function TestimonialCard({ item }: { item: Testimonial }) {
         </span>
       </figcaption>
 
-      <blockquote className="mt-5 text-lg leading-9 text-foreground" dir="auto">
+      <blockquote className="mt-5 mb-5 text-lg leading-9 text-foreground" dir="auto">
         {quote}
       </blockquote>
 
-      <div className="mt-5 border-t border-border pt-4 text-sm">
+      <div className="mt-auto border-t border-border pt-4 text-sm">
         {item.source.kind === "youtube" ? (
           <p className="flex flex-wrap items-center justify-between gap-2 text-muted">
             <span className="flex items-center gap-2.5">

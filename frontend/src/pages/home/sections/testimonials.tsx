@@ -1,23 +1,31 @@
-import { Section, TestimonialCard } from "@/components/blocks";
+import { useMemo } from "react";
+import { Section, TestimonialPager } from "@/components/blocks";
 import { FadeIn } from "@/components/motion";
 import { SectionHeading } from "@/components/ui";
 import { SCREENSHOT_TESTIMONIALS } from "@/constants/testimonials";
 import { useYoutubeComments } from "@/hooks/use-youtube-comments";
+import type { Testimonial } from "@/types";
 
-/** 05 — what people wrote. Screenshots and live YouTube comments share one card; each card says where it came from. */
+/** Alternate the two kinds so every page mixes a live YouTube comment with a screenshot. */
+function interleave(a: Testimonial[], b: Testimonial[]) {
+  const out: Testimonial[] = [];
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if (a[i]) out.push(a[i]);
+    if (b[i]) out.push(b[i]);
+  }
+  return out;
+}
+
+/** 06 — what people wrote, three at a time. Screenshots and live YouTube comments share one card; each card says where it came from. */
 function Testimonials() {
-  const youtube = useYoutubeComments(3);
-  const items = [...youtube, ...SCREENSHOT_TESTIMONIALS];
+  const youtube = useYoutubeComments(9);
+  const items = useMemo(() => interleave(youtube, SCREENSHOT_TESTIMONIALS), [youtube]);
 
   return (
     <Section id="testimonials" tone="background" className="scroll-mt-24" containerClassName="py-20 md:py-28">
       <SectionHeading index="06" eyebrow="آراء" title="اللي الناس كتبته عننا" />
-      <FadeIn y={16}>
-        <div className="mt-12 gap-6 md:mt-16 md:columns-2 lg:columns-3 [&>*]:mb-6">
-          {items.map((item) => (
-            <TestimonialCard key={item.id} item={item} />
-          ))}
-        </div>
+      <FadeIn y={16} className="mt-12 md:mt-16">
+        <TestimonialPager items={items} label="آراء الناس عننا" />
       </FadeIn>
     </Section>
   );
