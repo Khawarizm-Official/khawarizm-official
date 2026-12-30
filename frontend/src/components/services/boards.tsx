@@ -89,7 +89,7 @@ function SystemBoard({ label }: { label: string }) {
           ))}
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-[2.4cqw] p-[3cqw]">
-          <div className="flex h-[24cqw] items-end justify-between gap-[1.6cqw] rounded-[1.8cqw] border-2 border-navy p-[2cqw]" dir="ltr">
+          <div className="flex h-[24cqw] shrink-0 items-end justify-between gap-[1.6cqw] rounded-[1.8cqw] border-2 border-navy p-[2cqw]" dir="ltr">
             {[45, 62, 38, 70, 55, 92].map((h, i) => (
               <span key={i} className={cn("sys-bar w-full rounded-t-[1cqw] border-2 border-navy", i === 5 ? "bg-brand" : "bg-blue-soft")} style={{ height: `${h}%`, animationDelay: `${i * 0.12}s` }} />
             ))}
@@ -150,7 +150,7 @@ const FLOW_STEPS = ["فورم جديد من الموقع", "رسالة تأكي�
 function AutomationBoard({ label }: { label: string }) {
   return (
     <Board shade="bg-success-bg" label={label}>
-      <div className="absolute inset-y-[7%] right-[10%] left-[10%]">
+      <div className="absolute top-[6%] right-[10%] bottom-[13%] left-[10%]">
         <span className="absolute inset-y-[9%] right-[5.5cqw] w-[1cqw] rounded-full bg-navy/25" />
         <span className="flow-dot absolute right-[4cqw] size-[4cqw] rounded-full border-2 border-navy bg-brand" />
         <div className="flex h-full flex-col justify-between">
