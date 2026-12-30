@@ -3,9 +3,8 @@ import { PageHero } from "@/components/blocks";
 import { SEO } from "@/seo";
 import { ROUTES } from "@/router/routes";
 import { ServicesList } from "./sections/services-list";
-import { ServiceSteps } from "./sections/steps";
 
-/** Services: the studio's offering in detail, then how we work. */
+/** Services: each service in detail, with its own stages. */
 function ServicesPage() {
   return (
     <>
@@ -25,7 +24,6 @@ function ServicesPage() {
         lead="مواقع وأنظمة وحلول ذكاء اصطناعي وأتمتة، بخطوات واضحة من الفكرة للإطلاق."
       />
       <ServicesList />
-      <ServiceSteps />
       <ContactSection title="عندك فكرة نبدأ منها؟" description="احكيلنا عن مشروعك، وهنرد عليك بالخطوة الأنسب." />
     </>
   );
