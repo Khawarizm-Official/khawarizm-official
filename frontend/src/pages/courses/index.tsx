@@ -29,10 +29,9 @@ function CoursesPage() {
       />
 
       <PageHero
-        art={["learn", "play", "arabic"]}
         eyebrow="الكورسات"
-        title="بنعلّم البرمجة بالعربي"
-        lead="دروس مجانية على يوتيوب، خطوة بخطوة، ومعاها مجتمع بيسندك وإنت بتتعلّم."
+        title="بنعلّم البرمجة خطوة بخطوة"
+        lead="دروس على يوتيوب، ومعاها مجتمع متابعة بيسندك وإنت بتتعلّم."
       />
 
       <Section tone="background" containerClassName="py-16 md:py-24">

@@ -1,5 +1,7 @@
 # حكاية الموقع وطريقة العرض
 
+> **Superseded in part:** the hero («الورشة»), page order and type were replaced by the redesign in `docs/REDESIGN.md`.
+
 هذه الوثيقة تكمّل `STRATEGY.md`. هي بتجاوب على سؤال واحد: **الزائر يفهم إحنا بنعمل إيه في أول 3 ثواني، وبعدين الصفحة تحكي له الباقي بالترتيب ده بالظبط، ليه؟**
 
 ## 1. تحليل المواقع المرجعية

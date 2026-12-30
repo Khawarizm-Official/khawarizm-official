@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { Container } from "./container";
 import { Logo } from "./logo";
 
-const SPY_SECTIONS = ["works", "services", "courses", "process", "testimonials", "hub", "contact"] as const;
+const SPY_SECTIONS = ["services", "works", "process", "courses", "testimonials", "hub", "contact"] as const;
 
 const linkClass =
   "relative whitespace-nowrap px-3 py-2 font-heading text-[15px] font-semibold text-foreground/70 transition-colors hover:text-foreground after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:origin-right after:scale-x-0 after:bg-brand after:transition-transform after:duration-200 hover:after:scale-x-100";
@@ -26,7 +26,7 @@ function Header() {
     // on Home the highlight follows the scroll position
     if (pathname === ROUTES.home) {
       if (href === ROUTES.home) return section === null;
-      return href === `/#${section === "process" ? "services" : section}`;
+      return href === `/#${section === "process" ? "works" : section}`;
     }
     // deeper pages light up the Home section they belong to
     const page = href.replace("/#", "/");

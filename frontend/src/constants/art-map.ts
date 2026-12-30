@@ -12,13 +12,6 @@ export const SERVICE_ART: Record<string, { art: ArtName; hint: string }> = {
   "ai-automations": { art: "automation", hint: "الشغل المتكرر يتعمل لوحده: ربط أدوات وتقارير وردود" },
 };
 
-/** One drawing per bullet of each service, in the same order as `SERVICES_DETAIL[].points`. */
-export const SERVICE_POINT_ART: Record<string, ArtName[]> = {
-  web: ["design", "app", "rocket"],
-  apps: ["plan", "layers", "shield"],
-  "ai-integrations": ["ai-chat", "eye", "link"],
-  "ai-automations": ["link", "mail", "calendar"],
-};
 
 /** The three steps of "what happens after you contact us", in order. */
 export const STEP_ART: ArtName[] = ["idea", "plan", "deliver"];

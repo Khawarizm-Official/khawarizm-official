@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CheckCircle2, XCircle } from "lucide-react";
+import { useSearchParams } from "react-router";
+import { Rocket, XCircle } from "lucide-react";
 import { Field, FieldInput, FieldSelect, FieldTextarea, buttonVariants } from "@/components/ui";
+import { SERVICE_LOOK } from "@/components/services/catalog";
 import { CONTACT_SERVICE_OPTIONS } from "@/constants/contact";
 import { cn } from "@/lib/utils";
 
@@ -50,6 +52,8 @@ function getFormErrors(form: HTMLFormElement): FieldErrors {
     const error = validateField(name, value);
     if (error) errors[name as FieldName] = error;
   }
+  // an unchecked radio group sends nothing, so it has to be asked for by name
+  if (!data.get("service")) errors.service = validateField("service", "");
 
   return errors;
 }
@@ -60,6 +64,7 @@ function ContactForm() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [validatedFields, setValidatedFields] = useState<Partial<Record<FieldName, boolean>>>({});
   const formRef = useRef<HTMLFormElement>(null);
+  const wanted = SERVICE_LOOK[useSearchParams()[0].get("service") ?? ""]?.option ?? "";
 
   function handleFieldBlur(event: FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
     const { name, value } = event.currentTarget;
@@ -103,6 +108,7 @@ function ContactForm() {
     if (firstError) {
       const firstField = form.elements.namedItem(firstError);
       if (firstField instanceof HTMLElement) firstField.focus();
+      else if (firstField instanceof RadioNodeList) (firstField[0] as HTMLElement).focus();
       return;
     }
 
@@ -134,7 +140,7 @@ function ContactForm() {
       <motion.div
         {...REVEAL}
         transition={{ duration: 0.25, delay: 0.06, ease: MOTION_EASE }}
-        className="relative rounded-2xl border border-border bg-surface p-5 shadow-[0_3px_9px_rgba(15,31,69,0.06)] sm:p-7 lg:p-8"
+        className="relative rounded-[24px] bg-surface p-5 text-foreground sm:p-7 lg:p-8"
       >
         <div className="mb-6">
           <h2 id="contact-form-title" className="font-heading text-2xl font-bold text-foreground md:text-3xl">احكي لنا عن مشروعك</h2>
@@ -143,6 +149,25 @@ function ContactForm() {
 
         <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-4">
           <fieldset disabled={status === "sending"} className="space-y-4 disabled:opacity-75">
+            <fieldset aria-describedby={fieldErrors.service ? "contact-service-error" : undefined}>
+              <legend className="mb-2 font-heading text-sm font-bold">عايز تعمل إيه؟</legend>
+              <div className="flex flex-wrap gap-2">
+                {CONTACT_SERVICE_OPTIONS.map((option) => (
+                  <label key={`${option}-${wanted === option}`} className="cursor-pointer">
+                    <input
+                      type="radio" name="service" value={option} defaultChecked={wanted === option}
+                      onChange={() => setFieldErrors((current) => ({ ...current, service: undefined }))}
+                      className="peer sr-only"
+                    />
+                    <span className="flex min-h-11 items-center rounded-pill border-2 border-navy px-4 text-sm font-semibold transition-colors peer-checked:bg-navy peer-checked:text-navy-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus hover:bg-gold-100 peer-checked:hover:bg-navy">
+                      {option}
+                    </span>
+                  </label>
+                ))}
+              </div>
+              {fieldErrors.service && <span id="contact-service-error" role="alert" className="mt-1.5 block text-xs font-semibold text-danger">{fieldErrors.service}</span>}
+            </fieldset>
+
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="الاسم بالكامل">
                 <FieldInput
@@ -174,20 +199,6 @@ function ContactForm() {
                 />
                 {fieldErrors.phone ? <motion.span id="contact-phone-error" initial={{ x: 0 }} animate={{ x: [0, -4, 4, -4, 0] }} transition={{ duration: 0.24 }} className="mt-1.5 block text-xs font-semibold text-danger">{fieldErrors.phone}</motion.span> : validatedFields.phone && <span className="mt-1.5 block text-xs font-semibold text-success">تم التحقق</span>}
               </Field>
-              <Field label="عايز تعمل إيه؟">
-                <FieldSelect
-                  name="service" defaultValue="" required
-                  className={cn("text-right hover:border-border-strong focus:ring-2 focus:ring-focus/20", fieldErrors.service && "border-danger focus:border-danger focus:ring-danger/15")}
-                  aria-invalid={Boolean(fieldErrors.service)} aria-describedby={fieldErrors.service ? "contact-service-error" : undefined}
-                  onBlur={handleFieldBlur}
-                >
-                  <option value="" disabled>اختار</option>
-                  {CONTACT_SERVICE_OPTIONS.map((service) => <option key={service} value={service}>{service}</option>)}
-                </FieldSelect>
-                {fieldErrors.service && <motion.span id="contact-service-error" initial={{ x: 0 }} animate={{ x: [0, -4, 4, -4, 0] }} transition={{ duration: 0.24 }} className="mt-1.5 block text-xs font-semibold text-danger">{fieldErrors.service}</motion.span>}
-              </Field>
-            </div>
-
             <Field label="تحب نتواصل معاك عن طريق؟">
               <FieldSelect name="preferredContact" defaultValue="البريد الإلكتروني" className="text-right hover:border-border-strong focus:ring-2 focus:ring-focus/20" onBlur={handleFieldBlur}>
                 <option>البريد الإلكتروني</option>
@@ -195,6 +206,10 @@ function ContactForm() {
                 <option>مكالمة هاتفية</option>
               </FieldSelect>
             </Field>
+
+            </div>
+
+
 
             <Field label="تفاصيل المشروع">
               <FieldTextarea
@@ -227,7 +242,7 @@ function ContactForm() {
                   جارٍ الإرسال...
                 </>
               ) : (
-                "ابعت رسالتك"
+                "ابعت وأطلق مشروعك"
               )}
             </motion.button>
           </fieldset>
@@ -262,9 +277,12 @@ function ContactForm() {
 
                 {status === "success" && (
                   <div role="status" aria-live="polite" className="flex flex-col items-center">
-                    <span className="flex size-16 items-center justify-center rounded-full bg-success-bg text-success">
-                      <CheckCircle2 className="size-9" />
-                    </span>
+                    <motion.span
+                      initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", damping: 9, stiffness: 140 }}
+                      className="flex size-16 items-center justify-center rounded-full border-2 border-navy bg-brand"
+                    >
+                      <Rocket aria-hidden className="size-8 -rotate-45 fill-surface" />
+                    </motion.span>
                     <h3 className="mt-5 font-heading text-xl font-bold text-foreground">وصلتنا رسالتك بنجاح!</h3>
                     <p className="mt-2 text-sm leading-7 text-muted">شكرًا لتواصلك مع خوارزم. هنراجع رسالتك ونتواصل معاك قريب.</p>
                     <button type="button" onClick={closeSuccess} className="mt-5 min-h-11 rounded-control bg-brand px-6 font-heading text-sm font-semibold text-navy transition hover:bg-brand-hover active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">

@@ -239,11 +239,11 @@ export const PROJECTS: Project[] = PROJECT_DATA.map((project) => ({
 
 export const COURSES: Course[] = [
   {
-    title: "تعلم Go (Golang) بالعربي",
+    title: "تعلّم Go (Golang)",
     level: "للمبتدئين، من تثبيت اللغة",
     duration: "عدد الفيديوهات بيتحدّث تلقائيًا من يوتيوب",
     description:
-      "كورس مجاني بالعربي تتعلم فيه لغة Go خطوة بخطوة، من التثبيت لحد الـ Generics والـ Pointers. خطة الكورس 19 درس، ومدة كل درس من 8 لـ 16 دقيقة، والدروس بتتنشر تدريجيًا.",
+      "هتتعلّم لغة Go خطوة بخطوة، من التثبيت لحد الـ Generics والـ Pointers. خطة الكورس 19 درس، ومدة كل درس من 8 لـ 16 دقيقة، والدروس بتتنشر تدريجيًا.",
     hubUrl: hubUrl("/courses/crs-mxnp4snxtjf"),
     youtubeUrl: "https://youtube.com/playlist?list=PLbSL3giyvFyc",
     communityUrl: "https://chat.whatsapp.com/IwVUD18l7wTKwBPh6sZ0LG?s=cl&p=a&iam=2",

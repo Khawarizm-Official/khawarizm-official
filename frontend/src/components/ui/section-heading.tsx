@@ -42,14 +42,14 @@ function SectionHeading({
               {index}
             </span>
           )}
-          {index && eyebrow && <span aria-hidden className="h-px w-8 bg-current opacity-60" />}
+          {index && eyebrow && <span aria-hidden className="size-2.5 rotate-45 bg-current" />}
           {eyebrow && <span>{eyebrow}</span>}
         </p>
       )}
       {title && (
         <h2
           className={cn(
-            "font-heading font-bold text-balance",
+            "font-heading font-extrabold text-balance",
             size === "lg"
               ? "text-[length:var(--text-title)] leading-[1.25]"
               : "text-3xl leading-snug md:text-4xl",

@@ -19,9 +19,9 @@ function ContactSection({
   description = "احكيلنا عنها، وهنرد عليك بالخطوة الأنسب ليها.",
 }: ContactSectionProps) {
   return (
-    <Section id="contact" tone="sand" className="scroll-mt-16 md:scroll-mt-20" containerClassName="py-16 md:py-24">
+    <Section id="contact" tone="navy" className="scroll-mt-16 md:scroll-mt-20" containerClassName="py-16 md:py-24">
       <div className="grid gap-5 lg:grid-cols-[0.88fr_1.12fr] lg:items-stretch">
-        <div className="flex flex-col rounded-2xl bg-navy p-6 text-navy-foreground sm:p-8 lg:p-10">
+        <div className="flex flex-col rounded-[24px] border-2 border-navy-border bg-navy-surface p-6 text-navy-foreground sm:p-8 lg:p-10">
           <h2 className="font-heading text-3xl leading-snug font-bold text-balance md:text-4xl">{title}</h2>
           <p className="mt-4 text-lg leading-9 text-navy-muted">{description}</p>
 

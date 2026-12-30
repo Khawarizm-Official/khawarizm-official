@@ -10,6 +10,7 @@ const SECTION_TONES = {
   navy: "bg-navy text-navy-foreground",
   brand: "bg-brand",
   sand: "bg-sand",
+  surface: "bg-surface",
 } as const;
 
 type SectionProps = ComponentProps<"section"> & {
