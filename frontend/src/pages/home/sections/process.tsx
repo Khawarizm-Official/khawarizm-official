@@ -2,7 +2,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowUpLeft } from "lucide-react";
+import { ArrowUpLeft, Rocket } from "lucide-react";
 import { Section } from "@/components/blocks";
 import { buttonVariants, RouteLink, SectionHeading } from "@/components/ui";
 import { Art } from "@/components/art";
@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /**
- * 05 — Process: what happens after you get in touch. A real sequence, so it is numbered;
+ * Process: what happens after you get in touch. A real sequence, so it is numbered;
  * a gold line fills as you scroll and lights each step when it arrives. Steps come from
  * `SERVICE_STEPS` (no timelines or promises beyond what the services page says).
  */
@@ -44,6 +44,8 @@ function Process() {
           scrollTrigger: { trigger: q('[data-p="list"]')[0], start: "top 75%", end: "bottom 60%", scrub: 0.6 },
         });
         tl.fromTo(line, wide ? { scaleX: 0 } : { scaleY: 0 }, wide ? { scaleX: 1, duration: 1 } : { scaleY: 1, duration: 1 }, 0);
+        // the rocket rides the tip of the line
+        tl.fromTo(q('[data-p="ship"]'), wide ? { right: "0%" } : { top: "0%" }, wide ? { right: "96%", duration: 1 } : { top: "94%", duration: 1 }, 0);
         nodes.forEach((node, i) => {
           const at = i / (nodes.length - 1 || 1) - 0.001;
           tl.to(node, { backgroundColor: "#E5B65C", color: "#0F1F45", duration: 0.05, ease: E.out }, Math.max(at, 0))
@@ -58,7 +60,7 @@ function Process() {
 
   return (
     <Section ref={rootRef} id="process" tone="navy" className="scroll-mt-24" containerClassName="py-20 md:py-28">
-      <SectionHeading tone="dark" index="03" eyebrow="الخطوات" title="بعد ما تتواصل، هيحصل إيه؟" />
+      <SectionHeading tone="dark" index="03" eyebrow="الخطوات" title="من رسالتك للإطلاق" />
 
       <ol data-p="list" className="relative mt-14 grid grid-cols-1 gap-12 md:mt-20 md:grid-cols-3 md:gap-10">
         {/* track + fill: vertical on mobile, horizontal from md */}
@@ -68,6 +70,9 @@ function Process() {
           data-p="line"
           className="absolute bottom-3 right-[15px] top-3 w-px origin-top bg-brand md:inset-x-0 md:bottom-auto md:right-0 md:top-[15px] md:h-px md:w-auto md:origin-right"
         />
+        <span aria-hidden data-p="ship" className="absolute right-0 top-0 z-10 grid size-[31px] place-items-center motion-reduce:hidden md:top-[-34px]">
+          <Rocket className="size-7 rotate-[225deg] fill-brand stroke-navy-foreground max-md:hidden" />
+        </span>
         {SERVICE_STEPS.map((step, index) => (
           <li key={step.title} data-p="step" className="relative ps-0 pr-14 md:pr-0 md:pt-16">
             <span
@@ -86,8 +91,8 @@ function Process() {
         ))}
       </ol>
 
-      <div className="mt-14 md:mt-20">
-        <RouteLink href={HOME_ANCHORS.contact} className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}>
+      <div className="mt-14 flex justify-center md:mt-20">
+        <RouteLink href={HOME_ANCHORS.contact} className={cn(buttonVariants({ size: "lg" }), "cta-breathe w-full sm:w-auto sm:min-w-72")}>
           ابدأ مشروعك
           <ArrowUpLeft aria-hidden className="size-5" />
         </RouteLink>

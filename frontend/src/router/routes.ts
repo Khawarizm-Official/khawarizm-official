@@ -16,6 +16,7 @@ export const HOME_ANCHORS = {
   works: "/#works",
   services: "/#services",
   courses: "/#courses",
+  testimonials: "/#testimonials",
   contact: "/#contact",
 } as const;
 

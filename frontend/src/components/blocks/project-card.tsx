@@ -17,16 +17,13 @@ function hostOf(url: string) {
 
 type ProjectCardProps = {
   project: Project;
-  /** `dark` for navy bands, `light` for cream. */
-  tone?: "light" | "dark";
   className?: string;
   /** Heading level; `h2` on pages where the card list directly follows the page title. */
   heading?: "h2" | "h3";
 };
 
 /** Studio work tile: a real screenshot in a browser frame, then title, type and a one-line description. The whole card links to the case page. */
-function ProjectCard({ project, tone = "dark", className, heading: Heading = "h3" }: ProjectCardProps) {
-  const dark = tone === "dark";
+function ProjectCard({ project, className, heading: Heading = "h3" }: ProjectCardProps) {
   const cover = project.gallery[0] ?? project.image;
   return (
     <RouteLink
@@ -34,36 +31,32 @@ function ProjectCard({ project, tone = "dark", className, heading: Heading = "h3
       data-cursor="شاهد"
       className={cn("group block min-w-0 outline-none", className)}
     >
-      <article>
+      <article className="h-full rounded-[24px] border-2 border-navy bg-surface p-3 pb-5 text-foreground transition-transform duration-300 group-hover:-translate-y-1.5 group-focus-visible:ring-4 group-focus-visible:ring-accent motion-reduce:transform-none">
         {cover && (
           <BrowserFrame
             src={cover}
             alt={`لقطة من موقع ${project.title}`}
             address={hostOf(project.liveUrl)}
-            className="transition-transform duration-300 group-hover:-translate-y-1 group-focus-visible:ring-2 group-focus-visible:ring-accent"
-          />
+                      />
         )}
-        <div className="mt-5 flex items-start justify-between gap-4">
+        <div className="mt-4 flex items-start justify-between gap-4 px-2">
           <div className="min-w-0">
-            <p className={cn("flex items-center gap-2.5 font-heading text-sm font-semibold", dark ? "text-brand" : "text-brand-ink")}>
+            <p className={"flex items-center gap-2.5 font-heading text-sm font-semibold text-brand-ink"}>
               <span aria-hidden className="grid size-9 place-items-center rounded-pill bg-sand">
                 <Art name={project.kind === "app" ? "app" : "web"} size={24} />
               </span>
               {KIND_LABELS[project.kind]} · <span dir="ltr">{project.date}</span>
             </p>
-            <Heading className={cn("mt-1 font-heading text-2xl font-bold md:text-3xl", dark ? "text-navy-foreground" : "text-foreground")}>
+            <Heading className={"mt-2 font-heading text-2xl font-extrabold"}>
               {project.title}
             </Heading>
-            <p className={cn("mt-2 line-clamp-2 text-base leading-7", dark ? "text-navy-muted" : "text-muted")}>
+            <p className={"mt-2 line-clamp-2 text-base leading-7 text-muted"}>
               {project.description}
             </p>
           </div>
           <span
             aria-hidden
-            className={cn(
-              "mt-1 flex size-11 shrink-0 items-center justify-center rounded-pill border transition-colors duration-200 group-hover:border-brand group-hover:bg-brand group-hover:text-brand-foreground",
-              dark ? "border-navy-border text-navy-foreground" : "border-border-strong text-foreground",
-            )}
+            className="mt-1 flex size-11 shrink-0 items-center justify-center rounded-pill border-2 border-navy transition-colors duration-200 group-hover:bg-brand"
           >
             <ArrowUpLeft className="size-5" />
           </span>

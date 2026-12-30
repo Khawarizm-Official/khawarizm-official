@@ -41,9 +41,10 @@ export const hubUrl = (path = "") => `${HUB.url}${path}`;
 /** Main navigation. Work, services and courses move through Home; About (and the Hub) are their own pages. */
 export const NAV_ITEMS: NavItem[] = [
   { label: "الرئيسية", href: ROUTES.home },
-  { label: "الأعمال", href: HOME_ANCHORS.works },
   { label: "الخدمات", href: HOME_ANCHORS.services },
+  { label: "الأعمال", href: HOME_ANCHORS.works },
   { label: "الكورسات", href: HOME_ANCHORS.courses },
+  { label: "الآراء", href: HOME_ANCHORS.testimonials },
   { label: "من نحن", href: ROUTES.about },
 ];
 

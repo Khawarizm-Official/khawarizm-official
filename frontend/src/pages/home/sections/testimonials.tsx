@@ -22,7 +22,7 @@ function Testimonials() {
   const items = useMemo(() => interleave(youtube, SCREENSHOT_TESTIMONIALS), [youtube]);
 
   return (
-    <Section id="testimonials" tone="background" className="scroll-mt-24" containerClassName="py-20 md:py-28">
+    <Section id="testimonials" tone="surface" className="scroll-mt-24" containerClassName="py-20 md:py-28">
       <SectionHeading index="05" eyebrow="آراء" title="اللي الناس كتبته عننا" />
       <FadeIn y={16} className="mt-12 md:mt-16">
         <TestimonialTrack items={items} label="آراء الناس عننا" />

@@ -168,7 +168,7 @@ function ProjectPage() {
         <h2 className="font-heading text-2xl font-bold text-foreground md:text-3xl">من أعمالنا كمان</h2>
         <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2">
           {related.map((item) => (
-            <ProjectCard key={item.id} project={item} tone="light" />
+            <ProjectCard key={item.id} project={item} />
           ))}
         </div>
       </Section>
