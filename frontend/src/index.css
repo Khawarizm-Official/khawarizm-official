@@ -8,7 +8,11 @@
    Fonts are self-hosted (no Google Fonts).
    ============================================ */
 @import "tailwindcss";
-@import "@fontsource-variable/readex-pro/wght.css";
+@import "@fontsource-variable/alexandria/wght.css";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
 @import "@fontsource/ibm-plex-mono/latin-400.css";
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 
@@ -135,10 +139,10 @@
   --color-navy-300: var(--app-navy-300);
   --color-blue-300: var(--app-blue-300);
 
-  /* One family, two weights (400 body / 600-700 display). Latin labels use IBM Plex Mono. */
-  --font-sans: "Readex Pro Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
-  --font-display: "Readex Pro Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
-  --font-heading: "Readex Pro Variable", system-ui, "Segoe UI", Tahoma, sans-serif;
+  /* Display: Alexandria (geometric, very strong at 800). Text: IBM Plex Sans Arabic. Latin labels: IBM Plex Mono. */
+  --font-sans: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Alexandria Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-heading: "Alexandria Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
 }
 
 @layer base {
@@ -234,7 +238,7 @@
   /* Display type: huge, tight, one family. */
   --text-display: clamp(2.75rem, 8vw, 6.75rem);
   --text-display--line-height: 1.12;
-  --text-title: clamp(2rem, 4.6vw, 3.5rem);
+  --text-title: clamp(1.875rem, 4vw, 3rem);
   --text-title--line-height: 1.25;
 
   /* Type floor: Arabic glyphs get hard to read at 12px, so `text-xs` is 13px site-wide. */
