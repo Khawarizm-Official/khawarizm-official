@@ -19,7 +19,6 @@ export function AboutPage() {
         ]}
       />
       <PageHero
-        art={["compass", "community", "star"]}
         eyebrow="من نحن"
         title="استوديو تقني بيبني بهوية"
         lead="خوارزم فريق بيصمّم وينفّذ مواقع وأنظمة وحلول ذكاء اصطناعي، وبيعلّم البرمجة بالعربي."

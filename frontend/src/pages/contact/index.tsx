@@ -16,7 +16,7 @@ function ContactPage() {
         ]}
       />
 
-      <PageHero art={["chat", "mail", "phone"]} eyebrow="تواصل" title="ابدأ مشروعك" lead="احكيلنا عن فكرتك أو احتياجك، وهنرد عليك بالخطوة الأنسب." />
+      <PageHero eyebrow="تواصل" title="ابدأ مشروعك" lead="احكيلنا عن فكرتك أو احتياجك، وهنرد عليك بالخطوة الأنسب." />
 
       <ContactSection />
     </>

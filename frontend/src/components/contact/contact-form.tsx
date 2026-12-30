@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { useSearchParams } from "react-router";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { Field, FieldInput, FieldSelect, FieldTextarea, buttonVariants } from "@/components/ui";
+import { SERVICE_LOOK } from "@/components/services/catalog";
 import { CONTACT_SERVICE_OPTIONS } from "@/constants/contact";
 import { cn } from "@/lib/utils";
 
@@ -60,6 +62,7 @@ function ContactForm() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [validatedFields, setValidatedFields] = useState<Partial<Record<FieldName, boolean>>>({});
   const formRef = useRef<HTMLFormElement>(null);
+  const wanted = SERVICE_LOOK[useSearchParams()[0].get("service") ?? ""]?.option ?? "";
 
   function handleFieldBlur(event: FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
     const { name, value } = event.currentTarget;
@@ -176,7 +179,7 @@ function ContactForm() {
               </Field>
               <Field label="عايز تعمل إيه؟">
                 <FieldSelect
-                  name="service" defaultValue="" required
+                  key={wanted} name="service" defaultValue={wanted} required
                   className={cn("text-right hover:border-border-strong focus:ring-2 focus:ring-focus/20", fieldErrors.service && "border-danger focus:border-danger focus:ring-danger/15")}
                   aria-invalid={Boolean(fieldErrors.service)} aria-describedby={fieldErrors.service ? "contact-service-error" : undefined}
                   onBlur={handleFieldBlur}
