@@ -19,7 +19,6 @@ export function useYoutubeComments(limit = 3): Testimonial[] {
             .map((item) => ({
               id: `yt-${item.id}`,
               name: item.name.replace(/^@/, ""),
-              role: "من تعليقات قناة خوارزم",
               avatar: item.avatar || undefined,
               quote: item.quote.trim(),
               source: { kind: "youtube" as const, url: item.sourceUrl },

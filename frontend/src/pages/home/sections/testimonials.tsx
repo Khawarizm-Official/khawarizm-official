@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Section, TestimonialPager } from "@/components/blocks";
+import { Section, TestimonialTrack } from "@/components/blocks";
 import { FadeIn } from "@/components/motion";
 import { SectionHeading } from "@/components/ui";
 import { SCREENSHOT_TESTIMONIALS } from "@/constants/testimonials";
@@ -16,7 +16,7 @@ function interleave(a: Testimonial[], b: Testimonial[]) {
   return out;
 }
 
-/** 06 — what people wrote, three at a time. Screenshots and live YouTube comments share one card; each card says where it came from. */
+/** 05 — what people wrote, on a sideways track: screenshots and live YouTube comments share one card. */
 function Testimonials() {
   const youtube = useYoutubeComments(9);
   const items = useMemo(() => interleave(youtube, SCREENSHOT_TESTIMONIALS), [youtube]);
@@ -25,7 +25,7 @@ function Testimonials() {
     <Section id="testimonials" tone="background" className="scroll-mt-24" containerClassName="py-20 md:py-28">
       <SectionHeading index="05" eyebrow="آراء" title="اللي الناس كتبته عننا" />
       <FadeIn y={16} className="mt-12 md:mt-16">
-        <TestimonialPager items={items} label="آراء الناس عننا" />
+        <TestimonialTrack items={items} label="آراء الناس عننا" />
       </FadeIn>
     </Section>
   );

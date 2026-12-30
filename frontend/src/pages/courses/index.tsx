@@ -1,7 +1,7 @@
 import { buttonVariants } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import { ContactSection } from "@/components/contact";
-import { CourseLessons, CourseRows, PageHero, Section, TestimonialPager } from "@/components/blocks";
+import { CourseLessons, CourseRows, PageHero, Section, TestimonialTrack } from "@/components/blocks";
 import { FadeIn } from "@/components/motion";
 import { SectionHeading } from "@/components/ui";
 import { COURSES } from "@/constants/home";
@@ -61,12 +61,12 @@ function CoursesPage() {
         <Section id="comments" tone="background" className="scroll-mt-24" containerClassName="py-16 md:py-24">
           <SectionHeading index="02" eyebrow="من المتعلّمين" title="اللي كتبوه على يوتيوب" />
           <FadeIn y={16} className="mt-10 md:mt-12">
-            <TestimonialPager items={comments} label="تعليقات المتعلّمين على يوتيوب" />
+            <TestimonialTrack items={comments} label="تعليقات المتعلّمين على يوتيوب" />
           </FadeIn>
         </Section>
       )}
 
-      <Section tone="background" containerClassName="pb-16 md:pb-24">
+      <Section tone="background" containerClassName="py-12 md:py-16">
         <p className="mb-6 max-w-2xl text-lg leading-8 text-foreground">
           كورسات جديدة بتتجهّز، وبنعلن عنها أول بأول في قناة خوارزم على واتساب.
         </p>

@@ -70,10 +70,8 @@ export type TestimonialSource =
 export type Testimonial = {
   id: string;
   quote: string;
-  /** Person's name when it is known. */
+  /** Person's name when it is known; empty for anonymous feedback. */
   name: string;
-  /** What we know about them (role, what they took), when the source says it. */
-  role?: string;
   /** Profile picture URL when one exists; otherwise the card shows an initial. */
   avatar?: string;
   source: TestimonialSource;
