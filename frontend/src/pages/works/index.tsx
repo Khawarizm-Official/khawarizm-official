@@ -11,14 +11,14 @@ function WorksPage() {
     <>
       <SEO
         title="أعمالنا"
-        description="أعمال استوديو خوارزم: مواقع وتطبيقات بتجربة وهوية خاصة بكل مشروع."
+        description="أعمال استوديو خوارزم: مواقع وأنظمة بتجربة وهوية خاصة بكل مشروع."
         canonical={ROUTES.works}
         breadcrumb={[
           { name: "الرئيسية", path: ROUTES.home },
           { name: "أعمالنا" },
         ]}
       />
-      <PageHero art={["layers", "web", "app"]} eyebrow="الأعمال" title="مشاريع بنيناها فعلًا" lead="مواقع وتطبيقات بتجربة وهوية خاصة بكل مشروع، افتح أي مشروع وشوف التفاصيل." />
+      <PageHero art={["layers", "web", "app"]} eyebrow="الأعمال" title="مشاريع بنيناها فعلًا" lead="مواقع وأنظمة بتجربة وهوية خاصة بكل مشروع، افتح أي مشروع وشوف التفاصيل." />
       <WorksWorkshop />
       <WorksGallery />
       <ContactSection title="مشروعك الجاي ممكن يبقى هنا" description="احكيلنا الفكرة، وهنرد عليك بالخطوة الأنسب." />

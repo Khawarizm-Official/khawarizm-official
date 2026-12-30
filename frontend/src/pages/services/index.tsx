@@ -11,9 +11,9 @@ function ServicesPage() {
     <>
       <SEO
         title="خدماتنا"
-        description="استوديو خوارزم بيقدّم مواقع إلكترونية وتطبيقات وAI Integrations وAI Automations، من فهم الفكرة لحد الإطلاق."
+        description="استوديو خوارزم بيقدّم مواقع إلكترونية وأنظمة وAI Integrations وAI Automations، من فهم الفكرة لحد الإطلاق."
         canonical={ROUTES.services}
-        keywords={["تصميم مواقع", "تطوير تطبيقات", "AI Integrations", "AI Automations", "استوديو برمجة"]}
+        keywords={["تصميم مواقع", "تطوير أنظمة ولوحات تحكم", "AI Integrations", "AI Automations", "استوديو برمجة"]}
         breadcrumb={[
           { name: "الرئيسية", path: ROUTES.home },
           { name: "خدماتنا" },
@@ -23,7 +23,7 @@ function ServicesPage() {
         art={["automation", "ai-chat", "code"]}
         eyebrow="الخدمات"
         title="بنبني اللي مشروعك محتاجه"
-        lead="مواقع وتطبيقات وحلول ذكاء اصطناعي وأتمتة، بخطوات واضحة من الفكرة للإطلاق."
+        lead="مواقع وأنظمة وحلول ذكاء اصطناعي وأتمتة، بخطوات واضحة من الفكرة للإطلاق."
       />
       <ServicesList />
       <ServiceSteps />

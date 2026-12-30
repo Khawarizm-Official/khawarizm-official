@@ -3,9 +3,9 @@ import { HOME_ANCHORS, ROUTES } from "@/router/routes";
 
 export const SITE = {
   name: "خوارزم",
-  tagline: "استوديو تقني · مواقع وتطبيقات وحلول AI",
+  tagline: "استوديو تقني · مواقع وأنظمة وحلول AI",
   /** One sentence used in the footer and as the default pitch. */
-  pitch: "استوديو تقني بنصمّم ونبني مواقع وتطبيقات وحلول ذكاء اصطناعي، بهوية خاصة لكل مشروع.",
+  pitch: "استوديو تقني بنصمّم ونبني مواقع وأنظمة وحلول ذكاء اصطناعي، بهوية خاصة لكل مشروع.",
 } as const;
 
 /**

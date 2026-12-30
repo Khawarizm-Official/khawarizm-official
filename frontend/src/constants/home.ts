@@ -9,13 +9,13 @@ import type {
 const ALL_PROJECT_FILTERS: { id: "all" | ProjectKind; label: string; art: ArtName }[] = [
   { id: "all", label: "الكل", art: "layers" },
   { id: "website", label: "مواقع", art: "web" },
-  { id: "app", label: "تطبيقات", art: "app" },
+  { id: "app", label: "أنظمة", art: "app" },
   { id: "other", label: "أخرى", art: "star" },
 ];
 
 export const KIND_LABELS: Record<ProjectKind, string> = {
   website: "موقع",
-  app: "تطبيق",
+  app: "نظام",
   other: "أخرى",
 };
 
@@ -247,7 +247,6 @@ export const COURSES: Course[] = [
     hubUrl: hubUrl("/courses/crs-mxnp4snxtjf"),
     youtubeUrl: "https://youtube.com/playlist?list=PLbSL3giyvFyc",
     communityUrl: "https://chat.whatsapp.com/IwVUD18l7wTKwBPh6sZ0LG?s=cl&p=a&iam=2",
-    facts: ["free", "arabic", "youtube"],
   },
 ];
 

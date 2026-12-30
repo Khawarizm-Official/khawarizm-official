@@ -300,3 +300,14 @@
     translate: 0 4px;
   }
 }
+
+/* The one "start a project" button under the services: a soft gold ring breathes around it. */
+@media (prefers-reduced-motion: no-preference) {
+  .cta-breathe {
+    animation: cta-breathe 2.8s ease-in-out infinite;
+  }
+  @keyframes cta-breathe {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--app-brand) 70%, transparent); }
+    50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--app-brand) 0%, transparent); }
+  }
+}

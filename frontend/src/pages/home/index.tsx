@@ -7,7 +7,7 @@ import { Hub } from "./sections/hub";
 import { Process } from "./sections/process";
 import { Services } from "./sections/services";
 import { Testimonials } from "./sections/testimonials";
-import { WorkTicker } from "./sections/work-ticker";
+import { Offer } from "./sections/offer";
 import { Works } from "./sections/works";
 
 /** Home follows the navigation: studio → offer → work → services (and process) → courses → opinions → Hub → contact. */
@@ -16,7 +16,7 @@ function HomePage() {
     <>
       <SEO canonical={ROUTES.home} />
       <Hero />
-      <WorkTicker />
+      <Offer />
       <Works />
       <Services />
       <Process />

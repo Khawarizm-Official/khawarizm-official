@@ -5,7 +5,7 @@ import { art, bot, box, btn, chip, frame, lines, pic, ring, text, tick, type Blo
 const COLS = [5, 36, 67];
 const SERVICES = [
   { title: "مواقع", art: "web" as const },
-  { title: "تطبيقات", art: "app" as const },
+  { title: "أنظمة", art: "app" as const },
   { title: "ذكاء اصطناعي", art: "ai-chat" as const },
 ];
 const PICS = ["hills", "grid", "map"] as const;
