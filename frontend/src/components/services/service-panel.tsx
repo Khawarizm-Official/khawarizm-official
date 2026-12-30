@@ -18,7 +18,7 @@ function ServicePanel({ service, heading: Heading = "h3" }: { service: ServiceDe
 
   return (
     <article className="rounded-[28px] border-2 border-navy bg-surface p-4 text-foreground sm:p-6 lg:p-8">
-      <div className="grid items-start gap-7 lg:grid-cols-12 lg:gap-10">
+      <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-12 lg:gap-10">
         <div className="min-w-0 lg:col-span-5">
           <div className="flex items-center gap-4">
             <Glyph name={look.glyph} size={68} className="shrink-0" />

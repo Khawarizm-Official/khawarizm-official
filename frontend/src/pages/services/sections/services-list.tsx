@@ -10,7 +10,7 @@ import { ROUTES } from "@/router/routes";
 function ServicesList() {
   return (
     <Section tone="sand" containerClassName="py-16 md:py-24">
-      <div className="grid gap-8 md:gap-10">
+      <div className="grid grid-cols-1 gap-8 md:gap-10">
         {SERVICES_DETAIL.map((service) => (
           <div key={service.id} id={service.id} className="scroll-mt-24">
             <ServicePanel service={service} heading="h2" />

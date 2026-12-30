@@ -228,7 +228,7 @@ function LaunchPad({ className }: { className?: string }) {
                   )}
                 >
                   <span className="font-heading text-sm font-extrabold">{stage.label}</span>
-                  <span className={cn("text-[11px] leading-4", launched ? "opacity-90" : "opacity-60")}>{launched ? stage.orbit : "مرحلة " + (order + 1).toLocaleString("ar-EG")}</span>
+                  <span className="text-[11px] leading-4">{launched ? stage.orbit : "مرحلة " + (order + 1).toLocaleString("ar-EG")}</span>
                 </RouteLink>
               </li>
             );
