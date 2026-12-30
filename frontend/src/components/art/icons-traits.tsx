@@ -22,7 +22,7 @@ export const TRAIT_ICONS = {
   arabic: (
     <>
       <path d="M32 5c14 0 25 8.500 25 20S46 45 32 45c-2.500 0-4.800-.3-7-.9L12 52l3-10.500C10.500 38 7 32 7 25 7 13.500 18 5 32 5Z" fill={WHITE} />
-      <text x="31" y="35" textAnchor="middle" fontSize="27" fontWeight="700" fill={INK} stroke="none" fontFamily="'Readex Pro Variable', sans-serif">
+      <text x="31" y="35" textAnchor="middle" fontSize="27" fontWeight="700" fill={INK} stroke="none" fontFamily="'Alexandria Variable', sans-serif">
         ع
       </text>
       <path d="M17 39h28" stroke={NAVY_300} strokeWidth="1.200" strokeDasharray="2 2.500" />

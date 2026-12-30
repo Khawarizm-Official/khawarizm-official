@@ -315,3 +315,16 @@
     50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--app-brand) 0%, transparent); }
   }
 }
+
+/* Countdown numerals in the launch hero. */
+@media (prefers-reduced-motion: no-preference) {
+  .launch-count {
+    animation: launch-count 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes launch-count {
+    from {
+      opacity: 0;
+      transform: scale(1.7);
+    }
+  }
+}
