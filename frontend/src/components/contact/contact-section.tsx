@@ -46,7 +46,7 @@ function ContactSection({
             <li>
               <a href={CONTACT_EMAIL.href} className="flex min-h-11 items-center gap-3 hover:text-brand">
                 <Mail aria-hidden className="size-5 shrink-0 text-brand" />
-                <span dir="ltr" className="font-heading font-semibold break-all">{CONTACT_EMAIL.value}</span>
+                <span dir="ltr" className="font-heading text-sm font-semibold break-words sm:text-base">{CONTACT_EMAIL.value.split("@")[0]}<wbr />@{CONTACT_EMAIL.value.split("@")[1]}</span>
               </a>
             </li>
           </ul>

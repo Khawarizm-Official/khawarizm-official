@@ -60,9 +60,9 @@ function ServiceRows({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
                 {service.id === "web" && <DeviceRow />}
                 <ol aria-label={`مراحل ${service.title}`} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {service.flow.map((step, i) => (
-                    <li key={step} className={cn("rounded-thumbnail p-3", tone.chip)}>
-                      <span aria-hidden className="grid size-7 place-items-center rounded-pill bg-brand font-mono text-sm font-bold text-brand-foreground ring-1 ring-navy/30">{i + 1}</span>
-                      <span className="mt-2 block font-heading text-sm leading-6 font-bold">{step}</span>
+                    <li key={step} className={cn("flex items-center gap-2 rounded-thumbnail p-2.5 sm:block sm:p-3", tone.chip)}>
+                      <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-pill bg-brand font-mono text-sm font-bold text-brand-foreground ring-1 ring-navy/30">{i + 1}</span>
+                      <span className="block font-heading text-sm leading-6 font-bold sm:mt-2">{step}</span>
                     </li>
                   ))}
                 </ol>

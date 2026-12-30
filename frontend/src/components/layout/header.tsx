@@ -124,7 +124,7 @@ function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="overflow-hidden border-t border-border bg-background lg:hidden"
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-80px)] overflow-y-auto border-y border-border bg-background lg:hidden"
           >
             <Container className="pb-6 pt-2">
               <nav aria-label="التنقل على الهاتف">

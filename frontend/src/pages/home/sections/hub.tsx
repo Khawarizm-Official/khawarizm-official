@@ -21,7 +21,7 @@ function Hub() {
           {HUB.categories.map((category) => {
             const { art, hint } = HUB_ART[category.path.split("/").pop() ?? ""];
             return (
-              <li key={category.path} className="flex">
+              <li key={category.path} className="flex max-sm:last:col-span-2">
                 <Hint text={hint} decorative className="flex w-full">
                   <a
                     href={hubUrl(category.path)}

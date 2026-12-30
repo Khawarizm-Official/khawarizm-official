@@ -57,7 +57,7 @@ function Footer() {
                   className={`${linkClass} [overflow-wrap:anywhere]`}
                 >
                   <Art name={CHANNEL_ART[item.label]} size={30} className="me-3 shrink-0" />
-                  {item.label === "واتساب" ? "واتساب" : item.label === "الهاتف" ? <span dir="ltr">{item.value}</span> : item.value}
+                  {item.label === "واتساب" ? "واتساب" : item.label === "الهاتف" ? <span dir="ltr">{item.value}</span> : <span dir="ltr">{item.value.split("@")[0]}<wbr />@{item.value.split("@")[1]}</span>}
                 </a>
               </li>
             ))}
