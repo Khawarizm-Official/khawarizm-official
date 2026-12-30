@@ -1,4 +1,4 @@
-import { ArrowUpLeft } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { Section, ServiceRows } from "@/components/blocks";
 import { buttonVariants, RouteLink } from "@/components/ui";
 import { SERVICES_MORE } from "@/constants/services";
@@ -10,11 +10,11 @@ function ServicesList() {
   return (
     <Section tone="sand" containerClassName="py-16 md:py-24">
       <ServiceRows heading="h2" />
-      <div className="mt-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+      <div className="mt-14 flex flex-col items-center gap-6 text-center">
         <p className="max-w-xl text-lg leading-8 text-foreground">{SERVICES_MORE}</p>
-        <RouteLink href={ROUTES.contact} className={cn(buttonVariants({ size: "lg" }), "w-full md:w-auto")}>
+        <RouteLink href={`${ROUTES.services}#contact`} className={cn(buttonVariants({ size: "lg" }), "cta-breathe min-w-64")}>
           ابدأ مشروعك
-          <ArrowUpLeft aria-hidden className="size-5" />
+          <ArrowDown aria-hidden className="size-5" />
         </RouteLink>
       </div>
     </Section>

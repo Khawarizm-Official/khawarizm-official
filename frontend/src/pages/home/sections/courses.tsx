@@ -1,43 +1,46 @@
-import { CourseRows, Section } from "@/components/blocks";
-import { buttonVariants, SectionHeading } from "@/components/ui";
-import { WHATSAPP_LINKS } from "@/constants/contact";
+import { ArrowUpLeft } from "lucide-react";
+import { Art } from "@/components/art";
+import { Section } from "@/components/blocks";
+import { FadeIn } from "@/components/motion";
+import { buttonVariants, RouteLink, SectionHeading } from "@/components/ui";
+import { COURSES } from "@/constants/home";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/router/routes";
-import { RouteLink } from "@/components/ui";
 
-/** 03 — Courses: every course, in full. The count comes live from YouTube. */
+/** 04 — Courses: what we teach now, said briefly, with one action: watch the Go course. */
 function Courses() {
-  const channel = WHATSAPP_LINKS[0];
+  const [course] = COURSES;
 
   return (
     <Section id="courses" tone="background" className="scroll-mt-24" containerClassName="py-20 md:py-28">
-      <div className="grid gap-8 md:grid-cols-12 md:items-end">
-        <SectionHeading
-          className="md:col-span-7"
-          index="03"
-          eyebrow="الكورسات"
-          title="بنعلّم البرمجة بالعربي، خطوة بخطوة"
-        />
-        <p className="text-lg leading-9 text-muted md:col-span-5">
-          كورسات مجانية على يوتيوب، ومعاها مجتمع بيسندك وإنت بتتعلّم.
-        </p>
-      </div>
+      <SectionHeading size="md" index="04" eyebrow="الكورسات" title="بنعلّم البرمجة بالعربي، خطوة بخطوة" />
+      <p className="mt-4 max-w-2xl text-lg leading-9 text-muted">كورسات مجانية على يوتيوب، ومعاها جروب بيسندك وإنت بتتعلّم.</p>
 
-      <div className="mt-12 md:mt-16">
-        <CourseRows />
-      </div>
-
-      <div className="mt-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <p className="text-lg leading-8 text-foreground">كورسات جديدة بتتجهّز، وبنعلن عنها أول بأول في قناة خوارزم.</p>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <a href={channel.href} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "secondary" }), "w-full sm:w-auto")}>
-            تابع القناة على واتساب
-          </a>
-          <RouteLink href={ROUTES.courses} className={cn(buttonVariants({ variant: "ghost" }), "w-full sm:w-auto")}>
-            صفحة الكورسات
-          </RouteLink>
+      <FadeIn y={16} className="mt-10 rounded-[24px] border border-border-strong bg-surface p-6 sm:p-8 lg:p-10">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+            <span className="grid size-24 shrink-0 place-items-center rounded-2xl bg-sand">
+              <Art name="learn" size={76} />
+            </span>
+            <div className="max-w-xl">
+              <h3 className="font-heading text-2xl leading-snug font-bold text-foreground md:text-3xl">{course.title}</h3>
+              <p className="mt-3 text-base leading-8 text-muted">{course.description}</p>
+            </div>
+          </div>
+          <div className="flex shrink-0 flex-col items-stretch gap-2">
+            <a href={course.youtubeUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "lg" }), "h-16 text-lg")}>
+              <Art name="play" size={36} />
+              شاهد كورس Go على يوتيوب
+              <ArrowUpLeft aria-hidden className="size-5" />
+            </a>
+            <RouteLink href={ROUTES.courses} className="min-h-11 text-center font-heading text-sm leading-[2.75rem] font-semibold text-link underline underline-offset-4 hover:text-link-hover">
+              تفاصيل الكورس وجروب المتابعة
+            </RouteLink>
+          </div>
         </div>
-      </div>
+      </FadeIn>
+
+      <p className="mt-6 text-base leading-8 text-muted">كورسات جديدة بتتجهّز.</p>
     </Section>
   );
 }

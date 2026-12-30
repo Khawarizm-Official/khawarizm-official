@@ -9,7 +9,7 @@ import { Art } from "@/components/art";
 import { STEP_ART } from "@/constants/art-map";
 import { SERVICE_STEPS } from "@/constants/services";
 import { GSAP_EASE as E } from "@/lib/motion";
-import { ROUTES } from "@/router/routes";
+import { HOME_ANCHORS } from "@/router/routes";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -58,7 +58,7 @@ function Process() {
 
   return (
     <Section ref={rootRef} id="process" tone="navy" className="scroll-mt-24" containerClassName="py-20 md:py-28">
-      <SectionHeading tone="dark" index="05" eyebrow="الخطوات" title="بعد ما تتواصل، هيحصل إيه؟" />
+      <SectionHeading tone="dark" index="03" eyebrow="الخطوات" title="بعد ما تتواصل، هيحصل إيه؟" />
 
       <ol data-p="list" className="relative mt-14 grid grid-cols-1 gap-12 md:mt-20 md:grid-cols-3 md:gap-10">
         {/* track + fill: vertical on mobile, horizontal from md */}
@@ -87,7 +87,7 @@ function Process() {
       </ol>
 
       <div className="mt-14 md:mt-20">
-        <RouteLink href={ROUTES.contact} className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}>
+        <RouteLink href={HOME_ANCHORS.contact} className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}>
           ابدأ مشروعك
           <ArrowUpLeft aria-hidden className="size-5" />
         </RouteLink>

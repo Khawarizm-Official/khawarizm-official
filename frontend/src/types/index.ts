@@ -34,15 +34,23 @@ export type Course = {
   level: string;
   duration: string;
   description: string;
+  /** The course page on Khawarizm Hub (all lessons in order). */
+  hubUrl?: string;
   youtubeUrl?: string;
   communityUrl?: string;
   /** Facts the description already states, shown as badges. Only list what is true for this course. */
-  facts?: CourseFact[];
 };
 
-export type CourseFact = "free" | "arabic" | "youtube";
 
 export type ServiceDetail = {
+  /** English name, shown small under the Arabic title. */
+  en: string;
+  /** What the client ends up with, in a few words each. */
+  outputs: string[];
+  /** The four stages of this service, in order. */
+  flow: string[];
+  /** What the price depends on (no fixed prices are published). */
+  priceBy: string;
   /** Anchor id, e.g. `/services#web`. */
   id: string;
   title: string;
@@ -62,10 +70,8 @@ export type TestimonialSource =
 export type Testimonial = {
   id: string;
   quote: string;
-  /** Person's name when it is known. */
+  /** Person's name when it is known; empty for anonymous feedback. */
   name: string;
-  /** What we know about them (role, what they took), when the source says it. */
-  role?: string;
   /** Profile picture URL when one exists; otherwise the card shows an initial. */
   avatar?: string;
   source: TestimonialSource;

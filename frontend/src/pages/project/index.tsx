@@ -8,7 +8,7 @@ import { WHATSAPP_LINKS } from "@/constants/contact";
 import { KIND_LABELS, PROJECTS } from "@/constants/home";
 import { cn } from "@/lib/utils";
 import { SEO } from "@/seo";
-import { ROUTES } from "@/router/routes";
+import { HOME_ANCHORS, ROUTES } from "@/router/routes";
 import { NotFoundPage } from "@/pages/not-found";
 
 function hostOf(url: string) {
@@ -177,7 +177,7 @@ function ProjectPage() {
         <CtaBand
           title="عايز مشروعك يبقى هنا؟"
           description="احكيلنا الفكرة، وهنرد عليك بالخطوة الأنسب."
-          cta={{ href: ROUTES.contact, label: "ابدأ مشروعك" }}
+          cta={{ href: HOME_ANCHORS.contact, label: "ابدأ مشروعك" }}
           secondary={{ href: WHATSAPP_LINKS[2].href, label: "كلمنا على واتساب", external: true }}
         />
       </Section>

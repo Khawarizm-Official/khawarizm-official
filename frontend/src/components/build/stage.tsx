@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { WindowDots } from "@/components/ui/window-dots";
 import { useInView } from "@/hooks/use-in-view";
 import { cn } from "@/lib/utils";
 import { BlockView } from "./blocks";
@@ -102,13 +103,9 @@ export function BuildStage({ scenes, label, aspect = "wide", legend = true, clas
 
   return (
     <figure ref={rootRef} role="img" aria-label={label} className={cn("select-none", className)}>
-      <div className="overflow-hidden rounded-thumbnail border border-navy-border bg-navy">
-        <div aria-hidden className="flex items-center gap-[max(8px,1.4cqw)] bg-navy-surface px-3 py-2.5">
-          <span className="flex gap-1.5">
-            <i className="block size-2.5 rounded-full bg-brand" />
-            <i className="block size-2.5 rounded-full bg-navy-400" />
-            <i className="block size-2.5 rounded-full bg-navy-300" />
-          </span>
+      <div className="overflow-hidden rounded-xl border border-navy-border bg-navy">
+        <div aria-hidden dir="ltr" className="flex items-center gap-[max(8px,1.4cqw)] bg-navy-surface px-3 py-2.5">
+          <WindowDots />
           <span dir="ltr" className="relative mx-auto h-6 w-[min(56%,320px)] rounded-full bg-navy font-mono text-xs leading-6 text-navy-muted">
             {scenes.map((scene, i) => (
               <span key={scene.id} data-url={scene.id} className={cn("absolute inset-0 truncate px-3 text-center", i > 0 && "opacity-0")}>
@@ -116,7 +113,7 @@ export function BuildStage({ scenes, label, aspect = "wide", legend = true, clas
               </span>
             ))}
           </span>
-          <span className="relative h-6 w-[5.5rem] shrink-0 font-heading text-xs font-bold leading-6">
+          <span dir="rtl" className="relative h-6 w-[5.5rem] shrink-0 font-heading text-xs font-bold leading-6">
             <span data-live-wait className="absolute inset-0 flex items-center justify-end gap-1.5 text-navy-muted opacity-0">
               جارٍ البناء
               <i className="block size-2 rounded-full bg-brand" />

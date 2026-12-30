@@ -11,7 +11,7 @@ const linkClass =
   "inline-flex min-h-11 items-center text-base text-navy-foreground/80 transition-colors hover:text-brand md:min-h-9";
 
 function FooterHeading({ children }: { children: string }) {
-  return <h2 className="mb-3 font-mono text-xs font-medium tracking-[0.18em] text-brand uppercase" dir="ltr">{children}</h2>;
+  return <h2 className="mb-3 font-heading text-sm font-bold text-brand">{children}</h2>;
 }
 
 function Footer() {
@@ -24,7 +24,7 @@ function Footer() {
         </div>
 
         <nav aria-label="روابط الموقع" className="md:col-span-2">
-          <FooterHeading>Pages</FooterHeading>
+          <FooterHeading>الصفحات</FooterHeading>
           <ul>
             {FOOTER_MENU.map((item) => (
               <li key={item.label}>
@@ -47,7 +47,7 @@ function Footer() {
         </nav>
 
         <div className="md:col-span-3">
-          <FooterHeading>Contact</FooterHeading>
+          <FooterHeading>تواصل</FooterHeading>
           <ul>
             {CONTACT_CHANNELS.map((item) => (
               <li key={item.label}>
@@ -57,7 +57,7 @@ function Footer() {
                   className={`${linkClass} [overflow-wrap:anywhere]`}
                 >
                   <Art name={CHANNEL_ART[item.label]} size={30} className="me-3 shrink-0" />
-                  {item.label === "واتساب" ? "واتساب" : item.label === "الهاتف" ? <span dir="ltr">{item.value}</span> : item.value}
+                  {item.label === "واتساب" ? "واتساب" : item.label === "الهاتف" ? <span dir="ltr">{item.value}</span> : <span dir="ltr">{item.value.split("@")[0]}<wbr />@{item.value.split("@")[1]}</span>}
                 </a>
               </li>
             ))}
@@ -65,7 +65,7 @@ function Footer() {
         </div>
 
         <div className="md:col-span-2">
-          <FooterHeading>Follow</FooterHeading>
+          <FooterHeading>تابعنا</FooterHeading>
           <ul className="grid grid-cols-3 gap-x-3 gap-y-4 pt-1">
             {SOCIAL_LINKS.map((social) => (
               <li key={social.label}>

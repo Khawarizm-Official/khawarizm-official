@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useLocation, useOutlet } from "react-router";
 import { Footer, Header, WhatsAppFab } from "@/components/layout";
 import { ArtDefs } from "@/components/art";
+import { useHashScroll } from "@/hooks/use-hash-scroll";
 import { pageTransitionProps } from "@/components/motion/variants";
 
 /** Pointer-only polish: loaded after the page, so GSAP stays out of the entry bundle. */
@@ -13,6 +14,7 @@ function RootLayout() {
   const location = useLocation();
   /** Snapshot the current outlet so the exiting page keeps rendering its own content while it animates out (mode="wait"). */
   const outlet = useOutlet();
+  useHashScroll();
 
   return (
     /** `reducedMotion="user"` makes every motion animation respect the OS "reduce motion" setting. */
@@ -30,6 +32,7 @@ function RootLayout() {
           <AnimatePresence mode="wait" initial>
             <motion.div
               key={location.pathname}
+              data-path={location.pathname}
               {...pageTransitionProps}
               className="min-h-full"
             >

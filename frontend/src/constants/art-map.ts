@@ -7,8 +7,8 @@ import type { ArtName } from "@/components/art";
 
 export const SERVICE_ART: Record<string, { art: ArtName; hint: string }> = {
   web: { art: "web", hint: "مواقع بهوية تخص مشروعك، متجاوبة على كل الأجهزة" },
-  apps: { art: "app", hint: "تطبيقات وأنظمة بتنظّم الشغل أو بتقدّم خدمة رقمية" },
-  "ai-integrations": { art: "ai-chat", hint: "ذكاء اصطناعي جوه موقعك أو تطبيقك: مساعد، بحث، تلخيص" },
+  apps: { art: "app", hint: "أنظمة ولوحات تحكم بتنظّم الشغل أو بتقدّم خدمة رقمية" },
+  "ai-integrations": { art: "ai-chat", hint: "ذكاء اصطناعي جوه موقعك أو نظامك: مساعد، بحث، تلخيص" },
   "ai-automations": { art: "automation", hint: "الشغل المتكرر يتعمل لوحده: ربط أدوات وتقارير وردود" },
 };
 

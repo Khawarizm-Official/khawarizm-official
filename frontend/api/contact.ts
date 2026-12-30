@@ -79,12 +79,19 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return respond(res, 400, { error: "Please check the required fields." });
   }
 
+  // Keep in step with CONTACT_SERVICE_OPTIONS in src/constants/contact.ts.
   const allowedServices = [
-    "الدورات التعليمية",
-    "تصميم المواقع",
-    "تطوير التطبيقات",
+    "موقع إلكتروني",
+    "نظام أو لوحة تحكم",
+    "دمج الذكاء الاصطناعي",
+    "أتمتة بالذكاء الاصطناعي",
+    "مش متأكد، عايز أستشير",
     "استفسار عام",
     "شراكة أو تعاون",
+    // still sent by tabs opened before this release
+    "تطبيق",
+    "AI Integrations",
+    "AI Automations",
   ];
   const allowedPreferences = ["البريد الإلكتروني", "واتساب", "مكالمة هاتفية"];
 

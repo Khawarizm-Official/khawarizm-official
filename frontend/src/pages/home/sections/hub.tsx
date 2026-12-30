@@ -12,7 +12,7 @@ function Hub() {
   return (
     <Section id="hub" tone="navy" className="scroll-mt-24" containerClassName="py-20 md:py-28">
       <div className="grid gap-10 md:grid-cols-12 md:items-end">
-        <SectionHeading className="md:col-span-7" tone="dark" index="07" eyebrow={HUB.name} title="وكمان عندنا خوارزم هاب" />
+        <SectionHeading className="md:col-span-7" tone="dark" index="06" eyebrow={HUB.name} title="وكمان عندنا خوارزم هاب" />
         <p className="text-lg leading-9 text-navy-muted md:col-span-5">{HUB.description}</p>
       </div>
 
@@ -21,18 +21,21 @@ function Hub() {
           {HUB.categories.map((category) => {
             const { art, hint } = HUB_ART[category.path.split("/").pop() ?? ""];
             return (
-              <li key={category.path}>
-                <Hint text={hint} decorative className="w-full">
+              <li key={category.path} className="flex max-sm:last:col-span-2">
+                <Hint text={hint} decorative className="flex w-full">
                   <a
                     href={hubUrl(category.path)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex w-full flex-col items-center gap-4 rounded-thumbnail border border-navy-border bg-navy-surface px-3 pt-6 pb-5 text-center transition-[border-color,background-color,translate] duration-200 hover:-translate-y-1 hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none"
+                    className="group flex w-full flex-col items-center gap-4 rounded-thumbnail border-2 border-transparent bg-surface px-3 pt-6 pb-5 text-center transition-[border-color,background-color,translate] duration-200 hover:-translate-y-1 hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-reduce:transition-none"
                   >
                     <span className="grid size-[84px] place-items-center rounded-pill bg-sand transition-transform duration-200 group-hover:scale-105 motion-reduce:transform-none">
                       <Art name={art} size={56} />
                     </span>
-                    <span className="font-heading text-lg font-bold text-navy-foreground">{category.label}</span>
+                    <span className="flex items-center gap-1.5 font-heading text-lg font-bold text-foreground">
+                      {category.label}
+                      <ArrowUpLeft aria-hidden className="size-4 opacity-60" />
+                    </span>
                   </a>
                 </Hint>
               </li>
@@ -62,7 +65,7 @@ function Hub() {
             تصفّح الفرص
             <ArrowUpLeft aria-hidden className="size-5" />
           </a>
-          <a href={HUB.url} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "light", size: "lg" }), "w-full sm:w-auto")}>
+          <a href={HUB.url} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "surface", size: "lg" }), "w-full sm:w-auto")}>
             زور {HUB.name}
           </a>
         </div>
