@@ -1,5 +1,5 @@
 import type { NavItem } from "@/types";
-import { ROUTES } from "@/router/routes";
+import { HOME_ANCHORS, ROUTES } from "@/router/routes";
 
 export const SITE = {
   name: "خوارزم",
@@ -38,23 +38,16 @@ export const HUB = {
 /** Absolute URL of a page on the Hub. */
 export const hubUrl = (path = "") => `${HUB.url}${path}`;
 
-/** Main navigation (the call-to-action button goes to contact, so it is not repeated here). */
+/** Main navigation. Work, services and courses move through Home; About (and the Hub) are their own pages. */
 export const NAV_ITEMS: NavItem[] = [
   { label: "الرئيسية", href: ROUTES.home },
-  { label: "الأعمال", href: ROUTES.works },
-  { label: "الخدمات", href: ROUTES.services },
-  { label: "الكورسات", href: ROUTES.courses },
+  { label: "الأعمال", href: HOME_ANCHORS.works },
+  { label: "الخدمات", href: HOME_ANCHORS.services },
+  { label: "الكورسات", href: HOME_ANCHORS.courses },
   { label: "من نحن", href: ROUTES.about },
 ];
 
-export const FOOTER_MENU: NavItem[] = [
-  { label: "الرئيسية", href: ROUTES.home },
-  { label: "الأعمال", href: ROUTES.works },
-  { label: "الخدمات", href: ROUTES.services },
-  { label: "الكورسات", href: ROUTES.courses },
-  { label: "من نحن", href: ROUTES.about },
-  { label: "ابدأ مشروعك", href: ROUTES.contact },
-];
+export const FOOTER_MENU: NavItem[] = [...NAV_ITEMS, { label: "ابدأ مشروعك", href: HOME_ANCHORS.contact }];
 
 export const FOOTER_LEGAL: NavItem[] = [
   { label: "سياسة الخصوصية", href: ROUTES.privacy },

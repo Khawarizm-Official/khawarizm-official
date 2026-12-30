@@ -23,7 +23,7 @@ function Testimonials() {
 
   return (
     <Section id="testimonials" tone="background" className="scroll-mt-24" containerClassName="py-20 md:py-28">
-      <SectionHeading index="06" eyebrow="آراء" title="اللي الناس كتبته عننا" />
+      <SectionHeading index="05" eyebrow="آراء" title="اللي الناس كتبته عننا" />
       <FadeIn y={16} className="mt-12 md:mt-16">
         <TestimonialPager items={items} label="آراء الناس عننا" />
       </FadeIn>

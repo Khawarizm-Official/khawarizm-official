@@ -1,4 +1,7 @@
-import { CourseLessons, CourseRows, CtaBand, PageHero, Section, TestimonialPager } from "@/components/blocks";
+import { buttonVariants } from "@/components/ui";
+import { cn } from "@/lib/utils";
+import { ContactSection } from "@/components/contact";
+import { CourseLessons, CourseRows, PageHero, Section, TestimonialPager } from "@/components/blocks";
 import { FadeIn } from "@/components/motion";
 import { SectionHeading } from "@/components/ui";
 import { COURSES } from "@/constants/home";
@@ -64,16 +67,15 @@ function CoursesPage() {
       )}
 
       <Section tone="background" containerClassName="pb-16 md:pb-24">
-        <p className="mb-10 max-w-2xl text-lg leading-8 text-foreground">
+        <p className="mb-6 max-w-2xl text-lg leading-8 text-foreground">
           كورسات جديدة بتتجهّز، وبنعلن عنها أول بأول في قناة خوارزم على واتساب.
         </p>
-        <CtaBand
-          title="محتاج تبدأ منين؟"
-          description="احكيلنا مستواك وهدفك، ونرشّحلك البداية المناسبة."
-          cta={{ href: ROUTES.contact, label: "كلمنا" }}
-          secondary={{ href: WHATSAPP_LINKS[0].href, label: "تابع القناة على واتساب", external: true }}
-        />
+        <a href={WHATSAPP_LINKS[0].href} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "dark" }))}>
+          تابع القناة على واتساب
+        </a>
       </Section>
+
+      <ContactSection title="محتاج تبدأ منين؟" description="احكيلنا مستواك وهدفك، ونرشّحلك البداية المناسبة." />
     </>
   );
 }

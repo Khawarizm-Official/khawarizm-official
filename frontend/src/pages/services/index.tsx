@@ -1,7 +1,7 @@
+import { ContactSection } from "@/components/contact";
 import { PageHero } from "@/components/blocks";
 import { SEO } from "@/seo";
 import { ROUTES } from "@/router/routes";
-import { ServicesCta } from "./sections/cta";
 import { ServicesList } from "./sections/services-list";
 import { ServiceSteps } from "./sections/steps";
 
@@ -27,7 +27,7 @@ function ServicesPage() {
       />
       <ServicesList />
       <ServiceSteps />
-      <ServicesCta />
+      <ContactSection title="عندك فكرة نبدأ منها؟" description="احكيلنا عن مشروعك، وهنرد عليك بالخطوة الأنسب." />
     </>
   );
 }

@@ -4,10 +4,13 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpLeft, Menu, X } from "lucide-react";
 import { buttonVariants, RouteLink } from "@/components/ui";
 import { HUB, NAV_ITEMS } from "@/constants/site";
-import { ROUTES } from "@/router/routes";
+import { useActiveSection } from "@/hooks/use-active-section";
+import { contactHref, ROUTES } from "@/router/routes";
 import { cn } from "@/lib/utils";
 import { Container } from "./container";
 import { Logo } from "./logo";
+
+const SPY_SECTIONS = ["works", "services", "courses", "process", "testimonials", "hub", "contact"] as const;
 
 const linkClass =
   "relative whitespace-nowrap px-3 py-2 font-heading text-[15px] font-semibold text-foreground/70 transition-colors hover:text-foreground after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:origin-right after:scale-x-0 after:bg-brand after:transition-transform after:duration-200 hover:after:scale-x-100";
@@ -16,7 +19,19 @@ function Header() {
   const [open, setOpen] = useState(false);
   const { pathname, hash } = useLocation();
 
-  const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
+  const section = useActiveSection(SPY_SECTIONS, pathname === ROUTES.home);
+  const contact = contactHref(pathname);
+
+  const isActive = (href: string) => {
+    // on Home the highlight follows the scroll position
+    if (pathname === ROUTES.home) {
+      if (href === ROUTES.home) return section === null;
+      return href === `/#${section === "process" ? "services" : section}`;
+    }
+    // deeper pages light up the Home section they belong to
+    const page = href.replace("/#", "/");
+    return page !== ROUTES.home && (pathname === page || pathname.startsWith(page + "/"));
+  };
 
   // Close the mobile menu on navigation (adjusting state during render, not in an effect).
   const locationKey = pathname + hash;
@@ -57,7 +72,7 @@ function Header() {
                 <li key={item.label}>
                   <RouteLink
                     href={item.href}
-                    aria-current={active ? "page" : undefined}
+                    aria-current={active ? (pathname === ROUTES.home ? "location" : "page") : undefined}
                     className={cn(linkClass, active && "text-foreground after:scale-x-100")}
                   >
                     {item.label}
@@ -82,7 +97,7 @@ function Header() {
         </nav>
 
         <RouteLink
-          href={ROUTES.contact}
+          href={contact}
           className={cn(buttonVariants({ variant: "primary", size: "md" }), "hidden shrink-0 lg:inline-flex")}
         >
           ابدأ مشروعك
@@ -121,7 +136,7 @@ function Header() {
                         <RouteLink
                           href={item.href}
                           onClick={() => setOpen(false)}
-                          aria-current={active ? "page" : undefined}
+                          aria-current={active ? (pathname === ROUTES.home ? "location" : "page") : undefined}
                           className={cn(
                             "flex min-h-14 items-center justify-between font-heading text-2xl font-bold",
                             active ? "text-brand-ink" : "text-foreground",
@@ -149,7 +164,7 @@ function Header() {
                 </ul>
               </nav>
               <RouteLink
-                href={ROUTES.contact}
+                href={contact}
                 onClick={() => setOpen(false)}
                 className={cn(buttonVariants({ variant: "primary", size: "lg" }), "mt-4 flex w-full")}
               >

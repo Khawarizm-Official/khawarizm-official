@@ -23,6 +23,9 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   },
 ];
 
+export const CONTACT_PHONE = CONTACT_CHANNELS[0];
+export const CONTACT_EMAIL = CONTACT_CHANNELS[1];
+
 export const SOCIAL_LINKS = [
   { label: "Instagram", href: "https://instagram.com/khawarizm_official" },
   { label: "TikTok", href: "https://www.tiktok.com/@khawarizm.official" },
@@ -47,6 +50,15 @@ export const WHATSAPP_LINKS = [
   },
 ] as const;
 
-export const CONTACT_SERVICE_OPTIONS = ["موقع إلكتروني", "تطبيق", "AI Integrations", "AI Automations", "مش متأكد، عايز أستشير"] as const;
+/** Keep in step with `allowedServices` in api/contact.ts — the server rejects anything it does not list. */
+export const CONTACT_SERVICE_OPTIONS = [
+  "موقع إلكتروني",
+  "نظام أو لوحة تحكم",
+  "دمج الذكاء الاصطناعي",
+  "أتمتة بالذكاء الاصطناعي",
+  "مش متأكد، عايز أستشير",
+  "استفسار عام",
+  "شراكة أو تعاون",
+] as const;
 
 export type ContactService = (typeof CONTACT_SERVICE_OPTIONS)[number];

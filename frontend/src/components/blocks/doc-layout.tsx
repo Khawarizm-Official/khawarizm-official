@@ -1,7 +1,7 @@
 import { PageHero } from "./page-hero";
 import { Section } from "./section";
 import { buttonVariants, RouteLink } from "@/components/ui";
-import { ROUTES } from "@/router/routes";
+import { HOME_ANCHORS } from "@/router/routes";
 import { cn } from "@/lib/utils";
 import type { DocSection } from "@/lib/markdown";
 
@@ -64,7 +64,7 @@ function DocLayout({
             <div className="rounded-md bg-sand p-8">
               <h3 className="font-heading text-2xl font-bold text-foreground">هل لديك استفسار؟</h3>
               <p className="mt-4 text-base leading-8 text-muted">{inquiry}</p>
-              <RouteLink href={ROUTES.contact} className={cn(buttonVariants({ variant: "surface", size: "lg" }), "mt-5")}>
+              <RouteLink href={HOME_ANCHORS.contact} className={cn(buttonVariants({ variant: "surface", size: "lg" }), "mt-5")}>
                 تواصل معنا
               </RouteLink>
             </div>

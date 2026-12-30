@@ -14,7 +14,7 @@ function Courses() {
       <div className="grid gap-8 md:grid-cols-12 md:items-end">
         <SectionHeading
           className="md:col-span-7"
-          index="03"
+          index="04"
           eyebrow="الكورسات"
           title="بنعلّم البرمجة بالعربي، خطوة بخطوة"
         />

@@ -12,7 +12,7 @@ function ServicesList() {
       <ServiceRows heading="h2" />
       <div className="mt-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <p className="max-w-xl text-lg leading-8 text-foreground">{SERVICES_MORE}</p>
-        <RouteLink href={ROUTES.contact} className={cn(buttonVariants({ size: "lg" }), "w-full md:w-auto")}>
+        <RouteLink href={`${ROUTES.services}#contact`} className={cn(buttonVariants({ size: "lg" }), "w-full md:w-auto")}>
           ابدأ مشروعك
           <ArrowUpLeft aria-hidden className="size-5" />
         </RouteLink>

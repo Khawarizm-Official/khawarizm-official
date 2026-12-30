@@ -2,7 +2,7 @@ import { ArrowUpLeft } from "lucide-react";
 import { FadeIn, Magnetic } from "@/components/motion";
 import { Container } from "@/components/layout";
 import { buttonVariants, RouteLink } from "@/components/ui";
-import { ROUTES } from "@/router/routes";
+import { HOME_ANCHORS, ROUTES } from "@/router/routes";
 import { cn } from "@/lib/utils";
 import { BuildStage } from "@/components/build";
 import { ERP, SITE } from "@/components/build/scenes";
@@ -21,7 +21,7 @@ function Hero() {
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Magnetic className="w-full sm:w-auto">
-              <RouteLink href={ROUTES.contact} className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}>
+              <RouteLink href={HOME_ANCHORS.contact} className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}>
                 ابدأ مشروعك
                 <ArrowUpLeft aria-hidden className="size-5" />
               </RouteLink>

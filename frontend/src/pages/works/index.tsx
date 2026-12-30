@@ -1,7 +1,7 @@
+import { ContactSection } from "@/components/contact";
 import { PageHero } from "@/components/blocks";
 import { SEO } from "@/seo";
 import { ROUTES } from "@/router/routes";
-import { WorksCta } from "./sections/cta";
 import { WorksGallery } from "./sections/gallery";
 import { WorksWorkshop } from "./sections/workshop";
 
@@ -21,7 +21,7 @@ function WorksPage() {
       <PageHero art={["layers", "web", "app"]} eyebrow="الأعمال" title="مشاريع بنيناها فعلًا" lead="مواقع وتطبيقات بتجربة وهوية خاصة بكل مشروع، افتح أي مشروع وشوف التفاصيل." />
       <WorksWorkshop />
       <WorksGallery />
-      <WorksCta />
+      <ContactSection title="مشروعك الجاي ممكن يبقى هنا" description="احكيلنا الفكرة، وهنرد عليك بالخطوة الأنسب." />
     </>
   );
 }
